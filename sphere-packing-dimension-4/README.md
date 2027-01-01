@@ -1,7 +1,8 @@
 # The sphere packing problem in dimension 4: a Lean 4 formalization
 
-This formalization accompanies [*The sphere packing problem in dimension 4*](paper.pdf) ([LaTeX source](latex/main.tex)).
-It proves that the greatest possible density of a packing of congruent balls
+[Preprint](paper.pdf) · [LaTeX](latex/main.tex) · [Lean statements](EndStatement.lean) · [Verification guide](docs/VERIFYING.md)
+
+The Lean 4 formalization proves that the greatest possible density of a packing of congruent balls
 in four dimensions is $\pi^2/16$. The $D_4$ lattice attains this value.
 For unit balls, the formalization identifies all periodic maximizers
 as isometric copies of $\sqrt{2}D_4$. Rescaling gives the corresponding
@@ -30,7 +31,7 @@ is proved by `SpherePacking.theorem_1_1`.
 
 Lean and Mathlib are pinned at `v4.33.1`.
 
-## The four claims
+## Main results
 
 | Claim in `EndStatement` | Meaning for unit balls | Theorem in `SpherePacking` |
 |---|---|---|
@@ -80,13 +81,13 @@ not an isometric copy of the lattice.
 
 ## What a reader must trust
 
-* For the four claims, read [`EndStatement.lean`](EndStatement.lean).
+- For the four claims, read [`EndStatement.lean`](EndStatement.lean).
   For an additional result, read the corresponding definition in
   [`PaperStatements.lean`](PaperStatements.lean) and the definitions it uses.
-* Check how [`SpherePacking.lean`](SpherePacking.lean) assigns a proof to
+- Check how [`SpherePacking.lean`](SpherePacking.lean) assigns a proof to
   each proposition. The [build file](lakefile.toml), [dependency lock](lake-manifest.json)
   and [toolchain](lean-toolchain) specify the Lean environment.
-* Verification relies on Lean's kernel, the installed toolchain and
+- Verification relies on Lean's kernel, the installed toolchain and
   external libraries, including Mathlib's definitions. The only axioms
   used by the public theorems are `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -94,7 +95,9 @@ Four coefficient files and 26 matrix files supply candidate witnesses.
 Lean proves the identities and inequalities they must satisfy. No solver output, private repository,
 previous build or separate numerical check is required.
 
-## How to check it
+<a id="how-to-check-it"></a>
+
+## Verification
 
 From this directory, run
 
@@ -135,7 +138,7 @@ proofs and supporting lemmas. For example, for equation (1) read
 [`finite_volume`](SpherePacking/Theorems/FiniteEstimate.lean#L38).
 The count there includes neighbors outside the finite set.
 
-## How the density bound is proved
+## How the proof works
 
 Enlarge the unit balls at any finite set of centers to radius $\sqrt{2}$.
 Their union has volume at least eight times the number of centers.
@@ -173,7 +176,7 @@ every center of a maximizing packing.
 
 ## License and attribution
 
-The repository uses the [Apache 2.0 license](../../../LICENSE). The following notice covers the angular certificate used in the local count.
+The repository uses the [Apache 2.0 license](../LICENSE). The following notice covers the angular certificate used in the local count.
 
 The formalization uses polynomial data derived from the angular certificate of David de Laat, Nando M. Leijenhorst and Willem H. H. de Muinck Keizer. See their [paper](https://arxiv.org/abs/2404.18794v2) and [data and scripts](https://doi.org/10.4121/74ce1c25-6fca-4680-8a36-e9c18e7e9594). The Lean development checks the required identities and inequalities. The data record specifies the MIT license. Copyright belongs to the authors named above.
 
@@ -201,3 +204,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 </details>
+
+## Build
+
+To build the preprint, start in this package directory. The paper uses BibTeX.
+
+```sh
+cd latex
+pdflatex -no-shell-escape -halt-on-error main.tex
+bibtex main
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+The output is `latex/main.pdf`. To check the Lean proof, follow the [verification instructions](#verification).

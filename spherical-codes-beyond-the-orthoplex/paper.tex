@@ -1,0 +1,3020 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\raggedbottom
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\excess}{\mathcal E}
+\newcommand{\capnum}{\mathcal N}
+\hypersetup{
+  pdftitle={Spherical Codes Beyond the Orthoplex: Exact Bounds, Paired Limits, and a Phase Transition},
+  pdfsubject={Signed inner products of 2d+k unit vectors in dimension d},
+  pdfkeywords={spherical codes, orthoplex bound, stochastic matrices, compact operators, finite geometry}}
+\title[Spherical codes beyond the orthoplex]{Spherical Codes Beyond the Orthoplex:\\
+Exact Bounds, Paired Limits, and a Phase Transition}
+\date{}
+\keywords{Spherical codes, orthoplex bound, almost orthogonal vectors, stochastic matrices,
+conference graphs, compact operators, finite geometry}
+
+\begin{document}
+\begin{abstract}
+Let $\rho(d,n)$ be the least possible maximum signed inner product
+among $n$ unit vectors in $\R^d$. For $d\ge10^6$ we prove
+$\rho(d,2d+2)\ge1/(d+2)$ and classify equality by pairs of
+stochastic matrices. For each fixed $N$, at least $N$ nonisometric
+codes attain the bound in a set of dimensions of relative density
+one in every infinite arithmetic progression.
+In all large dimensions the gap is $O(\sqrt{\log d}\,d^{-7/2})$.
+For each fixed $h\ge1$, adding either $2h-1$ or
+$2h$ points gives the same leading term $\kappa_h/d$. We express
+$\kappa_h$ as an attained minimum over three kernels and identify
+all minimizers for $h=1$. For $k\to\infty$, $k=o(d^{3/4})$, the
+optimum for $2d+k$ points is asymptotic to
+\[
+          \min\left\{\frac{\sqrt{k/2}}{d},\frac{1}{2d^{3/4}}\right\}.
+\]
+The branches meet at $k\sim\sqrt d/2$. If $k\sim c d^{3/4}$ with
+$c>0$, then $\liminf d^{3/4}\rho(d,2d+k)>1/2$.
+We track the dimension occupied by the centers and
+half-differences of nearly opposite pairs. Simplex vertices and
+affine functions on a common axis give the second branch.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+How fast must the largest inner product grow once the number of
+points exceeds the size of an orthoplex? Write
+\[
+  \rho(d,n)=\min_{x_1,\ldots,x_n\in S^{d-1}}\ \max_{i\ne j} x_i\cdot x_j .
+\]
+The product is signed and no symmetry is assumed. For $d\ge2$
+the $2d$ signed coordinate vectors attain $\rho(d,2d)=0$.
+By Rankin's orthoplex bound \cite[Theorem~1(iv)]{Rankin},
+$\rho(d,2d+k)>0$ for $k\ge1$. We call $k$ the \emph{excess}
+and put $h=\lceil k/2\rceil$.
+
+A regular simplex and its negatives give $2d+2$ points with
+largest product $1/d$. Without the antipodal constraint, how
+far below $1/d$ can the optimum fall?
+
+\begin{theorem}[Two extra points]\label{thm:exact}
+For $d\ge10^6$,
+\[
+                         \rho(d,2d+2)\ge\frac1{d+2}.
+\]
+Equality holds whenever $d+1$ has an odd prime power divisor
+congruent to $1$ modulo $4$. For every fixed positive integer $N$,
+the dimensions with at least $N$ mutually nonisometric optimizers
+at this value have relative natural density one in every fixed
+infinite arithmetic progression. As $d\to\infty$ through all integers,
+\begin{equation}\label{eq:all-orders}
+  0\le \rho(d,2d+2)-\frac1{d+2}
+       =O\left(\frac{\sqrt{\log d}}{d^{7/2}}\right).
+\end{equation}
+\end{theorem}
+
+Every equality code in the theorem consists of two centered
+simplices, dual up to sign and scale. Between them, one perfect
+matching has product $-1+2/(d+2)$ and every other product is
+$1/(d+2)$. Theorem~\ref{thm:class} specifies the two Gram matrices
+by a single support graph. The cutoff is sufficient and may be
+far from sharp.
+
+\subsection{Paired limits and the transition}
+For one extra point He \cite[Theorem~1.1]{He} proved that the
+configuration conjectured by Ballinger et al.\
+\cite[Conjecture~3.1]{Ballinger} is uniquely optimal up to
+isometry in all sufficiently large dimensions. Its largest product is
+$d^{-1}-\sqrt2\,d^{-3/2}+O(d^{-2})$
+\cite[\S3.3]{Ballinger}, \cite[(2)]{He}.
+For two extra points \eqref{eq:all-orders} gives instead
+$d^{-1}-2d^{-2}+4d^{-3}+O(\sqrt{\log d}\,d^{-7/2})$.
+The agreement of the leading terms persists in pairs throughout
+the fixed-excess problem.
+
+\begin{theorem}[Paired limits]\label{thm:fixed}
+For every fixed integer $h\ge1$,
+\begin{equation}\label{eq:fixed}
+ \lim_{d\to\infty}d\rho(d,2d+2h-1)
+ =\lim_{d\to\infty}d\rho(d,2d+2h)=\kappa_h .
+\end{equation}
+The constant is the minimum in Theorem~\ref{thm:minimum}. We have
+$\kappa_1=1$, $\kappa_h>\sqrt h$ for $h\ge2$, and
+$\kappa_h\sim\sqrt h$ as $h\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Phase transition]\label{thm:transition}
+For every integer sequence $k=k(d)\to\infty$ with $k=o(d^{3/4})$,
+\begin{equation}\label{eq:transition}
+   \rho(d,2d+k)=(1+o(1))
+        \min\left\{\frac{\sqrt{k/2}}d,\frac1{2d^{3/4}}\right\}.
+\end{equation}
+For fixed $\gamma,\Gamma>0$, uniformly for
+$\gamma\sqrt d\le k\le\Gamma d^{3/4}$, we have $\rho(d,2d+k)=\Theta_{\gamma,\Gamma}(d^{-3/4})$.
+\end{theorem}
+
+If $k/\sqrt d\to c>0$, then
+$d^{3/4}\rho(d,2d+k)\to\min\{\sqrt{c/2},1/2\}$.
+The first branch comes from taking both signs of nearly orthogonal
+vectors. The second comes from two families in which even the most
+negative products tend to zero, before padding unused dimensions.
+The range $k=o(d^{3/4})$ is sharp for \eqref{eq:transition}.
+If $k/d^{3/4}\to c>0$, then $\liminf d^{3/4}\rho(d,2d+k)>1/2$
+by Corollary~\ref{cor:capacity}.
+
+The fixed and growing regimes have a single formulation.
+
+\begin{corollary}\label{cor:profile}
+For every positive integer sequence $k=o(d^{3/4})$, with no
+convergence assumption on $k$,
+\[
+       d\rho(d,2d+k)=(1+o(1))
+               \min\{\kappa_{\lceil k/2\rceil},d^{1/4}/2\}.
+\]
+\end{corollary}
+\begin{proof}
+Every subsequence has a further subsequence on which $k$ is fixed
+or tends to infinity. Apply \eqref{eq:fixed} in the first case
+and \eqref{eq:transition} with $\kappa_{\lceil k/2\rceil}\sim
+\sqrt{k/2}$ in the second.
+\end{proof}
+
+\subsection{Previous bounds}
+For $d>2$ the simplex and its negatives fail even to minimize the
+largest product locally \cite[\S3.4 and Appendix~A]{Ballinger}.
+For $d=4$ the Petersen code attains $1/6$, and Bachoc and Vallentin
+\cite[Theorem~1.1]{BV} proved its optimality and uniqueness.
+Cohn, de Laat and Leijenhorst \cite[p.~1]{CDL} noted the difficulty
+of formulating a general conjecture for $2d+2$ points.
+
+Bukh and Cox \cite{BC} studied the largest absolute inner product
+of $d+h$ unit vectors. Taking both signs gives the antipodal case
+of $2d+2h$ labels. They also raised the general signed problem in
+their concluding questions. Balla \cite[Theorem~1]{Balla} proved
+\[
+       (2d+k)\rho(d,2d+k)\ge(1+8k/27)^{1/3}-1.
+\]
+Sidel'nikov's binary codes give the matching order at proportional
+excess along a sequence of dimensions \cite[Remark~4]{Balla}.
+The bound also gives the right order for $k$ proportional to $d^{3/4}$.
+
+He \cite[Theorems~1.2 and~1.3]{He} proved the fixed-$k$ lower
+limit bound $\sqrt{\lceil k/2\rceil}$ for $d\rho(d,2d+k)$,
+strict for $k\ge3$, and both limits for $h=1$. Combined with the
+Bukh--Cox construction, his result gives
+$d\rho(d,2d+k)\sim\sqrt{k/2}$ as $k$ grows with $d$ sufficiently
+large in terms of $k$. This already disproved the conjecture of
+\cite[\S3]{Balla} in that order of limits. The discussion after
+\cite[Theorem~1.2]{He} leaves existence of the limits for $k\ge3$
+open. Here we prove existence, identify adjacent limits and
+determine where the joint asymptotic changes. We recover strictness
+from the attained minimum.
+
+\subsection{The role of the pairs}
+Write two nearly opposite endpoints as $u_i\pm w_i$. An excess
+of pairs over dimensions forces relations among the $w_i$. The
+centers $u_i$ can improve the signed products, but have to fit in
+the same space. Section~\ref{sec:pairs} records both facts in one
+block Gram matrix.
+
+With two extra points we first force a perfect matching. A single
+relation then controls the entire error in the cross Gram.
+Testing an inverse just on the centers makes this error vanish.
+The argument also gives a sharp stability estimate
+(Proposition~\ref{prop:stability}). The same reciprocal matrices
+describe the exact examples and approximate every code at the
+leading optimum (Section~\ref{sec:examples}). Appendix~\ref{sec:path}
+constructs them in every large order up to the error in
+\eqref{eq:all-orders}.
+
+For general excess, removing $\lceil b/2\rceil$ directions from
+$b$ unpaired labels leaves at least $h$ relations
+(Section~\ref{sec:projection}). At fixed excess we keep the full
+rank constraint through an operator limit and recover all three
+kernels in every large dimension for either parity of the excess
+(Section~\ref{sec:operators}). Section~\ref{sec:strict} identifies
+finite equality inside the first limiting problem. At two extra
+points the trace of the limiting center block gives a sharp
+second-order bound under strong convergence
+(Theorem~\ref{thm:gap}).
+When $k$ grows, a fourth moment and
+two different cubic estimates show exactly how far the pairing
+argument reaches (Sections~\ref{sec:moments} and~\ref{sec:centers}).
+A weighted rank bound and two constructions complete the transition
+in Sections~\ref{sec:rank} and~\ref{sec:upper}. Section~\ref{sec:capacity}
+translates the results into bounds on cardinality at a prescribed
+inner product.
+
+\section{From Gram matrices to pairs}\label{sec:pairs}
+
+Let $n=2d+k$, $k\ge1$, and let $G$ be the Gram matrix of unit
+vectors in $\R^d$ with $G_{ij}\le s$ for $i\ne j$, where $0<s<1$.
+We write $J$ and $\one$ for the all-ones matrix and vector of the
+required sizes, and $P=I-J/m$ on $m$ coordinates. Vector norms
+are Euclidean unless specified. Matrix norms without a subscript
+are operator norms, with $\norm{\cdot}_F$ and $\norm{\cdot}_*$
+denoting Frobenius and trace norms. The relation $\preceq$ is
+the positive semidefinite order. Scalar inequalities on entries
+or kernels will always be pointwise, almost everywhere for kernels.
+
+\subsection{The nonnegative shift}
+We use a zero-diagonal form of the pairing argument of
+He \cite[Lemma~2.1]{He}. Set
+\begin{equation}\label{eq:shift}
+ p=\frac{s}{1-s},\quad \Lambda=1+np,\quad
+ Z=I+pJ-\frac{G}{1-s},\quad
+ \eps_i=1+\min_{j\ne i}G_{ij},\quad \excess=\sum_i\eps_i .
+\end{equation}
+The small quantity we seek is $\excess$, the total defect from
+having an opposite partner.
+
+\begin{lemma}[Spectral estimates]\label{lem:spectrum}
+The matrix $Z$ is symmetric, entrywise nonnegative and zero on the diagonal.
+Its eigenvalues, in decreasing order, are $\lambda$, then $d+k-1$
+copies of one, then $d$ numbers $\mu_i\le1$. We have
+\[
+ 1\le\lambda=\norm Z\le\Lambda,\qquad
+ \norm G\le2(1-s)\Lambda,\qquad \tr Z^2\ge n,
+\]
+and
+\begin{equation}\label{eq:cube}
+ \sum_{i=1}^d(1+\mu_i)^2(2-\mu_i)+\tr Z^3+2k
+            =(\lambda-1)^2(\lambda+2)\le (np)^2(np+3).
+\end{equation}
+For $f(t)=(t-1)(t+1)^2$ and $q_i=(Z^2)_{ii}$ this implies
+\begin{align}
+ \norm{f(Z)}_*+\sum_i|q_i-1|&=O(\Lambda^3),\label{eq:trace}\\
+ \sum_{\mu_i<-M}|\mu_i|^3&\le\frac{\Lambda^3-2k}{1-3/M^2}
+                                      \qquad (M>2).\label{eq:tail}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $\ker G$, of dimension at least $d+k$, the quadratic form of
+$Z$ dominates that of $I$. On $\one^\perp$ it is at most that of
+$I$. Min--max gives the asserted multiplicities, allowing further
+ones among the $\mu_i$ or at the top. Since $Z\preceq I+pJ$ and
+taking absolute values in a Rayleigh quotient bounds the spectral
+radius of a symmetric nonnegative matrix by its top eigenvalue,
+the two norm bounds follow. On any $b$ indices the same argument
+gives norm at most $1+bp$ and at most one eigenvalue above one.
+
+The trace vanishes, so $\sum\mu_i^2\ge(d+k-1+\lambda)^2/d$.
+This proves the second moment bound. Expanding
+$(1+t)^2(2-t)=2+3t-t^3$ and using $\tr Z=0$ proves
+\eqref{eq:cube}. All terms on the left are nonnegative.
+For $t\le1$, $|f(t)|\le(1+t)^2(2-t)$, and for $t<-M$ the
+latter polynomial is at least $(1-3/M^2)|t|^3$. Its sum over
+the $\mu_i$ is at most $\lambda^3-3\lambda+2-2k\le\Lambda^3-2k$.
+The remaining term $f(\lambda)$ is $O(\Lambda^3)$. Finally
+$f(Z)_{ii}=q_i-1+(Z^3)_{ii}$, and the sum of absolute diagonal
+entries is bounded by the trace norm.
+\end{proof}
+
+\begin{lemma}[Row concentration]\label{lem:collision}
+For a symmetric entrywise nonnegative matrix $Q$, put
+$q_i'=(Q^2)_{ii}$ and $r_i=\max_j Q_{ij}^2$. Then
+\begin{align}
+ \sum_i q_i'(q_i'-r_i)
+ &\le\sum_i(q_i')^2-\sum_{ij}Q_{ij}^4
+   \le\sum_{j\ne l}(Q^2)_{jl}^2,\label{eq:collision}\\
+ \sum_i(q_i'-r_i)&\le2\norm{Q^2-I}_F^2.\label{eq:rows}
+\end{align}
+For a principal block $Q=Z_{EE}$ on $b$ labels,
+\begin{equation}\label{eq:defect}
+ \sum_{i\in E}\eps_i
+   \le b(1+2p)^2-\tr Q^2+2\norm{Q^2-I}_F^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality uses $\sum_j Q_{ij}^4\le r_i q_i'$.
+The middle expression equals $\sum_{i,j\ne l}Q_{ij}^2Q_{il}^2$,
+part of the expansion on the right with all summands nonnegative.
+For $q_i'\ge1/2$ use $q_i'-r_i\le2q_i'(q_i'-r_i)$ and otherwise
+$q_i'-r_i\le2(1-q_i')^2$. This gives \eqref{eq:rows}.
+The largest entry of row $i$ in the full shift is
+$1+2p-\eps_i/(1-s)$. Thus $\eps_i\le(1+2p)^2-r_i$ even if the
+best partner lies outside $E$. Sum and apply \eqref{eq:rows}.
+\end{proof}
+
+\begin{corollary}\label{cor:bounded}
+We have $\excess=O(\Lambda^4)$. In particular $ds=O(1)$ and
+$n\sim2d$ imply $\excess=O(1)$. If $d\ge10^6$, $n=2d+2$ and
+$s=1/(d+2)$, then $\norm G\le6$ and $\excess\le268$.
+\end{corollary}
+\begin{proof}
+For $-\Lambda\le t\le1$ we have
+$(1-t)^2\le(1+\Lambda)(2-t)$. By \eqref{eq:cube},
+$\norm{Z^2-I}_F^2=O(\Lambda^4)$, counting the top eigenvalue
+separately. Apply \eqref{eq:defect} to $Z$ with $\tr Z^2\ge n$.
+In the stated finite case $m=d+1$, $p=1/m$ and $\Lambda=3$.
+The sum over $\mu_i$ in \eqref{eq:cube} is at most $20-4=16$,
+so $\norm{Z^2-I}_F^2\le64+4\cdot16=128$.
+Now $n((1+2p)^2-1)=8+8/m\le12$.
+\end{proof}
+
+\subsection{Centers and half-differences}
+For $0<\delta\le1/4$ and $s<2(1-\delta)^2-1$, pair labels
+whose product is at most $-1+\delta$. These pairs are disjoint.
+Two such partners of one point would have mutual product at least
+$2(1-\delta)^2-1$ by the triangle inequality for angles.
+Let $E$ consist of the $b$ unpaired labels, $Y$ their column matrix
+and $m=(n-b)/2$. Write the paired columns as
+\[
+ x_i^\sigma=u_i+\sigma w_i\quad(\sigma=\pm1),\qquad
+ e_i=\norm{u_i}^2\le\delta/2,\quad
+ \norm{w_i}^2=1-e_i,\quad u_i\perp w_i.
+\]
+Let $U,W$ have columns $u_i,w_i$. Each paired label realizes its
+minimum at its partner, so
+\begin{equation}\label{eq:account}
+ L=\sum_{i=1}^m e_i,\qquad
+ \excess=4L+\sum_{i\in E}\eps_i,\qquad b\delta\le\excess .
+\end{equation}
+Use the following blocks also for projected columns, replacing
+$U,W$ by their projections as indicated.
+\begin{equation}\label{eq:blocks}
+ K=U^TU,\qquad A=U^TW,\qquad T=W^TW=I-D,\qquad
+ \mathcal B=\begin{pmatrix}K&A\\ A^T&T\end{pmatrix}.
+\end{equation}
+For $i\ne j$ the product of endpoints of signs $\sigma,\tau$ is
+\begin{equation}\label{eq:four}
+ K_{ij}+\sigma A_{ji}+\tau A_{ij}-\sigma\tau D_{ij}.
+\end{equation}
+Averaging with one sign or the product of the signs fixed gives,
+for the original pairs and any column $y$ of $Y$,
+\begin{equation}\label{eq:signed}
+ K_{ij}\le s,\quad
+ \max\{|D_{ij}|,|A_{ij}|,|A_{ji}|\}\le s-K_{ij},\quad
+ |y\cdot w_i|\le s-y\cdot u_i .
+\end{equation}
+
+\begin{lemma}[Dimension of a paired representation]\label{lem:schur}
+Let $K,D$ be symmetric matrices of order $m$, $A$ any real matrix
+of that order and $T=I-D$. Write $\Pi$ for the orthogonal
+projection onto $\ker T$, $r=\rank\Pi$, and $T^\dagger$ for the
+inverse on $(\ker T)^\perp$ extended by zero. The blocks
+\eqref{eq:blocks} can be realized by $U,W$ in dimension at most
+$m-h$ if and only if
+\begin{equation}\label{eq:finite-rank}
+ T\succeq0,\qquad r\ge h,\qquad A\Pi=0,\qquad
+ F=K-AT^\dagger A^T\succeq0,\qquad \rank F\le r-h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $\mathcal B$ is positive semidefinite, its quadratic form
+vanishes on $(0,\ker T)$, hence $A\Pi=0$. With this condition
+subtract $AT^\dagger$ times the second block row from the first
+and perform the transpose column operation. The result is
+$\diag(F,T)$. Thus positivity is equivalent to that of the two
+blocks and the rank is $m-r+\rank F$. Equivalently, $F$ is the
+Gram matrix of the parts of the centers orthogonal to all the
+half-differences.
+\end{proof}
+
+For a perfect pairing at $k=2$ one relation suffices to force
+rigidity at the proposed bound. For general $k$ the identity
+\begin{equation}\label{eq:parity}
+ m-d+\lceil b/2\rceil=\lceil k/2\rceil=h
+\end{equation}
+follows from $b\equiv k\pmod2$. It explains which dimension
+to seek in Lemma~\ref{lem:schur} even in the presence of unpaired
+labels.
+
+\section{Rigidity with two extra points}\label{sec:rigidity}
+
+Throughout this section $m=d+1$, $s=1/(m+1)$ and
+$\omega=1-s=ms$. We write $m_0$ for the number of pairs before
+a perfect matching has been established. A
+\emph{stochastic pair} of order $m$ consists of two symmetric
+entrywise nonnegative matrices $C_+,C_-$ with zero diagonal
+and row sums one such that
+\begin{equation}\label{eq:pair}
+  C_+C_-=C_-C_+=(C_++C_-)/2,\qquad
+              (I-2C_+)|_{\one^\perp}\succ0 .
+\end{equation}
+Equivalently, the product equation says
+$(I-2C_+)(I-2C_-)=I$. Thus positivity on $\one^\perp$ is
+symmetric in the two signs. The zero diagonal of $C_+C_-$
+forces disjoint supports.
+
+\begin{theorem}[Equality classification]\label{thm:class}
+For $d\ge10^6$ every code of $2d+2$ points in $\R^d$ with
+distinct-label products at most $s$ has, after a permutation, Gram
+matrix
+\begin{equation}\label{eq:equality}
+     \omega\begin{pmatrix}
+       I+J/m-2C_+&-P\\
+       -P&I+J/m-2C_-
+     \end{pmatrix}
+\end{equation}
+for a stochastic pair. Conversely, every stochastic pair gives
+such a code with largest product $s$ in dimension $m-1$, at every
+order where a pair exists. The support of $C_+$ determines both
+matrices, so there are only finitely many such Grams at each order.
+\end{theorem}
+
+We assume the hypotheses of the forward implication through the
+proof of necessity. In particular the bound $s$ need not be
+attained a priori.
+
+\subsection{A sharper row bound}
+At this ceiling the normalization of the largest entry in a row
+gives a useful refinement of Corollary~\ref{cor:bounded}.
+
+\begin{lemma}\label{lem:normalized}
+For $n=2d+2$, $s=1/(d+2)$ and $d\ge10^6$,
+\begin{equation}\label{eq:normalized}
+ \sum_i\eps_i\left(2-\frac{\eps_i}{1+s}\right)\le147 .
+\end{equation}
+In particular $\excess\le147$.
+\end{lemma}
+\begin{proof}
+Put $c_0=1+2p$ and $Q=Z/c_0$, so
+$\sqrt{r_i}=\max_j Q_{ij}=1-\eps_i/(1+s)$.
+Keeping the top eigenvalue in the proof of
+Lemma~\ref{lem:spectrum} gives
+\[
+ \tr Z^2\ge n+(1+\lambda)^2(1+1/d)
+        \ge n+9\ge nc_0^2 .
+\]
+Indeed \eqref{eq:cube} implies $\lambda\ge2$ and
+$n(c_0^2-1)=8+8/m$. Thus $\tr Q^2\ge n$ and
+$\norm{Q^2-I}_F^2\le\norm{Z^2-I}_F^2\le128$.
+For the first inequality, the scalar closest to $Z^2$ among
+multiples of $I$ is $(\tr Z^2)/n\ge c_0^2$, so moving from
+$I$ to $c_0^2I$ and then dividing the difference by $c_0^2$
+can only reduce its norm.
+
+For $x_i=1-r_i\in[0,1]$ and $q_i'=(Q^2)_{ii}$,
+\begin{align*}
+ q_i'(q_i'-r_i)+(1-q_i')^2+(1-q_i')
+ &=2(q_i'-1)^2+q_i'x_i\\
+ &\ge x_i-x_i^2/8\ge7x_i/8 .
+\end{align*}
+Sum and use \eqref{eq:collision} and $\sum(1-q_i')\le0$.
+This gives $\sum x_i\le(8/7)128$. Multiplying by $1+s$
+proves \eqref{eq:normalized}, and $\eps_i\le1+s$ gives the
+last assertion.
+\end{proof}
+
+\subsection{Excluding a second relation}
+If two independent relations among projected differences are
+available, a suitable linear combination has unusually small
+$\ell_1$ norm. The signed ceiling makes this impossible when the
+projection has a well-conditioned set of generators.
+
+\begin{lemma}\label{lem:circle}
+Take $m_0$ disjoint pairs $a_i,b_i$ at products at most $-c$
+with $c\ge0.75$. Let $Y$ consist of other code columns. Suppose
+each $w$ in a subspace $F$ of $\operatorname{ran}Y$ has a
+representation $Yg=w$ with $\norm g_1\le C_F\norm w$.
+If $m_0-d+\dim F\ge2$, then $C_F\sqrt s>0.06$.
+For $c\ge0.999$ we have $C_F\sqrt s>1/16$.
+\end{lemma}
+\begin{proof}
+Put $\beta_i=s-a_i\cdot b_i$. The relations among the
+differences projected onto $F^\perp$ form a space of dimension
+at least $m_0-(d-\dim F)\ge2$. Scale coordinate $i$ of this
+space by $\sqrt{\beta_i}$ and choose two orthonormal vectors
+$v,v'$ in the scaled space.
+For the inverse images of the unit circle they span, the mean
+$\ell_1$ norm is
+\[
+ \frac2\pi\sum_i\sqrt{\frac{v_i^2+(v_i')^2}{\beta_i}}
+                    \le\frac2\pi\sqrt{2\sum_i1/\beta_i}.
+\]
+Choose a direction no larger than the mean. Reverse pairs to
+make its coefficients nonnegative, then normalize to weights
+$q_i$ of sum one. Before normalization their weighted squared
+norm was one, so
+\[
+ W_0=\sum_i\beta_i q_i^2\ge\frac{\pi^2}{8\sum_i1/\beta_i}.
+\]
+Each endpoint realizes its smallest product at its partner
+since $2c^2-1>s$. Hence
+\[
+ \sum_i1/\beta_i\le m_0+\frac1c\sum_i(1+a_i\cdot b_i)
+                 \le m+\frac{147}{2c}.
+\]
+Here $1/\beta_i-1=(1+a_i\cdot b_i-s)/\beta_i$.
+In particular $s\sum_i1/\beta_i\le1.001$.
+
+Set $x=\sum q_i a_i$, $y=\sum q_i b_i$.
+We have $x-y=Yg$ with $M=\norm g_1\le C_F\norm{x-y}$, and
+\[
+ x\cdot y\le s-W_0,\qquad
+ \norm x^2,\norm y^2\le s+W_0/c .
+\]
+The equal vectors $x+Yg^-$ and $y+Yg^+$ have nonnegative inner
+product, where $g=g^+-g^-$. The added terms all use distinct
+labels since the two parts have disjoint supports. Hence
+$x\cdot y\ge-s(M+M^2/4)$, or $\sqrt{W_0/s}\le1+M/2$.
+Writing $t=\sqrt{W_0/s}$ gives
+\[
+ t^2\ge\pi^2/(8\cdot1.001),\qquad t\le1+C_F\sqrt s\sqrt{1+t^2/c}.
+\]
+Thus $t>1.1$ by $\pi>3.14$. The function
+$(t-1)/\sqrt{1+t^2/c}$ increases for $t\ge1$, giving both claims.
+\end{proof}
+
+\begin{proposition}\label{prop:match}
+There is a perfect matching with
+$1+x_i^+\cdot x_i^-<512s$ on every pair and
+$\sum_i(1+x_i^+\cdot x_i^-)\le38$.
+\end{proposition}
+\begin{proof}
+Pair first at $-0.75$. In each unpaired row of $Z$ all entries
+are at most $(s+0.75)/(1-s)<0.751$. Thus the corresponding
+$x_i$ in Lemma~\ref{lem:normalized} exceeds $1-0.751^2$,
+so $b\le340$. Suppose $b>0$. It is even. We claim that the
+unpaired Gram $G_E$ has at least $b/2+1$ eigenvalues above
+$0.1$. Otherwise the largest half carry trace at least $0.95b$,
+so Cauchy--Schwarz gives $\tr G_E^2/b\ge(2-0.1)^2/2>1.8$.
+
+In fact $Q=Z_{EE}$ has $\norm Q^2\le(1+bp)^2<1.001$.
+Applying \eqref{eq:collision} gives
+\[
+ \sum_i q_i'(q_i'-0.751^2)
+  \le\sum_{i\ne j}(Q^2)_{ij}^2
+  \le1.001\sum_i q_i'-\sum_i(q_i')^2 .
+\]
+Hence $\tr Q^2/b\le(1.001+0.751^2)/2<0.783$.
+Expanding $G_E=(1-s)(I-Q)+sJ$ yields
+$\tr G_E^2/b\le1+0.783+2s+bs^2<1.79$, proving the claim.
+Take $F$ spanned by the top $b/2+1$ left singular vectors of $Y$.
+Singular value decomposition gives $C_F=\sqrt{b/0.1}$.
+With $m_0=d+1-b/2$ this contradicts Lemma~\ref{lem:circle}
+since $C_F\sqrt s<0.06$.
+
+Set aside any one pair with positive defect
+$\eps=1+x_i^+\cdot x_i^-$ and take its two columns as $Y$.
+Their Gram has least eigenvalue $\eps$. Both directions are
+available with $C_F=\sqrt{2/\eps}$, leaving $m_0=d$ pairs.
+Thus $\eps<2s/0.06^2<0.001$. This holds for every pair.
+Repeat with $c=0.999$ to obtain $\eps<512s$.
+Now \eqref{eq:normalized} gives
+$\excess\le147/(2-512s)<76$. Each pair contributes twice.
+\end{proof}
+
+\subsection{From one relation to an exact cross Gram}
+Write $X_\pm=U\pm W$ for the two column matrices. The matching
+and the bounds on $G$ and $Z$ give
+\begin{equation}\label{eq:estimates}
+ L\le19,\quad u=\max_i\norm{u_i}\le16/\sqrt d,\quad
+ \norm{X_\pm}\le2,\quad \norm U\le\sqrt3,\quad\norm W\le\sqrt2 .
+\end{equation}
+Indeed on each side the principal shift has norm at most
+$1+mp=2$, so $\norm{X_\pm}^2\le(1-s)(1+mp+2)\le4$.
+Both averaging maps have norm $1/\sqrt2$. For $W$, the map
+$q\mapsto(q,-q)/2$ also kills the $J$ term in the Gram,
+so $\norm W^2\le(1-s)(1+\norm Z)/2\le2$.
+Since $m=d+1$, choose a nonzero relation $Wq=0$. Orient the
+pairs so $q\ge0$ and normalize $\one^Tq=m$. Write
+\[
+ v=q-\one,\quad \Delta_i=e_i-s,\quad
+ B=\sum_i|\Delta_i|\le20,\quad a=\max_i|\Delta_i|<0.00026.
+\]
+Let $H_{ii}=0$ and $H_{ij}=s-x_i^+\cdot x_j^-\ge0$ for $i\ne j$.
+The matched products $2e_i-1$ give
+\begin{equation}\label{eq:cross}
+ X_+^TX_-=-\omega P+E_0,\qquad E_0=2\diag(\Delta_i)-H .
+\end{equation}
+As $X_+q=X_-q=Uq$, testing \eqref{eq:cross} on $q$ yields
+\begin{equation}\label{eq:relation}
+       \omega\norm v^2+\norm{Uq}^2+q^THq
+                           =2\sum_i\Delta_i q_i^2 .
+\end{equation}
+
+Let $R$ denote the matrix of absolute entries of $E_0$ and write
+$\Delta_i^+=\max\{\Delta_i,0\}$.
+
+\begin{lemma}\label{lem:mass}
+We have $\sum_i\Delta_i\ge-0.05B$ and
+\begin{equation}\label{eq:mass}
+    \one^TR\one\le9B,\qquad \norm R<0.44,\qquad
+                   \norm{R\one}\norm{R^T\one}\le49B.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The change from $\sum\Delta_i$ to $\sum\Delta_i q_i^2$ is at
+most $2\sqrt{aB}\norm v+a\norm v^2$. Thus
+$(0.99-2a)\norm v^2\le2B+4\sqrt{aB}\norm v$
+by \eqref{eq:relation}, giving $\norm v^2\le2.2B$.
+The right side of \eqref{eq:relation} is nonnegative, so
+$\sum\Delta_i\ge-(2\sqrt{2.2a}+2.2a)B\ge-0.05B$.
+Test \eqref{eq:cross} on $\one$ and use $W\one=-Wv$ to get
+\[
+  \sum H_{ij}=2\sum\Delta_i+\norm{W\one}^2-\norm{U\one}^2
+                                  \le2B+2\norm v^2 .
+\]
+This gives $\one^TR\one=2B+\sum H_{ij}\le9B$ and, by keeping
+the term in $U$,
+\[
+       \norm{U\one}^2+\norm{W\one}^2\le2B+4\norm v^2\le10.8B .
+\]
+For $i\ne j$, \eqref{eq:signed} gives
+\[
+ H_{ij}\le H_{ij}+H_{ji}
+    =2(s-u_i\cdot u_j+w_i\cdot w_j)\le4(s+u^2).
+\]
+This also bounds $R_{ii}$. Thus
+$\norm R^2\le\norm R_F^2\le4\cdot257\cdot9\cdot20/d<0.44^2$.
+
+Finally $R=4\diag(\Delta_i^+)-E_0$ and
+$E_0\one=X_+^TX_-\one$, with the transpose identity for
+$E_0^T\one$. By the triangle inequality on two copies of $\R^m$,
+\[
+ \left(\frac{\norm{R\one}^2+\norm{R^T\one}^2}{2}\right)^{1/2}
+ \le4\sqrt{aB}+2\sqrt{\norm{U\one}^2+\norm{W\one}^2}
+ <7\sqrt B
+\]
+when $B>0$. Here we used the parallelogram identity on
+$X_\pm\one$. This proves the last bound, also immediate for $B=0$.
+\end{proof}
+
+\begin{proof}[Proof of the Gram assertion in Theorem~\ref{thm:class}]
+On $\one^\perp$ the cross Gram and its transpose are bounded below
+in norm by $\omega-\norm{E_0}\ge\omega-\norm R\ge0.55$. This
+space has dimension $d$. Each of $X_\pm$ restricted to it therefore
+has an inverse of norm at most $2/0.55<4$. In particular $X_\pm^T$
+are bounded below by $1/4$. Applying \eqref{eq:cross} and its
+transpose to $\one$ gives
+\[
+                    \norm{X_\pm\one},\ \norm{U\one}\le36B .
+\]
+Let $N$ be the right inverse of $X_-$ with image in $\one^\perp$.
+Multiplying \eqref{eq:cross} on the right by $N$ gives
+$X_+^T=-(\omega I-E_0)N$. Multiplying also on the left by $X_-$
+gives an identity in the ambient space,
+\begin{equation}\label{eq:ambient}
+ X_- X_+^T+\omega I=X_- E_0 N=-X_- L_0 X_+^T,\qquad
+                         L_0=E_0(\omega I-E_0)^{-1}.
+\end{equation}
+Writing the inverse as a geometric series and bounding entries
+in absolute value gives
+\begin{align}
+ \sum_{ij}|(L_0)_{ij}|
+ &\le\sum_{l\ge1}\omega^{-l}\one^TR^l\one\notag\\
+ &\le\frac1\omega\left(\one^TR\one+
+       \frac{\norm{R^T\one}\norm{R\one}}{\omega-\norm R}\right)
+ \le100B .\label{eq:inverse}
+\end{align}
+Indeed after the first power we bound the middle $l-2$ factors
+by the operator norm. This is why \eqref{eq:mass} tracks both
+row and column sums.
+
+Set $M=WW^T-UU^T=-\sym(X_- X_+^T)$, where $\sym$ denotes the
+symmetric part. For $i\ne j$ both $u_i\cdot x_j^\pm$ are at most
+$s$ and their sum is $2u_i\cdot u_j$. Including the term $i=j$,
+\[
+ g=\max_{j,\pm}\norm{U^T x_j^\pm}
+      \le u^2+\sqrt m\,s+2\norm U u\le58/\sqrt d .
+\]
+Test \eqref{eq:ambient} just on the centers. Cauchy--Schwarz
+over $i$ for each fixed $j,l$ gives
+\begin{equation}\label{eq:small-factor}
+ \sum_i|u_i^T(M-\omega I)u_i|
+ \le\sum_{j,l}|(L_0)_{jl}|\,
+        \norm{U^T x_j^-}\,\norm{U^T x_l^+}
+ \le100g^2 B .
+\end{equation}
+The two small factors make the error small relative to $B$ even
+when $B$ is arbitrarily small.
+
+On the other hand $|u_i\cdot w_j|\le s-u_i\cdot u_j$ for $i\ne j$,
+so
+\begin{align}
+ u_i^TMu_i
+ &\le-e_i^2+\sum_{j\ne i}(s^2-2s u_i\cdot u_j)\notag\\
+ &=ms^2-\Delta_i^2-2s u_i\cdot U\one .\label{eq:center}
+\end{align}
+For $I_+=\{i:\Delta_i>0\}$, the pairwise center bounds imply
+$\norm{\sum_{i\in I_+}u_i}\le\sqrt{L+m^2s}\le1.1\sqrt m$.
+Since $\omega s=ms^2$, summing over $I_+$ gives
+\[
+ \omega\sum_i\Delta_i^+
+ \le\left(\frac{100\cdot58^2}{d}
+            +\frac{2\cdot1.1\cdot36}{\sqrt d}\right)B
+ \le0.42B .
+\]
+Lemma~\ref{lem:mass} now gives
+$B=2\sum\Delta_i^+-\sum\Delta_i\le(0.84/0.99+0.05)B$.
+Thus $B=0$.
+
+It follows that $E_0=0$, $X_\pm\one=0$,
+$X_+^TX_-=-\omega P$ and $X_-X_+^T=-\omega I$. Set
+\[
+              C_\pm=(\omega I+sJ-X_\pm^T X_\pm)/(2\omega).
+\]
+These matrices are symmetric and nonnegative with zero diagonal
+and row sums one. The two same-side Grams are positive definite
+on $\one^\perp$ and their product is $\omega^2P$. This gives
+\eqref{eq:pair} on $\one^\perp$ and the inverse identity holds
+on constants as well.
+
+Conversely, the two diagonal blocks in \eqref{eq:equality} divided
+by $\omega$ are positive definite inverses on $\one^\perp$,
+so the Schur complement there vanishes. Both constant directions
+are killed. Thus \eqref{eq:equality} is positive semidefinite of
+rank $m-1$ with unit diagonal. All distinct-label entries are at
+most $s$, and all $m(m-1)$ unmatched cross entries equal $s$.
+This also proves the lower bound in Theorem~\ref{thm:exact}.
+\end{proof}
+
+\begin{proof}[Proof of support uniqueness in Theorem~\ref{thm:class}]
+Fix the support of $C_+$. Put $M=I-2C_++2J/m$, a positive
+definite matrix with $M^{-1}=I-2C_-+2J/m$. On the convex set
+of symmetric stochastic matrices on this support with $M\succ0$,
+$\log\det M$ is strictly concave. Its second derivative in a
+nonzero symmetric direction $\Delta$ of $M$ is
+$-\norm{M^{-1/2}\Delta M^{-1/2}}_F^2$.
+At a solution of \eqref{eq:pair} the entries of $M^{-1}$ on the
+support of $C_+$ equal $2/m$ by disjointness. Thus the first
+derivative $\tr(M^{-1}\Delta)$ vanishes in every permitted
+direction, since $\Delta\one=0$. This determines $C_+$ as the
+unique maximizer and $C_-$ follows from the inverse. There are
+only finitely many supports.
+\end{proof}
+
+\subsection{A shorter proof for \texorpdfstring{$d\ge10^8$}{larger dimensions}}
+At the larger cutoff the normalization in Lemma~\ref{lem:normalized},
+the weights in Lemma~\ref{lem:circle} and the inverse series in
+\eqref{eq:inverse} can all be omitted. We give the estimates to
+separate the basic rigidity argument from these refinements.
+
+Pair first at $-0.9$. Corollary~\ref{cor:bounded} gives $b\le2680$.
+With two orthonormal relations in the unscaled coefficient space
+the mean $\ell_1$ norm on their circle is at most
+$(2/\pi)\sqrt{2m_0}$. Thus $\sum q_i^2\ge\pi^2/(8m_0)$ and
+$t^2\ge c\pi^2/8$ in Lemma~\ref{lem:circle}. At $c=0.9$ this
+gives $t>1.05$ and $C_F\sqrt s>0.03$, and at $c=0.999$ it gives
+$t>1.1$ and $C_F\sqrt s>1/16$. In the exceptional block,
+$Q_{ij}\le0.901$ and $\norm Q^2\le(1+bp)^2<1.001$. The same
+row calculation as in Proposition~\ref{prop:match} gives
+$\tr Q^2/b\le(1.001+0.901^2)/2<0.907$ and $\tr G_E^2/b<1.91$
+if $b>0$. Since $(2-0.035)^2/2>1.93$, the top $b/2+1$ singular
+directions permit $C_F=\sqrt{b/0.035}$, contradicting
+$C_F\sqrt s>0.03$. Setting aside one pair at a time gives
+$\eps<2s/0.03^2<0.001$, then $\eps<512s$ as before.
+The sum of defects over pairs is at most $134$.
+
+Now use $L\le67$, $B=\sum|\Delta_i|\le68$, $a<10^{-5}$,
+$\norm{X_\pm}\le5/2$ and $\norm U,\norm W\le\sqrt3$.
+The proof of Lemma~\ref{lem:mass} gives
+\[
+ \norm v^2\le2.1B,\quad \sum\Delta_i\ge-0.01B,\quad
+ \one^TR\one\le11B,\quad
+ \norm{E_0}^2\le4\cdot257\cdot11\cdot68/d<0.09^2.
+\]
+The inverse norms are below $(5/2)/0.9<3$, so $\norm{U\one}\le33B$.
+Use just the first equality of \eqref{eq:ambient}. The right side
+of the center test is now bounded by
+\[
+ \sum_{j,l}|(E_0)_{jl}|\norm{U^T x_j^-}\norm{U^T N^T\mathbf e_l}
+                    \le11B(58/\sqrt d)(7/4)\cdot3 ,
+\]
+where $\mathbf e_l$ is a coordinate vector. Using
+$\sum_i\norm{u_i}\le\sqrt{67m}$ in \eqref{eq:center} gives
+\[
+ \omega\sum_i\Delta_i^+
+   \le\frac{11\cdot58\cdot(7/4)\cdot3+2\sqrt{67}\cdot33}{\sqrt d}\,B
+   \le0.4B .
+\]
+Again $B\le(0.8/0.99+0.01)B$, which forces $B=0$.
+
+\subsection{Stability at the first even excess}
+For fixed $d\ge3$, B\"or\"oczky et al.\
+\cite[Theorem~1.1]{BBGK} proved stability of the orthoplex for
+$2d$ points at sufficiently small positive ceilings.
+Here we let the dimension grow and take $2d+2$ points.
+Keep $s=1/(m+1)$ as the reference value and allow a larger
+ceiling $\sigma=s+\tau$ with $d\sigma\to1$.
+
+\begin{proposition}\label{prop:stability}
+Let $m=d+1\to\infty$, $0\le\tau=o(1/m)$, and suppose $2m$ unit
+vectors in $\R^d$ have all distinct-label products at most $s+\tau$.
+For all sufficiently large $m$ they admit an oriented perfect
+matching with centers of squared lengths $e_i$ satisfying
+\begin{equation}\label{eq:stability}
+ \max_i\Delta_i^+=O(\tau),\qquad
+ \sum_i|\Delta_i|\le\big(\tfrac12+O(1/m)\big)m(m-1)\tau,
+ \qquad \Delta_i=e_i-s,
+\end{equation}
+and the cross Gram satisfies
+\begin{equation}\label{eq:stable-cross}
+            \sum_{ij}|(X_+^TX_-+\omega P)_{ij}|=O(m^2\tau).
+\end{equation}
+The coefficient $1/2$ in \eqref{eq:stability} is best possible.
+\end{proposition}
+\begin{proof}
+Apply Section~\ref{sec:pairs} at ceiling $\sigma$.
+Here $\Lambda=3+o(1)$, so $\excess=O(1)$.
+The unweighted circle argument of the preceding subsection still
+gives $C_F\sqrt{\sigma}>0.03$ at $c=0.9$, since $m\sigma\to1$
+and $0.9\pi^2/8>1.05^2$. Pairing at $-0.9$ leaves $b=O(1)$
+labels. If $b>0$, the same exceptional block estimates apply
+since $b\sigma=o(1)$. They give $C_F=O(1)$, a contradiction.
+Setting aside each pair in turn gives $e_i=O(1/m)$ uniformly.
+Also $L=O(1)$ and $\norm{X_\pm}=O(1)$.
+
+Orient a relation as in \eqref{eq:relation}, retaining
+$\Delta_i=e_i-s$, $B=\sum|\Delta_i|$ and $a=\max|\Delta_i|$.
+Put $\Xi=m(m-1)\tau$, $B_0=B+\Xi$ and
+$E_0=X_+^TX_-+\omega P$. Now $(E_0)_{ii}=2\Delta_i$ and
+$(E_0)_{ij}\le\tau$ off the diagonal. Testing on $q=\one+v$
+and using $\sum_{i\ne j}q_iq_j=m(m-1)-\norm v^2$ gives
+\[
+  (\omega+\tau-2a)\norm v^2+\norm{Uq}^2
+       \le 2\sum_i\Delta_i+\Xi+4\sqrt{aB}\norm v.
+\]
+Thus $\norm v^2=O(B_0)$ and, by completing the square,
+$\sum_i\Delta_i\ge-\Xi/2-O(B/m)$ since $a=O(1/m)$.
+
+The positive entries of $E_0$ sum to at most $2B+\Xi$.
+Its total sum is $\norm{U\one}^2-\norm{Wv}^2\ge-O(B_0)$,
+so $R=|E_0|$ entrywise has total sum $O(B_0)$.
+All entries are $O(1/m)$ by \eqref{eq:signed} and $e_i=O(1/m)$.
+Thus $\norm R_F^2=O(B_0/m)=o(1)$, and
+$\norm{R\one}\norm{R^T\one}\le m\norm R_F^2=O(B_0)$.
+The inverse argument \eqref{eq:ambient}--\eqref{eq:inverse}
+applies, with $\sum_{ij}|(L_0)_{ij}|=O(B_0)$.
+
+For a pointwise version of the center test, observe that
+$|u_i\cdot x_j^\pm|=O(1/m)$ for all $i,j$. Moreover
+\[
+ X_-\one=-X_-L_0\one,\qquad X_+\one=-X_+L_0^T\one .
+\]
+Indeed $X_-(\omega I-E_0)^{-1}X_+^T=-I$ by the right inverse
+formula. Apply it to $X_-\one$ and use its transpose for $X_+\one$.
+It follows that $|u_i\cdot U\one|=O(B_0/m)$ and, by
+\eqref{eq:ambient}, $|u_i^T(M-\omega I)u_i|=O(B_0/m^2)$.
+Using \eqref{eq:center} with $\sigma$ in place of $s$ now gives
+\[
+ \omega e_i\le m\sigma^2-(e_i-\sigma)^2
+              -2\sigma u_i\cdot U\one+O(B_0/m^2)
+            \le\omega s+O(B_0/m^2).
+\]
+Consequently $B=2\sum\Delta_i^+-\sum\Delta_i\le\Xi/2+O(B_0/m)$.
+Absorb the term in $B/m$ to obtain both assertions, including
+when $\tau=0$. For the regular simplex and its negatives,
+$\tau=1/(m-1)-s$ and $e_i=0$ for every opposite pair. Then
+$B=ms=\Xi/2$. Every other pairing violates the first estimate
+for large $m$.
+\end{proof}
+
+\section{Reciprocal matrices and exact examples}\label{sec:examples}
+
+Keep $m=d+1$, $s=1/(m+1)$ and $\omega=1-s$. We give coordinates
+that work for equality and approximations at every order.
+They will also describe all the minimizers for
+$\kappa_1$ in Section~\ref{sec:strict}.
+
+\subsection{A single symmetric matrix}
+For real symmetric $V$ write
+$\HH(V)=\sqrt{I+V^2}-I$, using the positive square root.
+Put $H=\HH(V)$. The identities
+\begin{equation}\label{eq:square}
+ 2H+H^2=V^2,\qquad
+ \sum_j\big((2/m-H_{ij})^2-V_{ij}^2\big)
+          =4/m-2H_{ii}-4(H\one)_i/m
+\end{equation}
+follow by squaring and taking diagonal entries.
+
+\begin{proposition}[Reciprocal construction]\label{prop:reciprocal}
+Let $V=V^T$ have order $m\ge2$, zero diagonal and $V\one=0$.
+Suppose
+$H=\HH(V)$ has constant diagonal $a$ and
+\begin{equation}\label{eq:reciprocal-cap}
+                    H_{ij}+|V_{ij}|\le2/m\quad(i\ne j).
+\end{equation}
+Then $a\le2/m$ and
+\begin{equation}\label{eq:reciprocal}
+ \frac1{1-1/m+a}
+ \begin{pmatrix}
+ P+H-V&-P\\
+ -P&P+H+V
+ \end{pmatrix}
+\end{equation}
+is the Gram matrix of $2m$ unit vectors in dimension $m-1$
+with largest product $1/(m-1+ma)$. The case $a=2/m$ is exactly
+\eqref{eq:equality}, with
+\begin{equation}\label{eq:dictionary}
+        V=C_+-C_-,\qquad S=C_++C_-=2J/m-H .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $H\one=0$, the left side of the second identity in
+\eqref{eq:square} is $4/m-2a$. All summands are nonnegative,
+including the square at $i=j$. This gives the bound on $a$.
+Both constant directions in \eqref{eq:reciprocal} vanish. On a
+nonconstant eigenmode of $V$ of eigenvalue $x$, the unscaled
+diagonal entries are $\sqrt{1+x^2}\mp x$, positive reciprocals,
+and the cross entry is $-1$. Each block is positive semidefinite
+of rank one. The normalization gives unit
+diagonal and \eqref{eq:reciprocal-cap} bounds all off-diagonal
+products by the unmatched cross entry.
+
+At $a=2/m$ every summand vanishes, hence $S_{ij}=|V_{ij}|$
+for $S=2J/m-H$. The matrices $(S\pm V)/2$ have disjoint
+supports, zero diagonal and row sums one. On $\one^\perp$ the
+two factors $I-2C_\pm$ are $\sqrt{I+V^2}\mp V$, and on constants
+both have eigenvalue $-1$. This proves \eqref{eq:pair}.
+Conversely, for a stochastic pair define $V,S$ by the first
+equalities in \eqref{eq:dictionary}. On $\one^\perp$, $I-S$
+is the average of two positive inverse matrices. Commutation
+gives $(I-S)^2=I+V^2$ there. On constants $S$ has eigenvalue
+two and $V$ vanishes. Thus $S=2J/m-H$, so $H_{ii}=2/m$ and
+disjointness gives \eqref{eq:reciprocal-cap}.
+\end{proof}
+
+For later use, if the scalar factor in \eqref{eq:reciprocal}
+is $\xi$, the change to the paired coordinates of \eqref{eq:blocks}
+gives
+\begin{equation}\label{eq:half}
+ K=\xi H/2,\qquad A=-\xi V/2,\qquad T=\xi(P+H/2).
+\end{equation}
+Here $\ker T$ consists of the constants and $K=AT^\dagger A^T$.
+Indeed $V^2=H(2I+H)$. The centers fit entirely in the span of
+the half-differences.
+
+Equation~\eqref{eq:half} explains the coefficient in
+\eqref{eq:stability}. If the largest product is $\sigma=\xi/m$,
+then every pair has
+\begin{equation}\label{eq:sharpness}
+   e_i=\xi a/2=\frac{1-(m-1)\sigma}{2},\qquad
+        \sum_i|e_i-s|=\tfrac12m(m-1)(\sigma-s).
+\end{equation}
+This identity holds throughout the reciprocal construction.
+
+We record how the constraint behaves under scaling. For
+$0\le z\le1$ the scalar function $f(x)=\sqrt{1+x^2}-1$
+satisfies $z^2f(x)\le f(zx)\le zf(x)$ by rationalization and
+convexity, respectively. Thus
+\begin{equation}\label{eq:radial}
+          0\preceq zH-\HH(zV)\preceq z(1-z)H .
+\end{equation}
+Since $H_{ii}\le2/m$, the middle matrix has absolute entries
+at most $2z(1-z)/m$. It follows that
+\[
+        \HH(zV)_{ij}+z|V_{ij}|\le (2/m)z(2-z)\le2/m .
+\]
+To apply Proposition~\ref{prop:reciprocal} along this path one
+need only check that $\HH(zV)$ still has constant diagonal.
+
+The same form describes codes near the first minimum. The
+following approximation uses reciprocal blocks without requiring
+the exact diagonal or the inequalities \eqref{eq:reciprocal-cap}.
+
+\begin{corollary}\label{cor:stable-gram}
+Under the hypotheses of Proposition~\ref{prop:stability}, order the
+labels by its matching. There is a symmetric $V$ with $V\one=0$
+and entries $O(1/m)$ for which, writing $H=\HH(V)$,
+\[
+ \left\lVert G-\omega\begin{pmatrix}
+ P+H-V&-P\\-P&P+H+V
+ \end{pmatrix}\right\rVert_F
+             =O\big(\min\{m^2\tau,\sqrt{m\tau}\}\big)=o(1).
+\]
+\end{corollary}
+\begin{proof}
+Let $\epsilon=\norm{E_0}_F$ for the error in \eqref{eq:stable-cross}.
+Its absolute entry sum is $O(m^2\tau)$ and its entries are
+$O(1/m)$, giving both bounds for $\epsilon$.
+Write $G_\pm=X_\pm^TX_\pm$. The restrictions of $X_\pm$ to
+$\one^\perp$ have bounded inverses since $\epsilon=o(1)$.
+Testing the cross Gram and its transpose on $\one/\sqrt m$
+therefore gives $\norm{X_\pm\one}/\sqrt m=O(\epsilon)$, whence
+$\norm{G_\pm-PG_\pm P}_F=O(\epsilon)$. Also
+$\norm{X_+X_-^T+\omega I}_F=O(\epsilon)$ by \eqref{eq:ambient}.
+Multiplication by $X_+^T$ and $X_-$ yields
+$\norm{G_+G_--\omega^2P}_F=O(\epsilon)$.
+
+Put $B_\pm=PG_\pm P/\omega+J/m$,
+$V=(B_--B_+)/2$ and $S=(B_++B_-)/2$. Then $V\one=0$ and
+its entries are $O(1/m)$ since $G_--G_+=-2(A+A^T)$ and
+\eqref{eq:signed} applies. We have
+\[
+ S^2-V^2=\sym(B_+B_-),\qquad
+                  \norm{S^2-(I+V^2)}_F=O(\epsilon).
+\]
+As $S\succeq0$ and $\sqrt{I+V^2}\succeq I$, taking square roots
+here costs at most the same Frobenius error. In their two
+eigenbases this follows from $|x-y|\le|x^2-y^2|$ for
+$x\ge0$, $y\ge1$. Substitution gives the assertion.
+\end{proof}
+
+\subsection{Testing a coloring}
+Disjointness suggests assigning each edge of the complete graph
+to one of two colors before solving for its weight. Edges of
+weight zero may receive either color. Let $\circ$ denote entrywise
+multiplication.
+
+\begin{proposition}[Coloring test]\label{prop:color}
+Let $E$ be any symmetric matrix of order $m\ge2$ with zero diagonal
+and other entries $\pm1$. There is exactly one symmetric solution to
+\begin{equation}\label{eq:fp}
+                   V=E\circ(2J/m-\HH(V)).
+\end{equation}
+A stochastic pair supported on the prescribed signs exists if and
+only if $V\one=0$. It is then $C_\pm=(2J/m-\HH(V)\pm V)/2$.
+\end{proposition}
+\begin{proof}
+The matrix $\HH(V)$ is positive semidefinite with
+$\norm{\HH(V)}_F\le\norm V_F$. Removing the diagonal of a positive
+semidefinite matrix reduces its Frobenius norm by a factor at most
+$\sqrt{1-1/m}$. Indeed the sum of the squared diagonal entries is
+at least the squared trace divided by $m$, and the trace dominates
+the Frobenius norm. Thus the map in \eqref{eq:fp} preserves the
+closed Frobenius ball of radius $R=2/(1-\sqrt{1-1/m})$, and
+every fixed point lies there.
+
+For $\norm X,\norm Y\le R$, the Lipschitz constant of $\HH$ in
+Frobenius norm is at most $R/\sqrt{1+R^2}<1$. To see this, use
+eigenbases $u_i,v_j$ of $X,Y$ with eigenvalues $\lambda_i,\mu_j$.
+The $ij$ entry of $\HH(X)-\HH(Y)$ between these bases is
+$(f(\lambda_i)-f(\mu_j))u_i^Tv_j$ for $f(t)=\sqrt{1+t^2}-1$.
+Use the derivative bound for $f$ and sum the squares. Taking the
+entrywise product with $E$ cannot increase the norm. The contraction
+principle gives existence and uniqueness.
+
+Write $H=\HH(V)$, $a_i=H_{ii}$. Only the diagonal summand
+survives on the left of \eqref{eq:square}, so
+\begin{equation}\label{eq:row-square}
+             2(a_i-2/m)+(a_i-2/m)^2=-4(H\one)_i/m .
+\end{equation}
+If $V\one=0$ then $H\one=0$, and $a_i\ge0$ forces $a_i=2/m$.
+Positivity gives $|H_{ij}|\le2/m$, so \eqref{eq:fp} implies
+\eqref{eq:reciprocal-cap}. Apply Proposition~\ref{prop:reciprocal}.
+The converse follows from \eqref{eq:dictionary} and disjointness.
+\end{proof}
+
+In particular every vertex-transitive graph isomorphic to its
+complement supplies a stochastic pair. Color its edges positive.
+By uniqueness every color-preserving automorphism preserves $V$,
+so the row sums are constant. A color swap takes $V$ to $-V$,
+forcing those sums to vanish.
+
+\begin{lemma}[Identical columns and isometries]\label{lem:twins}
+For distinct $i,j$, simultaneous zeros $(C_+)_{ij}=(C_-)_{ij}=0$
+are equivalent to the corresponding columns agreeing in both
+matrices. Between different classes of identical columns exactly
+one support occurs. For $m\ge9$ two codes of the form
+\eqref{eq:equality} are isometric if and only if their stochastic
+pairs agree up to simultaneous permutation and interchange of
+the two matrices.
+\end{lemma}
+\begin{proof}
+On $\one^\perp$ put $B=I-2C_+$. Then
+$C_++C_-=I-(B+B^{-1})/2\preceq0$. Simultaneous zeros give
+zero quadratic form on $\mathbf e_i-\mathbf e_j$, so this vector
+belongs to the one-eigenspace of $B$. The converse follows from
+zero diagonals. Disjointness gives the support assertion.
+
+By \eqref{eq:dictionary} and $|H_{ij}|\le2/m$, each stochastic
+entry is at most $4/m$. Thus every product outside the matching
+is at least $s-8\omega/m=-7s$, strictly greater than $-1+2s$
+for $m\ge9$. The matching is intrinsic. Join two matched pairs
+if some product between them is less than $s$. This graph is
+complete multipartite on the classes just found, with at least
+two classes by stochasticity. On each edge exactly one of the
+four products is less than $s$, and its endpoints must be on the
+same side in any representation \eqref{eq:equality}. Connectivity
+determines the two sides up to simultaneous reversal. The two
+within-side Grams now recover the matrices. The converse is
+immediate from \eqref{eq:equality}.
+\end{proof}
+
+\subsection{Repetition and the Petersen code}
+From a pair of order $\ell$ one obtains a pair of order $\ell t$
+by replacing each matrix by its tensor product with $J_t/t$.
+This stochastic orthogonal projection preserves the product
+equation and the extra directions have eigenvalue zero for both
+matrices. For example two complementary five-cycles with weights
+$1/2$ have product $1/4$ off the diagonal and zero on it.
+Their largest nonconstant eigenvalue is $(\sqrt5-1)/4<1/2$.
+They give examples at every order divisible by five.
+
+For these examples, rotations of the cycle and permutations
+within each repeated class preserve $V$ and act transitively.
+Thus $\HH(zV)$ has constant diagonal for all $0\le z\le1$.
+The largest product varies continuously from $1/(m-1)$ to $s$,
+so \eqref{eq:sharpness} shows that the coefficient $1/2$ is sharp
+even for arbitrarily small positive gaps. For large $m$ the
+indicated pairs are intrinsic throughout this path, since their
+products tend uniformly to $-1$ and every other product is $O(1/m)$.
+
+At order five and $z=1$ the Gram is the Petersen code. The normalized edge
+midpoints of a regular simplex with five vertices have product
+$1/6$ on intersecting edges and $-2/3$ on disjoint edges.
+Split the edges into two complementary five-cycles and pair
+each edge with the unique disjoint edge of the other cycle.
+
+\subsection{The two character matrices}
+The same finite-field identity produces equality examples here
+and antipodal codes for growing excess in Section~\ref{sec:upper}.
+
+\begin{lemma}\label{lem:character}
+For an odd prime power $q$, let $\chi$ be the quadratic character
+of $\F_q$, extended by $\chi(0)=0$. Put $E_{ij}=\chi(i-j)$.
+Then $E\one=0$, $EE^T=qI-J$ and $E^T=\chi(-1)E$, with
+$\chi(-1)=(-1)^{(q-1)/2}$.
+\end{lemma}
+\begin{proof}
+The row sums and transpose identity follow from the multiplicative
+group of the field. The diagonal of $EE^T$ is $q-1$. For $a\ne0$
+the number of solutions of $y^2=x(x-a)$ is
+$q+\sum_x\chi(x)\chi(x-a)$. The invertible affine change giving
+$(2x-a-2y)(2x-a+2y)=a^2$ counts $q-1$ solutions. This gives the
+off-diagonal entries.
+\end{proof}
+
+\begin{proof}[Proof of attainment and multiplicity in Theorem~\ref{thm:exact}]
+For a prime power $q\equiv1\bmod4$ the character matrix is
+symmetric. The Paley graph and its complement give
+\[
+                   C_\pm=(J-I\pm E)/(q-1).
+\]
+Indeed the matrices are stochastic, $E^2=qI-J$ verifies the product
+equation, and the nonconstant eigenvalues
+$(-1\pm\sqrt q)/(q-1)$ are less than $1/2$.
+When $m=qt$, repeat to order $m$. All products outside the matching
+are either $s$ or $s-4\omega/(t(q-1))$.
+
+For $m\ge10$, $t(q-1)=m(1-1/q)\ge8>4$, so the matched product
+is strictly smallest. Two pairs have all four products between
+them equal to $s$ exactly when they come from the same index.
+Thus $q$ counts the classes in Lemma~\ref{lem:twins}. Distinct
+such divisors give nonisometric codes.
+
+For completeness, the sum of reciprocals of primes $p\equiv1\bmod4$
+diverges. Multiply the Euler products of $\zeta(z)$ and
+$\sum_{j\ge0}(-1)^j/(2j+1)^z$ for real $z>1$ to obtain
+\[
+ (1-2^{-z})^{-1}\prod_{p\equiv1\bmod4}(1-p^{-z})^{-2}
+                  \prod_{p\equiv3\bmod4}(1-p^{-2z})^{-1}.
+\]
+The alternating series is at least $1-3^{-z}$. The first and last
+factors stay bounded as $z\downarrow1$, so the logarithm of the
+middle product diverges. Since $-\log(1-p^{-z})\le2/p$, the
+assertion follows.
+Take a finite set of primes from this divergent sum, omitting
+divisors of the modulus of a fixed progression. By the Chinese
+remainder theorem their divisibility indicators for $m=d+1$ are
+independent Bernoulli variables in relative natural density,
+with means $1/p$. The sum has variance at most its mean, which
+can be taken arbitrarily large. Chebyshev's inequality gives
+relative density one for having at least $N$ such divisors.
+\end{proof}
+
+\subsection{Further exact families}
+With complementary nonempty supports and weights constant within
+each color, the first support is precisely a strongly regular graph
+with parameters
+\[
+                   (m,l,(3l-m-1)/2,l/2).
+\]
+Indeed for adjacency matrix $B$ and degree $l$ put
+$C_+=B/l$ and $C_-=(J-I-B)/(m-1-l)$. The product equation becomes
+$2B^2+(m+1-2l)B-lI=lJ$, giving both common-neighbor counts and
+the converse. The quadratic on $\one^\perp$ has opposite-sign
+roots and is positive at $l/2$, as required. For example take the
+nonzero vectors of $\F_2^{2a}$, $a\ge2$, joining pairs with
+symplectic product one for a nondegenerate alternating form.
+Every degree is $4^a/2$ and two distinct nonzero labels give
+independent equations with $4^a/4$ common solutions.
+
+Nonuniform weights also occur. Take the nonincidence matrix $B$
+between points and hyperplanes of projective $a$-space over
+$\F_4$, $a\ge1$. Put $l=4^a$ and $v=(4l-1)/3$. There are $v$
+points, $(l-1)/3$ hyperplanes through one point and $(l/4-1)/3$
+through two distinct points. By duality the same counts apply
+with points and hyperplanes interchanged. Thus $B$ has row and
+column sums $l$ and $BB^T=B^TB=(l/4)I+(3l/4)J$. A pair of order
+$2v$ is
+\[
+ C_+=\frac1l\begin{pmatrix}0&B\\B^T&0\end{pmatrix},\qquad
+ C_-=\frac1{l-1}\begin{pmatrix}(J-I)/2&J-B\\J-B^T&(J-I)/2\end{pmatrix}.
+\]
+The counts give the row sums and $(I-2C_+)(I-2C_-)=I$ by block
+multiplication. Off constants $C_+$ has eigenvalues $-1$ and
+$\pm1/(2\sqrt l)$. For $a=2$ the order is $42$, outside the
+prime-power divisibility criterion of Theorem~\ref{thm:exact}.
+
+\subsection{Orders without a known exact pair}
+For every large $m$, Appendix~\ref{sec:path} constructs a symmetric
+circulant $V$ satisfying Proposition~\ref{prop:reciprocal} with
+\[
+                 a=2/m+O(\sqrt{\log m}\,m^{-5/2}).
+\]
+The construction varies the coloring in Proposition~\ref{prop:color}
+along a path of balanced sign swaps. A small correction at a change
+of sign of the fixed point's row sum suffices. The resulting product
+$1/(m-1+ma)$ proves \eqref{eq:all-orders}.
+
+We can now apply Proposition~\ref{prop:stability} to every
+optimal code, with $\tau=O(\sqrt{\log m}\,m^{-7/2})$. Both
+$\sum_i |e_i-s|$ and the Frobenius error in
+Corollary~\ref{cor:stable-gram} are $O(\sqrt{\log m}\,m^{-3/2})$,
+hence $o(s)$. The argument for the fixed limits below will use
+only the leading scale $1/d$.
+
+\section{Removing the unpaired labels}\label{sec:projection}
+
+Return to the notation of Section~\ref{sec:pairs}, now along a
+sequence with $d\to\infty$. We adapt the exceptional-column
+projection of He \cite[\S2]{He} to a varying number of exceptions.
+For fixed excess it preserves all four endpoint inequalities
+up to a small error in Frobenius norm. For growing excess we need
+an estimate that allows a few large weights. Assume
+\begin{equation}\label{eq:conditions}
+ \delta=o(1),\qquad s=o(\delta),\qquad m\sim d,\qquad
+                    sb=o(1),\qquad sL=o(1).
+\end{equation}
+
+\begin{lemma}[Weighted projection]\label{lem:projection}
+There is an orthogonal projection $R$ onto the span of
+$\ell=\lceil b/2\rceil$ columns of $Y$, of rank $\ell$, and
+there are weights $t_i\ge1$ such that
+\begin{align}
+ (x_i^\sigma)^T(I-R)x_j^\tau&\le s t_i t_j
+                    &&(i\ne j,\ \sigma,\tau=\pm1),\label{eq:projected}\\
+ \norm{Rw_i}^2&=O(bs^2+e_i)=O(\delta).\label{eq:wloss}
+\end{align}
+Moreover for some $v\in\operatorname{ran}R$ and $M\ge0$,
+\begin{equation}\label{eq:weights}
+ t=(1+2sM)\one-2U^Tv,\qquad \norm v^2=M+sM^2=O(b).
+\end{equation}
+In particular $(I-R)U,(I-R)W$ lie in dimension $d-\ell=m-h$.
+\end{lemma}
+\begin{proof}
+For $b=0$ take $R=0$, $M=0$, $v=0$ and $t=\one$. Otherwise
+$Q=Z_{EE}$ has norm at most $1+bp=1+o(1)$. Choose a positive
+vector $z$ with $Qz\le1.1z$, for instance
+$(I-Q/1.1)^{-1}\one$. Bipartition the labels to maximize the
+total crossing weight with weights $Q_{ij}z_i z_j$. At least
+half the incident weight at each vertex crosses, by comparison
+with moving the vertex. Take any $\ell$ labels in the larger
+part. On the selected principal submatrix $Q_0$ we have
+$Q_0z_0\le0.55z_0$. Diagonal scaling bounds the spectral radius,
+hence $\norm{Q_0}\le0.55$.
+
+Let $Y_0$ consist of the selected columns. Define
+\[
+ C_0=((1-s)(I-Q_0))^{-1},\qquad M=\one^TC_0\one,\qquad
+ R=Y_0(Y_0^TY_0)^{-1}Y_0^T.
+\]
+The geometric series gives entrywise nonnegativity of $C_0$.
+Its norm is bounded, $M=O(b)$, and $Y_0^TY_0=C_0^{-1}+sJ$
+has spectrum bounded above and away from zero. This proves the
+rank assertion and \eqref{eq:parity} gives the dimension.
+
+For a paired endpoint $x$ put
+$F_x=s\one-Y_0^Tx\ge0$ and $t_x=1+\one^TC_0F_x\ge1$.
+Using
+$(C_0^{-1}+sJ)^{-1}=C_0-s C_0JC_0/(1+sM)$ gives, for distinct
+paired endpoints,
+\begin{equation}\label{eq:remove}
+ x^T(I-R)y=x^Ty-s+\frac{s\,t_x t_y}{1+sM}-F_x^TC_0F_y
+                                                \le s t_x t_y .
+\end{equation}
+Take $v=Y_0 C_0\one$. The two excesses $t_{x_i^\pm}-1$ are
+nonnegative and sum to $2(sM-v^Tu_i)$. Thus $t_i$ in
+\eqref{eq:weights} bounds both endpoint weights. The formula for
+$\norm v^2$ follows from the Gram of $Y_0$. Finally
+$\norm{Y_0^Tw_i}\le s\sqrt b+\norm{Y_0^Tu_i}$ by
+\eqref{eq:signed}. The uniform spectral bounds for $Y_0^TY_0$
+and $bs^2=o(\delta)$ prove \eqref{eq:wloss}.
+\end{proof}
+
+The product form of the right side of \eqref{eq:projected} will
+be important. The Gram matrix of all exceptional columns could
+be singular or poorly conditioned. The selected columns give both
+a controlled inverse and precisely the dimension in
+Lemma~\ref{lem:schur}.
+
+\section{Fixed excess and a minimum over kernels}\label{sec:operators}
+
+Fix an integer $h\ge1$. On real $L^2[0,1]$ with Lebesgue measure,
+identify a bounded measurable kernel with its integral operator.
+Write $J$ for the kernel identically one, the projection onto
+constants. Let $D,K$ be symmetric bounded kernels, $A$ a bounded
+kernel, and $T=I-D$. Let $\Pi$ project onto $\ker T$ and write
+$r=\rank\Pi$. Since $D$ is compact, $r$ is finite and $T$ has
+a bounded inverse on $(\ker T)^\perp$. Extend this inverse by zero
+to obtain $T^\dagger$.
+
+A triple $(D,A,K)$ is \emph{admissible at cost $c$} if
+\begin{equation}\label{eq:admissible}
+ \begin{gathered}
+ T\succeq0,\qquad r\ge h,\qquad A\Pi=0,\\
+ F=K-AT^\dagger A^*\succeq0,\qquad \rank F\le r-h
+ \end{gathered}
+\end{equation}
+and, almost everywhere, for all $\sigma,\tau\in\{-1,1\}$,
+\begin{equation}\label{eq:four-limit}
+       K(x,y)+\sigma A(y,x)+\tau A(x,y)-\sigma\tau D(x,y)\le c .
+\end{equation}
+These are exactly the rank and sign conditions
+\eqref{eq:finite-rank} and~\eqref{eq:four}, with the identity
+operator in $T$ kept separate from its kernel part. For example,
+take $D$ to be the projection onto the indicators of $h$ equal
+intervals, so its kernel is $h$ on their squares and zero elsewhere.
+This is feasible with $K=A=0$ and $c=h$.
+
+For a matrix of order $m$ use the kernel equal to $m$ times
+each entry on the rectangles of the partition into $m$ equal intervals.
+For a finite code let $D_m,A_m,K_m$ be the blocks in
+\eqref{eq:blocks} after
+pairing at $\delta=d^{-1/2}$ and projecting off the directions
+of Lemma~\ref{lem:projection}.
+
+\begin{theorem}[Limit and recovery]\label{thm:minimum}
+Let $k\in\{2h-1,2h\}$. For codes with ceilings $s$ such that
+$ds\to c<\infty$, the three associated kernels have, after a
+common relabeling and passage to a subsequence, limits in
+operator norm and weakly in $L^2$. Every such limit is an
+admissible triple at cost $c$. In fact the center kernels $K_m$
+converge strongly in $L^2$, and for the projected blocks
+\begin{equation}\label{eq:trace-loss}
+  \tr K_m=\tr K+\norm{A_m-A}_{L^2}^2+o(1),\qquad 0\le\tr K\le c.
+\end{equation}
+
+Conversely every admissible triple at cost $c$ is a \emph{strong}
+$L^2$ limit of the associated kernels of codes of $2d+k$ points
+with ceiling at most $(c+o(1))/d$ in every sufficiently large
+dimension, for either choice of $k$. Consequently both limits in
+\eqref{eq:fixed} exist and
+\[
+        \kappa_h=\min\{c:\text{there is an admissible triple at cost }c\}.
+\]
+\end{theorem}
+
+\subsection{Finite arrays with bounded entries}
+Suppose first that $ds\to c<\infty$. Following the pairing and
+clipping arguments of He \cite[Lemmas~2.1 and~2.2]{He}, we
+reduce to three uniformly bounded kernels. Corollary~\ref{cor:bounded}
+gives $\excess=O(1)$. Take $\delta=d^{-1/2}$. By
+\eqref{eq:account}, $b=O(\sqrt d)$, $L=O(1)$, and
+\eqref{eq:conditions} holds. Apply Lemma~\ref{lem:projection}.
+For $\bar U=(I-R)U$, $\bar W=(I-R)W$ put
+\[
+  D_m=I-\bar W^T\bar W,\qquad A_m=\bar U^T\bar W,\qquad
+                          K_m=\bar U^T\bar U .
+\]
+The matrices satisfy Lemma~\ref{lem:schur} in dimension $m-h$.
+For $i\ne j$ the expression \eqref{eq:four} is bounded by
+$s t_i t_j$. From \eqref{eq:weights} and $\norm U_F^2=L$ we get
+\[
+ \norm{t-\one}=O(sb\sqrt m+\sqrt b)=o(\sqrt m),\qquad
+                       \norm{s(tt^T-J)}_F=o(1).
+\]
+Also $(D_m)_{ii}=e_i+\norm{Rw_i}^2=O(e_i+bs^2)$, and
+$|(A_m)_{ii}|=|u_i^TRw_i|=O(e_i+bs^2)$ by orthogonality before
+projection and \eqref{eq:wloss}. Together with $(K_m)_{ii}\le e_i$,
+the bounds $\max e_i=o(1)$, $\sum e_i=O(1)$ and $mbs^2=o(1)$
+give diagonals of Frobenius norm $o(1)$. Thus all four inequalities
+hold on all entries with right side $s$ up to a common nonnegative
+error of Frobenius norm $o(1)$.
+
+\begin{lemma}\label{lem:clip}
+Up to changes of Frobenius norm $o(1)$ the entries of $K_m$ are
+bounded in absolute value by $s$, and those of $D_m,A_m$ by $2s$.
+The changes preserve the four inequalities up to an error of
+Frobenius norm $o(1)$.
+\end{lemma}
+\begin{proof}
+We construct a matrix $V$ with column norms at most $\sqrt s$
+and $\norm{\bar U-V}=o(1)$. Project $\bar U$ onto its first
+$j$ left singular directions in $\operatorname{ran}(I-R)$.
+The operator norm of the remainder is $O(j^{-1/2})$. For fixed
+$\eta>0$ cover the unit sphere of these directions by finitely
+many caps with product to their poles at least $\alpha>1/(1+\eta)$.
+In one cap let $I_0$ index the projected columns of lengths $l_i$
+exceeding $(1+\eta)\sqrt s$. Projection is a contraction and the
+original center products are at most $s$, so
+\[
+ \alpha\sum_{i\in I_0}l_i
+ \le\norm{\sum_{i\in I_0}u_i}
+ \le\sqrt L+|I_0|\sqrt s
+ \le\sqrt L+\frac1{1+\eta}\sum_{i\in I_0}l_i .
+\]
+Thus the sum of long lengths is bounded for fixed $j,\eta$.
+Their maximum tends to zero. Discarding them costs $o(1)$ in
+Frobenius norm. Divide the remaining columns by $1+\eta$.
+Choosing first $j$ large, then $\eta$ small and then $d$ large
+proves the assertion. Both Frobenius norms are bounded, whence
+\[
+ \norm{K_m-V^TV}_F\le
+       (\norm{\bar U}_F+\norm V_F)\norm{\bar U-V}=o(1).
+\]
+Replace $K_m$ by $V^TV$. Averaging \eqref{eq:four} at fixed sign
+or fixed sign product bounds the absolute entries of $A_m,D_m$
+by $s-(V^TV)_{ij}\le2s$ up to the common error. Clipping them
+to $[-2s,2s]$ gives the stated changes.
+\end{proof}
+
+\subsection{Keeping a common labeling}
+The kernel of a matrix $B$ acts by $B$ on the normalized
+interval indicators and vanishes on their orthogonal complement.
+Its operator and Hilbert--Schmidt norms are the matrix operator
+and Frobenius norms. Since $ms\to c$,
+the modified kernels in Lemma~\ref{lem:clip} are uniformly bounded.
+
+\begin{lemma}[Simultaneous compactness]\label{lem:compact}
+For a fixed finite list of uniformly bounded step kernels on the
+same $m$ equal intervals, one can pass to a subsequence and
+permute the intervals in common so that every operator converges
+in operator norm and the kernels converge weakly in $L^2$ to
+kernels of the same bound.
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$. For each singular expansion keep the terms
+with singular value at least $\epsilon$. Their number is at most
+the squared Hilbert--Schmidt bound divided by $\epsilon^2$.
+The left and right unit singular functions in these terms are
+bounded by the kernel bound divided by $\epsilon$ by their
+singular equations. Quantize all these functions to a sufficiently
+fine fixed mesh. Their joint values give one partition of bounded
+size and approximants constant on its rectangles, within
+$2\epsilon$ in operator norm by summing the rank-one errors.
+Compression of each original operator to the partition averages
+therefore has error at most $4\epsilon$, by contraction on both
+sides. The same estimate holds on any refinement.
+
+Use nested partitions for $\epsilon=2^{-j}$ by refining with all
+previous levels. For each $m$ keep the first $m$ levels and order
+the original intervals lexicographically by cell labels. At any
+fixed level the cells are now intervals. Pass diagonally to
+convergence of their lengths and all bounded cell averages, padding
+by empty cells where necessary. At each such level the averaged
+kernels converge in $L^2$. The uniform approximation in operator
+norm gives a Cauchy subsequence. Further weak $L^2$ limits give
+the same operators by testing on product functions. The pointwise
+bounds pass by weak closedness.
+\end{proof}
+
+Apply Lemma~\ref{lem:compact} to all three modified kernels. The
+original $D_m,A_m,K_m$ have the same operator limits $D,A,K$ and
+the same weak kernel limits, by Lemma~\ref{lem:clip}. The four
+inequalities pass by weak closedness since their scaled error
+tends to zero in $L^2$ and $ms\to c$. Using the \emph{original}
+matrices, set $T_m=I-D_m$ on all of $L^2$. This is positive
+semidefinite, equal to the identity off the indicator space.
+Hence $T=I-D\succeq0$.
+
+\subsection{The residual rank}
+Small positive eigenvalues of $T_m$ may tend to zero. We keep
+them with its nullspace. Choose a cutoff strictly between zero
+and the positive spectrum of $T$, below one. By continuous
+functional calculus across the gap, the spectral projections
+$\Pi_m$ of $T_m$ below this cutoff converge in norm to $\Pi$,
+so eventually have the same rank $r$. The inverses $Q_m$ on
+their complementary spaces, extended by zero, converge to
+$T^\dagger$. On the indicator space $T_m=\bar W^T\bar W$
+has nullity at least $h$, hence $r\ge h$. Its small eigenvalues
+tend uniformly to zero, so $\norm{\bar W\Pi_m}\to0$ and
+$A\Pi=0$. On the same finite space,
+\[
+   K_m-A_m Q_m A_m^T
+          =\bar U^T(I-\bar W Q_m\bar W^T)\bar U .
+\]
+The subtracted matrix inside the parentheses projects onto an
+$(m-r)$-dimensional subspace of an ambient space of dimension
+$m-h$. Thus the residual is positive semidefinite of rank at
+most $r-h$. Both properties pass to the operator norm limit,
+the latter by continuity of singular values. This proves
+\eqref{eq:admissible} with the full residual constraint.
+
+We next prove \eqref{eq:trace-loss}. For any admissible triple
+$K$ is trace class, since $A$ is Hilbert--Schmidt and $F$ has
+finite rank. Also $K(x,y)\le c$ by averaging the four inequalities.
+Compress $K$ to the indicators of dyadic intervals of length
+$2^{-j}$. Each normalized indicator contributes at most $c2^{-j}$
+to the trace. The spaces increase to a dense union, so
+$\tr K\le c$. Since $\tr K_m\le L=O(1)$, positivity gives
+\[
+ \norm{K_m-K}_{L^2}^2\le(\tr K_m+\tr K)\norm{K_m-K}=o(1).
+\]
+
+Write $F_m=K_m-A_mQ_m A_m^*$. The traces of $F_m$ converge to
+$\tr F$ by the uniform rank bound. Also $Q_m-I=Q_m D_m-\Pi_m$
+has bounded Hilbert--Schmidt norm. Thus
+$A_m(Q_m-I)\to A(T^\dagger-I)$ in Hilbert--Schmidt norm.
+Indeed $(A_m-A)(Q_m-I)$ tends to zero in this norm by operator
+norm convergence of $A_m$, and so does $A(Q_m-T^\dagger)$.
+Pairing with $A_m$ weakly in $L^2$ now gives
+\[
+  \tr K_m-\norm{A_m}_{L^2}^2
+     =\tr F_m+\tr(A_m(Q_m-I)A_m^*)\longrightarrow
+                   \tr K-\norm A_{L^2}^2 .
+\]
+Expanding $\norm{A_m-A}_{L^2}^2$ proves \eqref{eq:trace-loss}.
+
+\subsection{Recovering every large dimension}
+Conversely suppose a triple is admissible at cost $c$. Averaging
+\eqref{eq:four-limit} and testing $K\succeq0$ on constants gives
+$c\ge0$. Put $m=d+h$. Draw $x_1,\ldots,x_m$ independently and
+uniformly on $[0,1]$, and form
+\[
+ D^0_{ij}=D(x_i,x_j)/m,\qquad A^0_{ij}=A(x_i,x_j)/m\quad(i\ne j),
+ \qquad D^0_{ii}=A^0_{ii}=0.
+\]
+Use bounded measurable representatives, symmetric for $D,K$.
+All asymptotic estimates in this construction hold in probability.
+
+Sorting provides a common labeling for the sampled matrices.
+
+\begin{lemma}[Sampling in order]\label{lem:ordered}
+Let $B$ be a bounded kernel. Sample $B(x_i,x_j)/m$ for $i\ne j$
+and set the diagonal to zero. After ordering the indices by
+the $x_i$, the resulting kernel converges to $B$ in $L^2$ in
+probability. This holds for any fixed finite list simultaneously.
+\end{lemma}
+\begin{proof}
+First take a step kernel on a fixed interval partition. The
+empirical proportions of the cells converge to their lengths.
+Since the samples are sorted, the boundaries of the empirical
+intervals converge to the original boundaries. The claim follows
+by boundedness, as the omitted diagonal squares have total area
+$1/m$. Now approximate $B$ in $L^2$ by such a step kernel $B'$.
+The expected squared Frobenius norm of the difference of their
+sample matrices is exactly $(1-1/m)\norm{B-B'}_{L^2}^2$, since
+only distinct samples are used and a common permutation preserves
+the norm. Markov's inequality and a union bound finish the proof.
+In fact this squared norm has variance $O(1/m)$, as only pairs of
+terms sharing an index contribute.
+\end{proof}
+
+In particular a cluster of $r$ eigenvalues of $D^0$ tends to one,
+with the others below one by a fixed gap. Indeed the lemma gives
+operator norm convergence after sorting, and $D$ has an isolated
+eigenvalue one of multiplicity $r$. Equivalently, for a partition
+kernel sampled including its diagonal, the nonzero spectrum is
+that of its cell table weighted on both sides by square roots
+of the empirical proportions. Deleting its diagonal costs
+$O(1/m)$ in operator norm. Sorting is only for comparing
+kernels. Estimates uniform in the indices can be proved before
+sorting, when the samples are independent.
+
+Let $P_m$ now denote the cluster projection. Set the cluster
+eigenvalues to one to obtain $D^1$. A unit cluster eigenvector
+has entries $O(m^{-1/2})$ by the row norm bound and its eigenvalue
+equation. Hence $(P_m)_{jj}=O(1/m)$ and $D^1-D^0$ is uniformly
+$o(1/m)$ entrywise, since $r$ is fixed. Put
+\[
+     T^1=I-D^1,\qquad Q^1=(T^1)^\dagger,\qquad A^1=A^0(I-P_m).
+\]
+To control every product after imposing this nullspace, we need
+uniform entry estimates, including a diagonal estimate obtained
+without sampling diagonal values of a kernel.
+
+Here and in Appendix~\ref{sec:path} we use two standard bounds
+for a real function $g$ of finitely many independent variables.
+Write $g^{(i)}$ for its value after independently resampling the
+$i$th input. For square integrable $g$ the Efron--Stein inequality gives
+the first bound below. If $|g-g^{(i)}|\le c_i$, $\sum c_i^2>0$
+and $v>0$, the bounded differences inequality gives the second.
+\begin{equation}\label{eq:resample}
+ \operatorname{Var}g\le\tfrac12\sum_i\E(g-g^{(i)})^2,\qquad
+ \Pr(|g-\E g|\ge v)\le 2\exp\big(-2v^2/\textstyle\sum_i c_i^2\big).
+\end{equation}
+To see both, expose the inputs in order. The increments of the successive
+conditional means are orthogonal. Given the past, the variance of
+each increment is half the mean squared change on resampling
+the current input, bounded after averaging by
+$\tfrac12\E(g-g^{(i)})^2$ by Jensen's inequality. For the second
+bound each centered increment has conditional range of length
+at most $c_i$. Its conditional log moment generating function
+at $z$ is at most $z^2 c_i^2/8$, since the second derivative
+is a tilted variance bounded by $c_i^2/4$. Iterate the conditional
+bounds and use exponential Markov with $z=\pm4v/\sum c_i^2$.
+
+\begin{lemma}[Uniform sampling]\label{lem:sampling}
+For any continuous real function $f$ on a common compact spectral
+interval, uniformly in $i,j$ including $i=j$,
+\[
+ m\big(A^0 f(D^0)(A^0)^T\big)_{ij}
+ =\ip{A(x_i,\cdot)}{f(D)A(x_j,\cdot)}_{L^2}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+For a monomial of degree $l$, expand the left side as an average
+over $l+1$ intermediate sample indices. Conditional on the endpoints
+(one sample if $i=j$), tuples meeting an endpoint or repeating an
+intermediate index occupy an $O_l(1/m)$ fraction. Each other tuple
+has the target integral as its conditional mean. Changing any one
+other sample changes the average by at most $C_l/m$. The second
+bound in \eqref{eq:resample} gives an exponentially small tail for each
+fixed positive tolerance, sufficient for all $m^2$ tests. Linearity
+gives the result for polynomials. Uniform polynomial approximation
+finishes the proof since $\sqrt m$ times each row norm of $A^0$
+and all $L^2$ row norms of $A$ are bounded.
+\end{proof}
+
+Choose a continuous function equal to one on a small neighborhood
+of one and zero on the remaining spectral region. Choose a second
+one equal to zero on this neighborhood and $(1-t)^{-1}$ on the
+remaining region. On $D^0$ these functions give $P_m,Q^1$ with
+probability tending to one. On $D$ they give $\Pi,T^\dagger$.
+Since $A\Pi=0$, almost every row function of $A$ is orthogonal to
+$\operatorname{ran}\Pi$. Apply the first cutoff on the diagonal
+in Lemma~\ref{lem:sampling} to obtain
+$\max_i\norm{(A^0P_m)_{i,*}}=o(m^{-1/2})$.
+Using $P_m^2=P_m$ and $\norm{P_m\mathbf e_j}^2=O(1/m)$ now
+gives $A^1-A^0=o(1/m)$ uniformly entrywise.
+
+The finite-rank positive operator $F$ in \eqref{eq:admissible}
+has a bounded feature map $z(x)\in\R^{r-h}$, with zero padding
+if necessary. Indeed its kernel
+\[
+     K(x,y)-\ip{A(x,\cdot)}{T^\dagger A(y,\cdot)}_{L^2}
+\]
+is bounded almost everywhere. Its nonzero eigenfunctions are
+bounded by their integral equations. Multiplying the orthonormal
+eigenfunctions by square roots of their eigenvalues gives $z$.
+Define
+\[
+       K^1=A^1Q^1(A^1)^T+
+                    \big(\ip{z(x_i)}{z(x_j)}/m\big)_{ij}.
+\]
+Since $P_m Q^1=0$, Lemma~\ref{lem:sampling} for the second cutoff
+gives $K^1_{ij}=K(x_i,x_j)/m+o(1/m)$ uniformly off the diagonal.
+The diagonal entries are $O(1/m)$ by the row norm and spectral
+gap bounds. All uses of almost-everywhere two-variable identities
+are at distinct independent samples.
+
+Now $T^1\succeq0$ has nullity $r$, $A^1P_m=0$ and the residual
+is a Gram matrix of rank at most $r-h$. Lemma~\ref{lem:schur}
+realizes $(D^1,A^1,K^1)$ by centers $u_i$ and half-differences
+$w_i$ in dimension $m-h=d$. All $2m$ endpoints $u_i\pm w_i$
+have squared norm $1+O(1/m)$ and within each pair the product is
+$-1+O(1/m)$. Between different pairs \eqref{eq:four} and
+\eqref{eq:four-limit} bound the products by $(c+o(1))/m$
+simultaneously. Normalizing preserves this upper estimate.
+
+To check convergence of the blocks, use the ordering of
+Lemma~\ref{lem:ordered}. Before normalization the three arrays
+$D^1,A^1,K^1$ differ from the corresponding sample matrices by
+$o(1)$ in Frobenius norm, by the uniform entry bounds. The full
+endpoint Gram has Frobenius norm $O(\sqrt m)$, since between
+different pairs all products are $O(1/m)$ in absolute value.
+Normalization changes it by $O(m^{-1/2})$ in Frobenius norm,
+as each scaling factor is $1+O(1/m)$. This also bounds the
+changes of its three blocks in paired coordinates. Pairing at
+$\delta=d^{-1/2}$ selects precisely the given pairs. We have
+therefore obtained strong $L^2$ convergence for the even excess.
+
+For the odd excess delete one endpoint of the last pair in the
+sorted order. The sole unpaired label is its partner. Projecting
+off this unit vector changes the remaining Gram entries by
+$O(1/m^2)$, since their products with it are $O(1/m)$.
+Deleting the last row and column of a paired block replaces its
+kernel $B_m(x,y)$ by $\theta B_m(\theta x,\theta y)$, where
+$\theta=(m-1)/m$. This operation is a contraction in $L^2$ and
+tends strongly to the identity, first on continuous kernels and
+then by density. Thus both parities have the same strong limit.
+All estimates hold simultaneously in probability. Letting the
+tolerance tend to zero sufficiently slowly gives deterministic
+choices in every sufficiently large dimension.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:minimum}]
+The lower limit of $d\rho(d,2d+2h-1)$ is finite. Split the dimension as
+evenly as possible among $h$ orthogonal spaces, take a regular
+simplex and its negatives in each, and delete one label.
+Starting at the odd lower limit, the preceding compactness
+argument produces a feasible triple at that cost. Recovery from
+any feasible triple bounds the even upper limit from above by
+its cost. Deletion gives the reverse ordering in every dimension,
+so the two limits and the minimum coincide.
+\end{proof}
+
+\section{Equality in the limiting bound}\label{sec:strict}
+
+The minimum lets us study equality directly. We first recover
+the strict lower bound of He \cite[Theorem~1.2]{He}. In the one
+remaining case we obtain a parametrization that contains all the
+finite equality examples of Section~\ref{sec:examples}.
+
+\subsection{The projection kernel}
+Let $z_1,\ldots,z_r$ be an orthonormal basis of $\ker T$.
+These functions are bounded by their eigenfunction equations
+$Dz_i=z_i$. Write $z(x)$ for the vector of values and
+\[
+       \Pi(x,y)=z(x)\cdot z(y),\qquad \int z(x)z(x)^T\dd x=I_r .
+\]
+We use $\Pi$ also for its kernel. Products of kernel values
+under integrals are pointwise. Put $H=c-K$ pointwise.
+Averaging \eqref{eq:four-limit} at fixed sign product gives
+$H\ge|D|$. Positivity of $K$ on constants and on the products
+$z_i z_j$ gives
+\[
+             \iint H\le c,\qquad \iint H\Pi^2\le cr ,
+\]
+since $\iint \Pi^2=r$. Therefore
+\begin{equation}\label{eq:projection-test}
+ r=\iint D\Pi\le\iint H|\Pi|
+              \le\sqrt{\iint H\ \iint H\Pi^2}\le c\sqrt r .
+\end{equation}
+This proves $c\ge\sqrt r\ge\sqrt h$.
+
+Suppose $c=\sqrt h$. Then $r=h$, $F=0$ and every inequality is
+an equality. In particular $K\one=0$ by positivity and
+$\iint K=0$. On $\{H>0\}$ we have $|\Pi|=\sqrt r$ and
+$D=\sgn(\Pi)H$ almost everywhere, while $D=0$ where $H=0$.
+Using $Dz_i=z_i$ we get
+\begin{equation}\label{eq:sphere}
+   \norm{z(x)}^2=\int D(x,y)\Pi(x,y)\dd y
+                  =\sqrt r\int H(x,y)\dd y=r
+\end{equation}
+almost everywhere. On $\{H>0\}$ take the two sign choices with
+$\sigma\tau=-\sgn(\Pi)$ in \eqref{eq:four-limit}. The terms
+$K-\sigma\tau D$ already sum to $c$, so
+\begin{equation}\label{eq:mixed}
+                 A(x,y)=\sgn(\Pi(x,y))A(y,x).
+\end{equation}
+On $\{H=0\}$ all four choices force both entries of $A$ to vanish.
+
+\subsection{Why equality fails for higher rank}
+Suppose $r\ge2$. Partition the sphere of radius $\sqrt r$ into
+finitely many measurable cells so small that any two vectors
+in the same cell have inner product strictly above $\sqrt r$.
+Pull back by $z$ and ignore null cells. On each cell square
+$H=0$ almost everywhere, so $K=c$ there. For any function $f$
+supported in a cell with integral zero, $\ip f{Kf}=0$ and hence
+$Kf=0$. By self-adjointness $K$ factors on both sides through
+the cell-constant functions. Its kernel is therefore constant
+almost everywhere on each cell rectangle. Testing with cell
+indicators divided by their measures shows that the table of
+values is positive semidefinite with diagonal $c$.
+
+Group cells with equal vectors in a Gram representation of the
+table. On each resulting group square $K=c$ and between distinct
+groups $H>0$. Write $\mu_i$ for the measure of group $E_i$ and
+$Z_i=\int_{E_i}zz^T$. Then $\tr Z_i=r\mu_i$, $\sum_i Z_i=I_r$
+and the cross-group identity $\Pi^2=r$ gives
+\[
+               \tr(Z_iZ_j)=r\mu_i\mu_j\qquad(i\ne j).
+\]
+Thus the matrices $Z_i-\mu_iI_r$ are pairwise orthogonal for the
+Frobenius inner product and sum to zero. Each vanishes.
+
+As $F=0$, $K=AT^\dagger A^*$. Since $A\Pi=0$ and $T^\dagger$
+is strictly positive on $(\ker T)^\perp$, $\ker K=\ker A^*$.
+The range of $A$ is therefore contained in the group-constant
+functions. Write $A(x,y)=f_i(y)$ for $x\in E_i$. On
+$E_i\times E_j$, $i\ne j$, \eqref{eq:mixed} implies
+$|f_i(y)|=|f_j(x)|$ almost everywhere. By Fubini these magnitudes
+are a common constant on this rectangle. If nonzero, then
+\[
+ \Pi(x,y)=\sqrt r\,\sgn(f_i(y))\sgn(f_j(x))
+\]
+has rank one there. But the two maps $v\mapsto z(\cdot)\cdot v$
+from $\R^r$ into $L^2(E_i)$ and $L^2(E_j)$ have Grams
+$\mu_iI_r$ and $\mu_j I_r$. Both are injective, so the first map
+times the adjoint of the second has rank $r\ge2$. Its kernel is
+precisely the restriction of $\Pi$. This contradiction shows that
+$A$ vanishes between groups as well as within them. Now $K=0$,
+contradicting $K=c>0$ on each group square. Attainment in
+Theorem~\ref{thm:minimum} thus gives $\kappa_h>\sqrt h$ for $h\ge2$.
+
+\subsection{All minimizers at the first pair of excesses}
+For $h=1$, $D=J$, $A=K=0$ gives $\kappa_1=1$.
+Reversing the orientation of pairs is the transformation
+\[
+       (D,A,K)\longmapsto (M_\epsilon D M_\epsilon,A M_\epsilon,K),
+\]
+where $M_\epsilon$ multiplies by a measurable function
+$\epsilon(x)\in\{-1,1\}$. This preserves \eqref{eq:admissible}
+by orthogonal conjugation on the difference space, and permutes
+the signs in \eqref{eq:four-limit} at each $(x,y)$.
+
+\begin{theorem}[Reciprocal form of the first minimum]\label{thm:first}
+Up to such a change of orientation, the minimizing triples for
+$h=1$ are exactly
+\begin{equation}\label{eq:limit-reciprocal}
+     K=\tfrac12\HH(V),\qquad A=-\tfrac12 V,\qquad D=J-K ,
+\end{equation}
+where $V$ is a bounded symmetric kernel, $V\one=0$, and
+\begin{equation}\label{eq:limit-cap}
+            \HH(V)(x,y)+|V(x,y)|\le2
+                   \quad\text{almost everywhere}.
+\end{equation}
+Here $\HH(V)=\sqrt{I+V^2}-I$ is defined by operator calculus.
+\end{theorem}
+\begin{proof}
+The operator $\HH(V)$ has a bounded kernel. Indeed
+$\HH(V)=V(I+\sqrt{I+V^2})^{-1}V$, and the row functions of $V$
+have bounded $L^2$ norms. In the equality case $r=h=1$,
+\eqref{eq:sphere} gives $z_1(x)=\pm1$ almost everywhere.
+Take $\epsilon=z_1$ so that the new nullspace consists of constants.
+Now $\Pi(x,y)=1$, hence $D=J-K$, $A=A^*$, and $A\one=K\one=0$.
+On $\one^\perp$ put $B=I+K$. Since $F=0$ we have
+$AB^{-1}A=K=B-I$. Associating the product $AB^{-1}AB^{-1}A$
+in the two possible ways gives
+\[
+            (B-I)B^{-1}A=AB^{-1}(B-I).
+\]
+Thus $A$ commutes with $B$ and $A^2=K(I+K)$, also on constants.
+Taking the positive square root of $(I+2K)^2=I+4A^2$ gives
+\eqref{eq:limit-reciprocal} with $V=-2A$. Opposite signs
+in \eqref{eq:four-limit} give equality, and equal signs give
+exactly \eqref{eq:limit-cap}.
+
+Conversely, for any such $V$, $T=I-J+K$ is zero on constants
+and at least $I$ on $\one^\perp$. All blocks preserve these two
+spaces. The identity $V^2=2\HH(V)+\HH(V)^2$ gives
+$AT^\dagger A^*=K$, so \eqref{eq:admissible} holds with $r=1$.
+The same sign calculation proves cost one.
+\end{proof}
+
+The scaling in \eqref{eq:radial} also works for kernels.
+In fact, if $0\preceq Q\preceq bH$ with $b\ge0$ and $H\le2$
+pointwise, then $|Q(x,y)|\le2b$ almost everywhere for bounded
+kernels. Test on indicators of two intervals divided by their
+lengths. Cauchy--Schwarz for $Q$ bounds the absolute rectangle
+average by $2b$, and differentiation gives the assertion.
+Applying this to $Q=z\HH(V)-\HH(zV)$ proves
+$\HH(zV)(x,y)+z|V(x,y)|\le2z(2-z)$ for $0\le z\le1$.
+Thus every first minimizer can be joined to the antipodal one
+through minimizers by scaling $V$ to zero.
+
+There is also a direct passage from Corollary~\ref{cor:stable-gram}
+to \eqref{eq:limit-reciprocal} for $k=2$. If $d$ times the ceiling
+tends to one, Theorem~\ref{thm:exact} lets us use
+Proposition~\ref{prop:stability}. In its orientation all labels
+are paired, and the kernels of the matrices $V$ from
+Corollary~\ref{cor:stable-gram} are uniformly bounded. Pass to a
+common subsequence and labeling by Lemma~\ref{lem:compact}.
+Continuous functional calculus gives operator convergence of
+$\HH(V)$ as well, since $\HH(0)=0$. In paired coordinates the
+approximating blocks are given by \eqref{eq:half} with
+$s=1/(m+1)$ and $\xi=\omega=1-s$. In particular
+\[
+      D=I-T=sI+\omega J/m-\omega\HH(V)/2
+\]
+for these finite blocks. The term $sI$ has Frobenius norm $o(1)$,
+and $J/m$ becomes the constant kernel. This gives precisely
+\eqref{eq:limit-reciprocal} in the limit. In the reverse direction
+Theorem~\ref{thm:minimum} realizes every such minimizer at
+\emph{either} excess, one or two.
+
+\subsection{The center trace and the second-order gap}
+The trace of $K$ measures how much of the squared length of the
+centers survives in the limit. Write $H=\HH(V)$ in
+\eqref{eq:limit-reciprocal}. Since $0\preceq H\preceq V^2/2$
+and $V$ is Hilbert--Schmidt, $H$ is trace class. We have
+\begin{equation}\label{eq:trace-defect}
+  4(1-\tr K)=
+       \iint\big((2-H(x,y))^2-V(x,y)^2\big)\dd x\dd y\ge0.
+\end{equation}
+Indeed $H\one=0$ and $\tr(V^2-H^2)=2\tr H=4\tr K$.
+The integrand is nonnegative by \eqref{eq:limit-cap}.
+Thus $\tr K=1$ precisely when $H+|V|=2$ almost everywhere.
+
+\begin{corollary}[Finite equality inside the limit problem]\label{cor:cells}
+For a minimizer in the orientation \eqref{eq:limit-reciprocal},
+the following are equivalent for the partition into $m\ge2$
+equal intervals.
+\begin{enumerate}
+ \item $V$ is the step kernel associated to $C_+-C_-$ for a stochastic pair of order $m$.
+ \item $K=1$ almost everywhere on each of the $m$ cell squares.
+ \item $V$ is constant on each cell rectangle and $\tr K=1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $V$ is a step kernel on this partition, let $V_m$ be its
+matrix on normalized indicators. The kernel values are
+$m(V_m)_{ij}$ and the matrix of $H$ is $H_m=\HH(V_m)$ since
+$\HH(0)=0$. Proposition~\ref{prop:reciprocal} gives the second
+condition from the first. Conversely, the second condition
+makes $K$ vanish on the orthogonal complement of the indicators,
+by positivity as in the higher-rank argument. Then
+$V^2=4K(I+K)$ shows that $V$ vanishes there too. Thus $V$ is
+a step kernel and $\tr K=1$ by summing the indicator tests.
+Finally the third condition forces every $(H_m)_{ii}=2/m$,
+since each is at most $2/m$ and they sum to two.
+Then \eqref{eq:limit-cap} forces $(V_m)_{ii}=0$ and gives
+\eqref{eq:reciprocal-cap} off the diagonal. Apply
+Proposition~\ref{prop:reciprocal} again.
+\end{proof}
+
+The second condition concerns whole squares of positive measure.
+No values on the measure-zero diagonal are prescribed.
+
+\begin{theorem}[Strong convergence and the gap]\label{thm:gap}
+For $k=1$ or $2$ and $c=1$, take any convergent subsequence
+as in Theorem~\ref{thm:minimum}. Both $D_m$ and $K_m$ converge
+strongly in $L^2$. The triple converges strongly if and only if
+$\tr K_m\to\tr K$.
+
+For $k=2$, let $\sigma$ be the largest product, $m=d+1$ and
+$s=1/(m+1)$. We have
+\begin{equation}\label{eq:mixed-gap}
+ \tfrac12m(m-1)(\sigma-s)+\norm{A_m-A}_{L^2}^2
+                           \ge 1-\tr K-o(1).
+\end{equation}
+Under strong convergence,
+\begin{equation}\label{eq:second-order}
+       \liminf m(m-1)(\sigma-s)\ge 2(1-\tr K).
+\end{equation}
+Equality is possible at every value of $\tr K$ in $[0,1]$.
+If $\sigma-s=o(m^{-2})$, in particular for optimal codes, then
+$|A_m|\to1-K$ strongly in $L^2$, and the triple converges
+strongly precisely when $\tr K=1$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:trace-loss} only the assertion about $D_m$ needs
+proof in the first part. Choose the sign function $\epsilon$ of
+Theorem~\ref{thm:first}. Then $B_m=K_m+M_\epsilon D_m M_\epsilon$
+converges weakly to $J$ in $L^2$. Replace $K_m,D_m$ by the
+bounded kernels from Lemma~\ref{lem:clip}, at cost $o(1)$ in
+$L^2$. By averaging the endpoint bounds at fixed sign product,
+the modified $B_m$ is at most $1$ up to an $o(1)$ error in
+$L^2$. This holds even if $\epsilon$ varies inside a cell,
+since both signs of $D_m$ are available. Thus the positive part
+of $B_m-1$ tends to zero in $L^1$, and so does the negative
+part by weak convergence against constants. Uniform boundedness
+gives strong $L^2$ convergence after modification, hence also
+before it. Subtract $K_m$ and undo the signs.
+
+For $k=2$, Theorem~\ref{thm:exact} and the ceiling give
+$\tau=\sigma-s\ge0$ eventually and $m\tau=o(1)$. The matching
+in Proposition~\ref{prop:stability} is precisely the one selected
+at $\delta=d^{-1/2}$. Thus $R=0$ and
+$\tr K_m=\sum_i e_i$. By \eqref{eq:stability} and \eqref{eq:trace-loss},
+\[
+ \begin{aligned}
+ \tfrac12m(m-1)\tau+o(1)&\ge\sum_i|e_i-s|
+     = ms-\sum_i e_i+2\sum_i(e_i-s)_+\\
+   &=1-\tr K-\norm{A_m-A}_{L^2}^2+o(1).
+ \end{aligned}
+\]
+This gives \eqref{eq:mixed-gap} and \eqref{eq:second-order}.
+
+If $\tau=o(m^{-2})$, then $\tr K_m\to1$. Hence
+$\norm{A_m-A}_{L^2}^2\to1-\tr K$. By \eqref{eq:trace-defect},
+which is unchanged by orientation,
+\[
+       \lim\norm{A_m}_{L^2}^2=\norm A_{L^2}^2+1-\tr K
+                              =\norm{1-K}_{L^2}^2.
+\]
+Also $|A_m|\le1-K$ up to $o(1)$ in $L^2$ by \eqref{eq:signed},
+$m\sigma\to1$ and strong convergence of $K_m$. On diagonal
+squares use $(A_m)_{ii}=0$. Truncating $|A_m|$ at $1-K$ thus
+costs $o(1)$ in $L^2$. For $0\le x\le y$ use
+$(y-x)^2\le y^2-x^2$ to conclude. Optimal codes meet this
+hypothesis by \eqref{eq:all-orders}.
+
+For sharpness take the two five-cycles, repeat to order $m=5t$
+and scale $V$ by a fixed $z\in[0,1]$. Repetition just refines
+the five intervals, so the kernels of $zV$ and $\HH(zV)$ do
+not change with $t$. In \eqref{eq:half}, $\xi\to1$ and
+$(1-\xi)I$ has Frobenius norm $O(m^{-1/2})$. Thus the three
+kernels converge strongly. Equation~\eqref{eq:sharpness} gives
+equality in \eqref{eq:second-order}, and the limiting trace varies
+continuously from zero to one as $z$ runs from zero to one.
+\end{proof}
+
+Strong convergence is essential in \eqref{eq:second-order}.
+Take the unrepeated Paley pairs of order $m=q\equiv1\bmod4$ as $q\to\infty$. By
+Lemma~\ref{lem:character}, $V=2E/(q-1)$ has operator norm
+$2\sqrt q/(q-1)$ and squared Frobenius norm $4q/(q-1)$.
+Thus \eqref{eq:half} gives the antipodal limit $(J,0,0)$ in
+operator norm and weakly in $L^2$, yet $\norm{A_m}_F^2\to1$
+and $\sum_i e_i=ms\to1$. No relabeling removes this discrepancy.
+These codes attain $\sigma=s$ exactly. In \eqref{eq:mixed-gap}
+the entire right side is accounted for by the mixed block.
+
+\section{How far does pairing persist?}\label{sec:moments}
+
+When $k$ grows, Corollary~\ref{cor:bounded} alone ceases to be
+useful near the second branch of \eqref{eq:transition}. Indeed
+$\Lambda$ can be of order $d^{1/4}$, so the resulting estimate
+for $\excess$ can be of order $d$. We need $s\excess=o(1)$.
+
+The positive and negative ends of the spectrum play different
+roles here. The largest eigenvalue of $Z$ is at most $\Lambda$.
+By \eqref{eq:tail}, the large negative eigenvalues have a cubic
+bound of essentially $\Lambda^3-2k$. Keeping the subtraction
+will improve the estimate when $k$ is of order $d^{3/4}$. Put
+\begin{equation}\label{eq:psi}
+             \Psi=\frac{\Lambda^4+(\Lambda^3-2k)^{4/3}}{n}.
+\end{equation}
+The quantity in parentheses is nonnegative by \eqref{eq:cube}.
+If $k=o(d^{3/4})$ and $sd^{3/4}\to\alpha<\infty$, then
+$\Lambda/d^{1/4}\to 2\alpha$ and $\Psi\to16\alpha^4$.
+Thus the threshold $\Psi=1$ corresponds to $\alpha=1/2$
+in this range.
+
+\begin{theorem}[Pairing below the transition ceiling]\label{thm:pairing}
+Let $d\to\infty$, $n=2d+k$, $k\ge1$, and let $0<s<1$ be a
+signed ceiling. If $\limsup\Psi<1$, then $n\sim2d$ and
+$\excess=o(d^{3/4})$. In particular this holds for $n\sim2d$ and
+\begin{equation}\label{eq:threshold}
+                  sd^{3/4}\le\alpha_0<1/2\qquad\text{with $\alpha_0$ fixed.}
+\end{equation}
+\end{theorem}
+
+Indeed in this special case
+\[
+     \Psi\le2\Lambda^4/n=2p\Lambda^3+o(1)
+                       \le16\alpha_0^4+o(1)<1.
+\]
+In general $\limsup\Psi<1$ gives $\Lambda^4\le n$ eventually.
+Thus $2k\le\Lambda^3\le n^{3/4}$ and $n\sim2d$. In this section
+and the next assume $\limsup\Psi<1$ and put $t=d^{1/4}$ and
+$H=t^3$. Then
+\begin{equation}\label{eq:constant}
+  s=O(1/H),\qquad k=O(H),\qquad \Lambda=O(t),\qquad \norm G=O(t).
+\end{equation}
+For a fixed $0<\delta<1/10$ use the pairing from
+Section~\ref{sec:pairs}. Write $E$ for the unpaired indices,
+$E^c$ for the paired indices, $b=|E|$, $Q=Z_{EE}$ and
+$q_i=(Z^2)_{ii}$. All estimates on empty blocks are understood
+with zero sums.
+
+\subsection{A fourth moment on the unpaired block}
+
+\begin{lemma}\label{lem:fourth}
+At fixed $\delta$, $\sum_{ij}Q_{ij}^4=O_\delta(H)$.
+\end{lemma}
+\begin{proof}
+The rows with $|q_i-1|>\delta/8$ have total squared entry mass
+$O_\delta(H)$ by \eqref{eq:trace}. In an unpaired row every
+entry of $Z$ is at most $1-\delta/2$ for large $d$. For distinct
+remaining indices $i,j$ in $E$, the polynomial $f$ of
+Lemma~\ref{lem:spectrum} satisfies
+\[
+ f(Z)_{ij}\ge Z_{ij}(q_i+q_j-Z_{ij}^2-1)\ge(\delta/2)Z_{ij}.
+\]
+The walks $i\to l\to i\to j$ and $i\to j\to l\to j$ in $Z^3$
+give the first bound after subtracting their common term.
+Test $f(Z)$ against the entrywise cube of $Q$ on the remaining
+rows and columns, extended by zeros. Its operator norm is at most
+its largest row sum, at most $1+\delta/8$. Trace norm duality and
+\eqref{eq:trace} bound the fourth powers there by $O_\delta(H)$.
+The excluded rows and columns obey the same bound by their
+squared entry mass.
+\end{proof}
+
+\begin{lemma}\label{lem:cross}
+With absolute implied constants,
+\[
+  \norm{Y^TU}_F^2+\norm{Y^TW}_F^2+\norm{Z_{E E^c}}_F^2
+                      =O(\delta b+t\sqrt b+b/\sqrt t).
+\]
+\end{lemma}
+\begin{proof}
+For one unpaired $y$ put $a_i=(-y\cdot u_i)_+$ and $B_y=\sum a_i^2$.
+Then $B_y^2\le\norm{Ua}^2\le(\delta/2)B_y+s(\sum a_i)^2$,
+so $B_y\le\delta/2+\sqrt s\sum a_i$. The positive products
+are at most $s$. Summing and using
+$\sum_i a_i\le ms-y\cdot U\one$ gives
+\[
+ \norm{Y^TU}_F^2\le b\delta/2+bm s^2+
+                 \sqrt s\big(bm s+\norm{Y\one}\norm{U\one}\big).
+\]
+Use $\norm{Y\one}^2\le b+b^2s$ and
+$\norm{U\one}^2\le L+m^2s=O(t^5)$. The bounds for $Y^TW$ and
+the shift between the two sets follow from \eqref{eq:signed}
+and \eqref{eq:shift}.
+\end{proof}
+
+\begin{proposition}\label{prop:few}
+For every sufficiently small fixed $\delta>0$, $b=O_\delta(H)$.
+\end{proposition}
+\begin{proof}
+Suppose $b/H\to\infty$ along a subsequence. By \eqref{eq:trace}
+and Lemma~\ref{lem:cross} we have
+$\tr Q^2\ge(1-O(\delta)-o(1))b$.
+The off-diagonal sum in \eqref{eq:collision} is at least
+$(\tr Q^2)^2/b-\sum Q_{ij}^4$ by Cauchy--Schwarz. Thus
+Lemma~\ref{lem:fourth} implies
+\begin{equation}\label{eq:q-lower}
+                 \norm{Q^2-I}_F^2\ge(1-O(\delta)-o(1))b .
+\end{equation}
+
+For an upper bound let $\lambda_E$ be the largest eigenvalue of
+$Q$. We have $\norm Q=\lambda_E\le w=1+bp$ and all remaining
+eigenvalues $\theta$ are at most one. Since
+$\tr f(Q)=\tr Q^3+\tr Q^2-b\ge\tr Q^2-b$,
+\[
+   \sum_{\theta}(1-\theta)(1+\theta)^2\le O(H)+O(\delta)b+o(b)
+\]
+with just one copy of $\lambda_E$ omitted. Fix $M>2$.
+For $-M\le\theta\le1$, $(\theta^2-1)^2$ is bounded by $1+M$
+times the corresponding summand.
+
+We estimate the two ends of the spectrum together. By interlacing
+with $Z$ and \eqref{eq:tail},
+\[
+       \sum_{\theta<-M}|\theta|^3\le
+              B_M=\frac{\Lambda^3-2k}{1-3/M^2}.
+\]
+Each of these absolute eigenvalues is at most both $w$ and
+$B_M^{1/3}$. The top eigenvalue and this tail therefore contribute
+to $\norm{Q^2-I}_F^2$ at most
+\[
+ 1+w^4+\min\{w,B_M^{1/3}\}B_M
+ \le 1+\frac w\Lambda\big(\Lambda^4+B_M^{4/3}\big).
+\]
+Indeed $x^3+B_M\min\{1,B_M^{1/3}/x\}$ is increasing for $x>0$.
+Above $B_M^{1/3}$ its derivative is at least $2x^2$. Use
+$w\le\Lambda$ and multiply by $w$.
+
+Divide by $b$. The $1/b$ term in $w/b=1/b+p$ costs $O(H/b)=o(1)$.
+Using just $w\le\Lambda$ and $B_M\le(1+O(M^{-2}))\Lambda^3$
+would give $2p\Lambda^3+O(M^{-2})+o(1)$, enough under
+\eqref{eq:threshold}. Keeping $B_M$ and using $p/\Lambda\le1/n$
+gives $\Psi+O(1/M^2)+o(1)$. Compare with \eqref{eq:q-lower} to get
+\[
+             1\le\Psi+O(1/M^2)+O(M\delta)+o(1).
+\]
+The constants on $1/M^2$ and $M\delta$ are absolute. Choose
+$M$ large and then $\delta$ small. The terms $O_{\delta,M}(H)/b$
+tend to zero for these fixed choices, contradicting $\limsup\Psi<1$.
+\end{proof}
+
+The bound $b=O_\delta(H)$ still allows the unpaired block to
+use a number of dimensions comparable to the excess. We next
+account for these dimensions when estimating the centers.
+
+\section{Two cubic estimates for the centers}\label{sec:centers}
+
+Continue under $\limsup\Psi<1$. To distinguish matrices on
+the ambient space from those on the set of pairs, write
+\[
+ C=UU^T,\qquad B=WW^T,\qquad S=YY^T/2,\qquad
+                 a=\tr C^2=\tr K^2,\quad K=U^TU .
+\]
+We will prove $L\le2a+o(H)$ and $a\le (sH)L+o(H)$ for a
+suitable choice of $\delta$. The second estimate needs both
+eigenvalues and entries of $K$. When $k$ is of order $H$,
+we will use a refinement of the first estimate as well.
+
+\subsection{An initial bound on the total defect}
+Fix $\delta$ small enough for Proposition~\ref{prop:few}. The
+matrix $Z_c=sJ-K+\diag(e_i-s)$ is entrywise nonnegative.
+Its top eigenvalue is at most $ms+\delta$ and the others are
+at most $\delta$. The positive eigenvalues sum to at most $ms+L$
+by testing $Z_c\preceq sJ+\diag(e_i)$ on the positive spectral
+projection. Since $\tr Z_c^3\ge0$, the sum of the absolute cubes
+of the negative eigenvalues is at most
+$(ms+\delta)^3+\delta^2(ms+L)$. Write the eigenvalues of $K$
+as $\nu_1\ge\nu_2\ge\cdots$. Interlacing for the rank-one
+subtraction in $-Z_c\succeq K-sJ-\delta I$ gives
+\begin{equation}\label{eq:center-cubic}
+        \sum_{i\ge2}(\nu_i-\delta)_+^3
+                    \le(ms+\delta)^3+\delta^2(ms+L).
+\end{equation}
+Also $\nu_1=O(t)$ by $\norm G=O(t)$. At fixed $\eta>2\delta$,
+eigenvalues above $\eta$ have squares at most
+$(8/\eta)(\nu_i-\delta)^3$. Splitting at $\eta$ therefore gives
+\begin{equation}\label{eq:prelim}
+              a\le(\eta+8\delta^2/\eta)L+O_\eta(H).
+\end{equation}
+
+On the other hand \eqref{eq:signed} gives
+\begin{align}
+ \tr(CB)&\le a+m^2s^2+2sL,\notag\\
+ \norm{I-B}_F^2&\le(b-k)/2+a+m^2s^2+2sL .\label{eq:frame}
+\end{align}
+For the first inequality sum $(u_i\cdot w_j)^2$.
+For the second use
+$\norm{I-B}_F^2=d-m+\norm{I-W^TW}_F^2$, with diagonal $e_i$
+in the latter difference. In both cases
+$\sum_{i\ne j}u_i\cdot u_j\ge-L$.
+Even using $L\le m$ gives $m^2s^2+2sL=O(t^2)$.
+As $L=\tr(C(I-B))+\tr(CB)$,
+\[
+ L\le a+\sqrt{a(b/2+a+O(t^2))}+O(t^2).
+\]
+Using $2\sqrt{xy}\le x+y$, then choosing $\eta$ small and
+$\delta$ smaller in \eqref{eq:prelim}, gives $L=O(H)$.
+By \eqref{eq:account}, $\excess=O(H)$ since $b=O_\delta(H)$.
+This last bound, proved at one fixed threshold, is independent
+of all subsequent changes of threshold.
+
+\subsection{The contribution of the exceptional labels}
+At each fixed sufficiently small $\delta$ we claim
+\begin{equation}\label{eq:exceptional}
+      \tr S^2\le b/2-\tfrac1{12}\sum_{i\in E}\eps_i+o_\delta(H),
+\end{equation}
+where $o_\delta(H)/H$ tends to zero as $d\to\infty$ at that
+threshold. Indeed $\norm Q\le1+bp=O_\delta(1)$, and at most one
+positive eigenvalue exceeds one. For each fixed odd integer $l>0$,
+$\tr Q^l\ge0$, so the negative eigenvalues have absolute $l$th
+powers summing to at most $b+O_{\delta,l}(1)$. For fixed $\xi>0$
+the number below $-1-\xi$ is $o_\delta(H)$, by dividing by
+$H(1+\xi)^l$ and letting $l$ grow after $d$. Boundedness of
+the spectrum and then $\xi\downarrow0$ give
+\[
+    \tr Q^2\le b+o_\delta(H),\qquad
+    \tr Q^4\le\tr Q^2+o_\delta(H).
+\]
+Hence $\norm{Q^2-I}_F^2\le b-\tr Q^2+o_\delta(H)$.
+As $bp=O_\delta(1)$, \eqref{eq:defect} yields
+$\sum_{i\in E}\eps_i\le3(b-\tr Q^2)+o_\delta(H)$.
+Expanding $Y^TY=(1-s)(I-Q)+sJ$ gives
+$4\tr S^2\le b+\tr Q^2+o_\delta(H)$, proving \eqref{eq:exceptional}.
+
+\subsection{A threshold tending to zero}
+Work along any putative countersequence to Theorem~\ref{thm:pairing}.
+Pass to a diagonal subsequence on which $b(2^{-j})/H$ converges
+for every sufficiently large fixed $j$. The limits weighted by
+$2^{-j}$ are summable. Indeed a counted label has $\eps_i>2^{-j}$,
+so the geometric sum of its contributing thresholds is at most
+$2\eps_i$, and $\excess=O(H)$.
+It follows that $2^{-j}\lim (b(2^{-j})/H)\to0$ as $j\to\infty$.
+Let $j$ increase sufficiently slowly along the subsequence.
+Then $\delta=2^{-j}\to0$ with
+\[
+     \delta b=o(H),\qquad b\le H d^{o(1)},\qquad L=O(H),
+\]
+and the error in \eqref{eq:exceptional} remains $o(H)$.
+For instance, start using level $j$ only when the normalized
+count is within $1/j$ of its limit, the normalized error is at
+most $1/j$, and $b\le H d^{1/j}$ at that level for all subsequent
+dimensions in the subsequence.
+
+Now $\tr(CS)+\tr(BS)=o(H)$ by Lemma~\ref{lem:cross}, and
+$a=O(H)$ by \eqref{eq:prelim} with fixed $\eta$.
+Use $\tr S=b/2$ to expand the square in
+\eqref{eq:frame} after subtracting $S$. With \eqref{eq:exceptional}
+this gives
+\begin{align}
+ \norm{I-B-S}_F^2
+ &=\norm{I-B}_F^2-b+2\tr(BS)+\tr S^2\notag\\
+ &\le a-k/2-\tfrac1{12}\sum_{i\in E}\eps_i+o(H).\label{eq:joint}
+\end{align}
+The terms in $b$ cancel. By Cauchy--Schwarz and \eqref{eq:frame},
+\begin{equation}\label{eq:low}
+ L=\tr(C(I-B-S))+\tr(CB)+\tr(CS)\le2a+o(H).
+\end{equation}
+
+\subsection{Spectral and entrywise cubes}
+The spectral estimate \eqref{eq:center-cubic} gives
+\begin{equation}\label{eq:spectral}
+                       a\le\sqrt{L(ms)^3}+o(H).
+\end{equation}
+Indeed $\nu_1^2=O(t^2)=o(H)$ and
+$\sum_{i\ge2}(\nu_i^2-(\nu_i-\delta)_+^2)\le2\delta L$.
+Apply Cauchy--Schwarz to the first and third powers of
+$(\nu_i-\delta)_+$. The right side of \eqref{eq:center-cubic}
+is $(ms)^3+o(H)$.
+
+For the entrywise cube take weights $b_i=\max(e_i,d^{-1/3})$.
+They satisfy
+\[
+ \sum b_i=L+o(H),\qquad
+ \sum b_i^3=o(H),\qquad s^3\sum b_i^{-3}=o(1).
+\]
+The first error is at most $md^{-1/3}$, the second bound follows
+from $\max b_i=o(1)$, and the third uses $s^3md=O(d^{-1/4})$.
+The matrix $K$ and its entrywise cube are positive semidefinite,
+the latter being the Gram of the tensor cubes. Testing on
+$(b_i)_i$ and $(1/b_i)_i$, respectively, gives
+\begin{align*}
+ \sum_{K_{ij}<0} b_i b_j |K_{ij}|
+   &\le s(\sum b_i)^2+\sum b_i^3\le sL^2+o(H),\\
+ \sum_{K_{ij}<0} |K_{ij}|^3/(b_i b_j)
+   &\le s^3(\sum 1/b_i)^2+\sum b_i\le L+o(H).
+\end{align*}
+Here $(\sum 1/b_i)^2\le(\sum b_i)(\sum b_i^{-3})$.
+The geometric mean bounds the sum of the negative entries
+squared. The nonnegative entries contribute at most
+$\delta L+m^2s^2=o(H)$. Thus
+\begin{equation}\label{eq:entrywise}
+                         a\le L\sqrt{sL}+o(H).
+\end{equation}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:pairing}]
+All leading terms in \eqref{eq:spectral} and \eqref{eq:entrywise}
+are $O(H)$. Their geometric mean gives
+\begin{equation}\label{eq:geometric}
+                  a\le sm^{3/4}L+o(H).
+\end{equation}
+In the special case \eqref{eq:threshold}, this is at most
+$(\alpha_0+o(1))L+o(H)$. Since $2\alpha_0<1$, \eqref{eq:low}
+forces $L=o(H)$ and then $a=o(H)$. By \eqref{eq:joint} the
+unpaired defects also sum to $o(H)$, a contradiction.
+
+For the general case pass to a further subsequence with
+\[
+     sH\to\alpha,\qquad k/H\to c,\qquad L/H\to x,\qquad a/H\to y .
+\]
+By the preceding argument we may assume $\alpha\ge1/2$. Put
+$u=2\alpha$ and $v=(u^3-2c)^{1/3}\ge0$ by \eqref{eq:cube}.
+Since $\Lambda/t\to u$, our hypothesis gives
+\[
+                     u^4+v^4<2,\qquad 1\le u<2^{1/4}.
+\]
+In particular $u^3\ge1+3(u-1)$, while
+$v^3<(2-u^4)^{3/4}\le1-3(u-1)$ by the tangent bounds at one.
+It follows that $c>3(u-1)$.
+
+On the other hand \eqref{eq:joint} gives $y\ge c/2$.
+Use Cauchy--Schwarz as in \eqref{eq:low}, now retaining $-k/2$,
+and apply \eqref{eq:geometric} and \eqref{eq:spectral} to obtain
+\[
+ x\le y+\sqrt{y(y-c/2)}\le 2y-c/4,\qquad
+                  y\le\min\{\alpha x,\sqrt{\alpha^3x}\}.
+\]
+If $x\le\alpha$, then $2y-x\le(2\alpha-1)\alpha$.
+If $x\ge\alpha$, then $2y\le\alpha(x+\alpha)$ gives the same
+bound since $\alpha<1$. Thus
+\[
+                  c\le4(2y-x)\le2u(u-1)\le3(u-1),
+\]
+again a contradiction.
+\end{proof}
+
+\section{A weighted rank bound}\label{sec:rank}
+
+Return to the hypotheses \eqref{eq:conditions} and the projection
+$R$ of Lemma~\ref{lem:projection}. At fixed excess it was enough
+to keep all four entries in \eqref{eq:four} through a limit. For
+growing excess we need a dimension estimate directly on the
+projected differences.
+
+\begin{proposition}\label{prop:rank}
+Under \eqref{eq:conditions}, the full nullity
+$r=\dim\ker((I-R)W)$ satisfies
+\[
+                   h\le r,\qquad ds\ge(1-o(1))\sqrt r .
+\]
+\end{proposition}
+
+\subsection{Retaining part of the projected space}
+For $0\le a\le1$ put
+\[
+ R_a=I-R+aR,\qquad D_a=I-W^TR_aW,\qquad K_a=U^TR_aU.
+\]
+Take $a>0$ with $a=o(1)$ and $sb=o(a)$.
+Write $H_a=stt^T-K_a$ using the weights of \eqref{eq:weights},
+and $H_1=sJ-K_1$. For $j=a,1$ we have
+\begin{equation}\label{eq:dominate}
+ |(D_j)_{il}|\le(H_j)_{il}\ (i\ne l),\qquad
+ 0\le(D_j)_{ii}=O(\delta),\qquad (H_j)_{ii}\ge-e_i .
+\end{equation}
+For $j=a$, interpolate \eqref{eq:projected} with the original
+endpoint inequalities and average at fixed sign product, using
+$t_i\ge1$. At $j=1$ use \eqref{eq:signed}. The diagonal
+bound follows from \eqref{eq:wloss}.
+
+The key additional estimate, now in semidefinite order, is
+\begin{equation}\label{eq:absorb}
+                    H_j\preceq\gamma sJ,\qquad \gamma=1+o(1).
+\end{equation}
+For $j=1$ this follows from $K_1\succeq0$. For $j=a$ write
+$t=(1+2sM)\one-2U^Tv$ as in \eqref{eq:weights}. Since
+$v\in\operatorname{ran}R$,
+\[
+            (U^Tv)(U^Tv)^T\preceq(\norm v^2/a)K_a.
+\]
+Split the square of the two summands in $t$ with factors
+$1+\eta$ and $1+1/\eta$, where $\eta\to0$ and $sb/(a\eta)\to0$.
+After multiplication by $s$ the coefficient of $K_a$ is $o(1)$
+while $(1+\eta)(1+2sM)^2=1+o(1)$. Subtract $K_a$ to obtain
+\eqref{eq:absorb}. The positive $a$ makes this possible even
+though we will count relations at $a=0$.
+
+\subsection{A projection test with diagonal errors}
+We give a finite version of \eqref{eq:projection-test}. The diagonal
+of $H_j$ can be negative, so the test allows a separate weight at
+every index.
+
+\begin{lemma}\label{lem:majorant}
+Let $X$ be an orthogonal projection of rank $r$ on $m$ coordinates.
+Suppose $H$ is symmetric with nonnegative off-diagonal entries,
+$H_{ii}\ge-e_i$ for $e_i\ge0$, and $H\preceq qJ$ for $q\ge0$.
+Writing $z_i=e_iX_{ii}$, we have
+\begin{equation}\label{eq:majorant}
+ \sum_{i\ne l}H_{il}|X_{il}|
+             \le\sum_i\sqrt{(q+z_i)(qr+z_i)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $x_i=X_{ii}$, omitting zero rows and columns. For arbitrary
+$a_i>0$ the matrix
+\[
+ B_{il}=\tfrac12\left(
+       X_{il}^2\sqrt{\frac{a_i a_l}{x_i x_l}}+
+                    \sqrt{\frac{x_i x_l}{a_i a_l}}\right)
+\]
+is positive semidefinite by the Schur product theorem, and
+$B_{il}\ge|X_{il}|$. Using the arithmetic--geometric mean
+inequality and $\sum_l X_{il}^2=x_i$ gives
+\[
+ \sum_{il}X_{il}^2\sqrt{\frac{a_i a_l}{x_i x_l}}
+          \le\sum_i a_i,\qquad
+ \left(\sum_i\sqrt{x_i/a_i}\right)^2\le r\sum_i1/a_i .
+\]
+As $B_{ii}=x_i(a_i+1/a_i)/2$, we obtain
+\[
+ \sum_{i\ne l}H_{il}|X_{il}|
+ \le\tr(HB)+\sum_i e_i B_{ii}
+ \le\tfrac12\sum_i\big((q+z_i)a_i+(qr+z_i)/a_i\big).
+\]
+Minimize in each $a_i$ to get \eqref{eq:majorant}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rank}]
+Take $X$ projecting onto $\ker((I-R)W)$. Equation~\eqref{eq:parity}
+gives $r\ge h$ and $D_0X=X$. Apply Lemma~\ref{lem:majorant} to
+$H_j$, $j=a,1$, with $q=\gamma s$. By \eqref{eq:dominate},
+\[
+ |\tr(D_jX)|\le qm\sqrt r+\sum_i z_i+
+           \sqrt{q(1+r)}\sum_i\sqrt{z_i}+O(\delta r).
+\]
+Here $\sum z_i\le\delta r$ and $\sum\sqrt{z_i}\le\sqrt{rL}$,
+so all errors are $o(r)$ by \eqref{eq:conditions}. Since
+$D_a=(1-a)D_0+aD_1$,
+\[
+ (1-a)r=\tr(D_aX)-a\tr(D_1X)
+          \le(1+a)(1+o(1))sm\sqrt r+o(r).
+\]
+Divide by $r$ and use $m\sim d$.
+\end{proof}
+
+\begin{corollary}[A lower bound for arbitrary excess]\label{cor:lower}
+For every positive integer sequence $k=k(d)$ and every sequence
+of codes of signed ceiling $0<s<1$,
+\begin{equation}\label{eq:alternative}
+                  \liminf\max\{ds/\sqrt h,\Psi\}\ge1 .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:global-lower}
+ \rho(d,2d+k)\ge(1-o(1))
+         \min\left\{\frac{\sqrt{\lceil k/2\rceil}}{d},
+                                      \frac1{2d^{3/4}}\right\}.
+\end{equation}
+Thus $\liminf d^{3/4}\rho(d,2d+k)\ge1/2$ whenever
+$k/\sqrt d\to\infty$.
+\end{corollary}
+\begin{proof}
+On any subsequence with $\limsup\Psi<1$, Theorem~\ref{thm:pairing}
+gives $n\sim2d$, $s=O(d^{-3/4})$ by \eqref{eq:constant} and
+$\excess=o(d^{3/4})$. Choose $\delta\downarrow0$ so slowly that
+$s=o(\delta)$ and $\excess=o(\delta d^{3/4})$. By
+\eqref{eq:account}, $b=o(d^{3/4})$ and $L=o(d^{3/4})$.
+Thus \eqref{eq:conditions} holds and Proposition~\ref{prop:rank}
+gives $ds\ge(1-o(1))\sqrt h$. This proves \eqref{eq:alternative}.
+
+For \eqref{eq:global-lower}, truncate $k$ at $\lceil\sqrt d/2\rceil$.
+This preserves the minimum on the right and can only decrease
+the optimum on the left. Now $n\sim2d$, so a relative saving
+of $\eta>0$ on the minimum would give both \eqref{eq:threshold}
+and $ds/\sqrt h\le1-\eta$, contrary to \eqref{eq:alternative}.
+\end{proof}
+
+\section{Constructions on the two sides of the transition}\label{sec:upper}
+
+The two upper bounds use affine planes in different ways. In
+the first construction, incidences produce a frame and its
+orthogonal complement supplies the code. In the second, points
+and affine functions both become code vectors.
+
+\subsection{Opposite pairs}
+We give parameters making the construction of Bukh and Cox
+\cite[Lemma~16 and Theorems~25--27]{BC} uniform for
+$k\to\infty$, $k=o(d)$. The frame construction uses the method
+of Fickus, Mixon and Tremain \cite{FMT}.
+Put $h=\lceil k/2\rceil$ and choose a prime $p\equiv3\bmod4$
+with $p\ge\sqrt h$ and $p\sim\sqrt h$, by the prime number
+theorem in arithmetic progressions. Take $\ell\to\infty$ with
+$\ell\le p+1$ and $\ell p^2=o(d)$, possible since $p^2=o(d)$.
+
+By Lemma~\ref{lem:character} the character matrix $E$ over
+$\F_p$ is skew-symmetric with row Gram $pI-J$. Hence
+\[
+                 \begin{pmatrix}1&\one^T\\ \one&E-I\end{pmatrix}
+\]
+is Hadamard of order $p+1$. Take $\ell$ parallel classes of
+$p$ lines each in the affine plane over $\F_p$. On each line
+place the $p+1$ columns of this matrix with the first row
+removed, supported on the $p$ points of the line.
+
+The resulting $p^2$ by $N=\ell p(p+1)$ matrix $B$ satisfies
+$BB^T=\ell(p+1)I$ since each parallel class partitions the plane.
+Products of distinct columns belong to $\{0,\pm1\}$ by row
+removal and the one-point intersection rule. Thus
+$C=B^TB-(p-1)I$ has unit diagonal, entries bounded by one in
+absolute value and top eigenvalue $L_0=\ell(p+1)-p+1$ of
+multiplicity $p^2$. Set $t=\lfloor(d+p^2)/N\rfloor$. Then
+\[
+                      \frac{tL_0 I-C\otimes J_t}{tL_0-1}
+\]
+is positive semidefinite of rank $Nt-p^2\le d$, with unit
+diagonal. Append $d-(Nt-p^2)$ orthogonal unit vectors. This
+gives $d+p^2$ unit vectors with absolute products at most
+$1/(tL_0-1)\sim p/d$, since $N=o(d)$ and $\ell\to\infty$.
+Take both signs and delete surplus labels to obtain
+\begin{equation}\label{eq:antipodal}
+               \rho(d,2d+k)\le(1+o(1))\frac{\sqrt{k/2}}{d}.
+\end{equation}
+
+One can keep exactly $d+h$ directions and, for odd $k$, delete
+one endpoint. The order and constant here are best possible
+within this class by the Welch bound \cite{Welch}.
+Indeed the Gram of $d+h$ representatives has
+squared Frobenius norm at least $(d+h)^2/d$ by its rank.
+Thus some absolute product is at least
+$\sqrt{h/(d(d+h-1))}$. At least one of the two directions
+realizing this product still occurs with both signs, so the
+same lower bound holds for the signed maximum. This explains
+why an improvement past the
+transition needs a different geometry.
+
+\subsection{Simplex vertices and affine functions}
+Use the simplex representation of an alphabet as in
+\cite[proof of Theorem~3]{Balla}. Keeping the simplex vertices
+themselves allows us to balance the two families. In the following
+finite construction $l$ counts the selected arguments of the functions.
+
+\begin{proposition}\label{prop:affine}
+For a prime power $q\ge3$ and $2\le l\le q$, put
+\[
+ r=q-l,\qquad D_0=l(q-1),\qquad N=lq+q^2,\qquad
+ \alpha=\frac1{(q-1)\sqrt l},\qquad \beta=\frac r{l(q-1)} .
+\]
+Then
+\[
+ \rho(D_0,N)\le\max\{\alpha,\beta\},\qquad
+ \rho(D_0+1,N)\le\frac{\alpha^2}{2\alpha-\beta}
+                         \quad\text{if }\beta\le\alpha .
+\]
+\end{proposition}
+\begin{proof}
+Choose $X\subseteq\F_q$ of size $l$. In mutually orthogonal
+blocks of dimension $q-1$ use unit regular simplex vertices
+$p_{x,y}$ for $x\in X$, $y\in\F_q$. Distinct vertices in a block
+have product $-1/(q-1)$. Add all $q^2$ unit vectors
+\[
+              v_{a,b}=-l^{-1/2}\sum_{x\in X}p_{x,ax+b}
+                                     \qquad(a,b\in\F_q).
+\]
+Distinct affine functions agree at $j\le1$ positions, giving
+product $(qj-l)/(l(q-1))\le\beta$. A point and a function
+have product $-1/\sqrt l$ if incident and $\alpha$ otherwise.
+Within the point family all products are nonpositive. This
+proves the first bound.
+
+If $\beta\le\alpha$, give the point and function families
+respective heights $\lambda$ and $-\mu$ on one extra axis, with
+\[
+       \lambda=\frac{\alpha}{\sqrt{2\alpha-\beta}},\qquad
+       \mu=\frac{\alpha-\beta}{\sqrt{2\alpha-\beta}} .
+\]
+The three upper bounds before normalization now agree,
+$\lambda^2=\beta+\mu^2=\alpha-\lambda\mu$. Dividing by the
+new norms preserves the common positive upper bound.
+\end{proof}
+
+For arbitrary $k=o(d)$ choose a prime $q\sim\sqrt d$ with
+$q\le\sqrt d$ and take
+\[
+     r=\max\left\{0,\left\lceil\frac{k-2q+2}{q-2}\right\rceil\right\},
+     \qquad l=q-r .
+\]
+Then $l\sim q$, $D_0+1\le d$, and
+$N-2(D_0+1)=2q+r(q-2)-2\ge k$. Add an orthoplex in the unused
+dimensions and delete surplus points. The unshifted bound gives
+\begin{equation}\label{eq:large-upper}
+     \rho(d,2d+k)\le(1+o(1))\max\{d^{-3/4},k/d^{3/2}\}.
+\end{equation}
+If $k/d^{3/4}\to c\in[0,1)$, then $\beta/\alpha=r/\sqrt l\to c$,
+so the extra axis gives
+\begin{equation}\label{eq:affine-upper}
+              \limsup d^{3/4}\rho(d,2d+k)\le1/(2-c).
+\end{equation}
+At $c=1$ the same bound follows from \eqref{eq:large-upper}.
+
+In particular when $k=o(d^{3/4})$ these codes have ceiling
+at most $(1/2+o(1))d^{-3/4}$ and total defect $(2+o(1))d$.
+Indeed the core uses $(1-o(1))d$ dimensions, all its distinct
+products are $o(1)$ in absolute value, and only $O(q)$ labels
+need be deleted. Orthogonal padding affects $o(d)$ labels.
+This shows why the fixed saving in Theorem~\ref{thm:pairing}
+is essential.
+
+\subsection{Completion of the asymptotics}
+\begin{proof}[Proof of Theorem~\ref{thm:transition}]
+Combine Corollary~\ref{cor:lower}, \eqref{eq:antipodal} and
+\eqref{eq:affine-upper} with $c=0$. For the uniform order assertion
+use monotonicity in $k$ at $\lceil\gamma\sqrt d\rceil$ for the
+lower bound and \eqref{eq:large-upper} for the upper bound.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:fixed}]
+Theorem~\ref{thm:minimum} and Section~\ref{sec:strict} give the
+paired limits and their comparison with $\sqrt h$. For each $h$
+take $d\ge h^3$ sufficiently large that $d\rho(d,2d+2h)$ is
+within $1/h$ of $\kappa_h$. The first branch of
+Theorem~\ref{thm:transition} along this sequence gives
+$\kappa_h\sim\sqrt h$.
+\end{proof}
+
+\section{The transition viewed at a prescribed product}\label{sec:capacity}
+
+Instead of specifying the number of labels, prescribe the largest
+allowed product $0<s<1$. Write
+\[
+                \capnum(d,s)=\max\{n:\rho(d,n)\le s\}.
+\]
+The maximum exists by compactness and the positive separation
+between points. At the first scale the fixed-excess constants
+determine the jumps of this function. He \cite[after Theorem~1.2]{He}
+already obtained excess two on an interval starting at $1/d$.
+The exact bound locates the second jump more precisely.
+
+\begin{corollary}[Bounded excess]\label{cor:inverse-fixed}
+If $ds\to c<\infty$ and $c$ is distinct from every $\kappa_h$,
+then for all sufficiently large $d$,
+\[
+            \capnum(d,s)-2d=2\,\#\{h\ge1:\kappa_h<c\}.
+\]
+At the specific ceiling $s=1/(d+2)$, for all sufficiently large
+$d$ the excess is two if a stochastic pair of order $d+1$ exists,
+and one otherwise.
+\end{corollary}
+\begin{proof}
+The constants are nondecreasing by deletion and tend to infinity.
+If $j$ of them are below $c$, apply \eqref{eq:fixed} at $k=2j$
+and $k=2j+1$, using the orthoplex for $j=0$. At $s=1/(d+2)$
+the one-point expansion in Section~\ref{sec:intro} gives
+$\rho(d,2d+1)<s$ eventually, while $\kappa_2>1$ rules out three
+extra labels. Theorem~\ref{thm:class} decides the remaining case.
+\end{proof}
+
+At the next scale, the two ends of the spectrum give an explicit
+lower bound. For $c\ge0$ define
+\begin{equation}\label{eq:boundary-constant}
+ b(c)=\tfrac12\min\{u\ge(2c)^{1/3}: u^4+(u^3-2c)^{4/3}\ge2\}.
+\end{equation}
+The expression tested is strictly increasing on the indicated
+interval. We have $b(0)=1/2$, $b(c)>1/2$ for every $c>0$, and
+$b(c)\ge(c/4)^{1/3}$. Near zero,
+$b(c)=1/2+c/6+O(c^2)$ by implicit differentiation.
+
+\begin{corollary}[Growing excess]\label{cor:capacity}
+If $ds\to\infty$ and $\limsup d^{3/4}s<1/2$, then
+\begin{equation}\label{eq:inverse-slow}
+                    \capnum(d,s)-2d\sim2(ds)^2 .
+\end{equation}
+For $k/d^{3/4}\to c>0$ put $u_d=d^{3/4}\rho(d,2d+k)$. Then
+\begin{equation}\label{eq:boundary}
+ b(c)\le\liminf u_d\le\limsup u_d
+ \le
+ \begin{cases}
+  1/(2-c),&0<c\le1,\\
+  c,&c\ge1 .
+ \end{cases}
+\end{equation}
+In particular, for $s=\alpha d^{-3/4}$ with $\alpha>0$ fixed,
+write $k_d=\capnum(d,s)-2d$. Then
+\[
+ \begin{array}{ll}
+   k_d\sim2\alpha^2\sqrt d & (0<\alpha<1/2),\\[2pt]
+   k_d\ge(1/2-o(1))\sqrt d,\quad k_d=o(d^{3/4}) & (\alpha=1/2),\\[2pt]
+   k_d=\Theta_\alpha(d^{3/4}) & (\alpha>1/2).
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+For \eqref{eq:inverse-slow} fix $0<\eta<1$ and take integer excesses
+just below $2(1-\eta)(ds)^2$ and just above $2(1+\eta)(ds)^2$.
+They tend to infinity and are $O(\sqrt d)$. In
+\eqref{eq:transition} the first branch at these two excesses
+is asymptotic to $\sqrt{1-\eta}\,s$ and $\sqrt{1+\eta}\,s$,
+respectively, while the second exceeds $s$ by a fixed relative
+amount. Squeezing and then letting $\eta\downarrow0$ proves the
+claim.
+
+For $k/d^{3/4}\to c>0$, the upper bounds in \eqref{eq:boundary}
+follow from \eqref{eq:large-upper} and~\eqref{eq:affine-upper}.
+Take optimal codes and pass to a subsequence on which $2u_d\to u$.
+Then $\Lambda/d^{1/4}\to u$ and \eqref{eq:cube} gives $u^3\ge2c$.
+As $ds/\sqrt h\to0$ for these codes, \eqref{eq:alternative}
+forces $u^4+(u^3-2c)^{4/3}\ge2$. This gives the lower bound.
+
+At $\alpha=1/2$, monotonicity and \eqref{eq:inverse-slow} at
+every smaller fixed coefficient give the lower estimate.
+For each $c>0$ the excess $\lfloor cd^{3/4}\rfloor$ is eventually
+impossible by $b(c)>1/2$. Finally if $\alpha>1/2$, take
+$0<c<1$ small enough that $1/(2-c)<\alpha$ for a lower bound on
+capacity, and $c>4\alpha^3$ for an upper bound. Apply
+\eqref{eq:boundary} at $k=\lfloor c d^{3/4}\rfloor$ in each case.
+\end{proof}
+
+\subsection*{Open questions}
+Does every sufficiently large order admit a stochastic pair?
+Equivalently, does the bound in Theorem~\ref{thm:exact} eventually
+hold with equality in every dimension? How far can the dimension
+cutoff for the lower bound be reduced?
+
+For three and four extra points, partition the interval into
+three equal parts and take $D=3/2$ on their squares and $-3/2$
+elsewhere, with $K=A=0$. Its nonzero eigenvalues are $1,1,-1/2$,
+giving the antipodal upper bound of \cite[Corollary~17(a)]{BC}.
+Thus $\sqrt2<\kappa_2\le3/2$. Does $\kappa_2=3/2$? More generally,
+can the minimum always be achieved with $K=A=0$? This would
+identify the leading constants with the antipodal ones. Indeed
+recovery in that case uses zero centers, and a sequence of
+antipodal codes gives zero centers in the limit. Individual values
+for $h\ge2$ remain undetermined here.
+
+What replaces \eqref{eq:transition} beyond $k=o(d^{3/4})$?
+In particular, determine the sharp coefficient when
+$k/d^{3/4}$ tends to a positive constant. In the inverse problem
+what is the order of the excess at $s=1/(2d^{3/4})$ itself?
+
+\appendix
+\section{A balanced path of signs for all orders}\label{sec:path}
+
+We prove the approximation in Theorem~\ref{thm:exact}.
+In Proposition~\ref{prop:color} an exact solution requires zero
+row sums. For a circulant coloring there is only one row sum to
+control. We first force it to change sign, then bound the size
+of a single step. Proposition~\ref{prop:reciprocal} will convert
+the resulting small error to a bound on the largest product.
+
+All matrices below are real symmetric circulants of order $m$,
+so they commute and the rows of each have equal Euclidean norm.
+Set
+\[
+              \eta=m^{-3/10},\qquad
+              \beta=\sqrt{\log m}\,m^{-3/2}.
+\]
+For a zero-diagonal sign matrix $E$ let $e(x)=E_{0x}$ on
+$\Z/m\Z$ and write
+\begin{align*}
+ C_h&=(E^2)_{0h}=\sum_x e(x)e(h-x),\\
+ X(e)&=m^{-1}\tr E^3=\sum_{x,y}e(x)e(y)e(-x-y).
+\end{align*}
+
+\subsection{A path with a prescribed cubic change}
+\begin{lemma}\label{lem:path}
+For every sufficiently large $m$ there is a finite sequence of
+such circulants with a common signed row sum of absolute value
+at most two. Each step swaps two signs
+on two unordered pairs of opposite offsets, preserving symmetry.
+Throughout the sequence
+\begin{equation}\label{eq:uniform-sign}
+      \norm E=O(m\eta),\qquad
+      \max_{h\ne0}|C_h|=O(m^2\beta).
+\end{equation}
+The initial and final values of $X(e)$ are respectively
+$-(1+o(1))m^2\eta^3/4$ and $(1+o(1))m^2\eta^3/4$.
+\end{lemma}
+
+\begin{proof}
+Set $e(0)=0$ and, for even $m$, $e(m/2)=1$. At each remaining
+offset pair $\{x,-x\}$ choose independent initial and final signs
+with means $-\eta\cos(2\pi x/m)$ and $+\eta\cos(2\pi x/m)$.
+All pairs are independent. Switch from initial to final one
+pair at a time in a fixed order in which the partial sums of the
+cosines stay bounded. Such an order exists since the full sum
+over pairs is bounded. At each step take a term of opposite
+sign to the current sum if available, then finish monotonically.
+
+At each step the expected signed count is bounded, each Fourier
+eigenvalue has mean of size $O(m\eta)$ and each $C_h$ for
+$h\ne0$ has mean $O(m\eta^2+1)$. For the last assertion, repeated
+random signs in the convolution require $2x=h$, with at most two
+solutions. Changing one sign pair changes a Fourier eigenvalue by
+at most four and $C_h$ by at most eight. The second bound in
+\eqref{eq:resample} and a union bound over the $O(m^2)$ tests give deviations
+$O(\sqrt{m\log m})$ simultaneously with probability tending to
+one. Thus \eqref{eq:uniform-sign} holds and the signed count is
+$O(\sqrt{m\log m})$ throughout.
+
+At the endpoints,
+\[
+             \E X(e)=\pm m^2\eta^3/4+O(m).
+\]
+The main term is the convolution at zero of three copies of the
+signed cosine mean. With unnormalized Fourier transform its only
+nonzero coefficients are both $\pm m\eta/2$ at frequencies $\pm1$,
+so this term is $2(\pm m\eta/2)^3/m$. Fixing
+the exceptional offsets and allowing repeated sign pairs in a
+triple costs only $O(m)$ terms. Also $\E C_h^2=O(m)$ for nonzero
+$h$, by the same bounded differences estimate and mean bound.
+Resampling the sign at $\{\pm h\}$ changes $X(e)$ by
+$O(|C_h|+1)$. Indeed the linear term in the convolution difference
+has that bound, and fixing two offsets leaves only boundedly many
+terms. The first bound in \eqref{eq:resample} therefore gives
+$\operatorname{Var} X(e)=O(m^2)$. Since
+$m^2\eta^3=m^{11/10}$, the required endpoint estimates hold
+with probability tending to one. Fix such a path.
+
+Choose a target count of absolute value at most two feasible with
+the prescribed singleton signs. Indeed the possible counts form
+an arithmetic progression of step four straddling zero. To correct any step with excess
+positive signs, flip the first required number of positive pairs
+in a fixed ordering. For a deficit flip the first required number
+of negative pairs. At most $O(\sqrt{m\log m})$ pairs are flipped in
+any correction. Two adjacent corrected configurations either agree
+or differ by one swap. Indeed a single raw change alters the
+number of required flips by one, and insertion or deletion in an
+initial segment can replace at most one member. The case of a
+change through the target count has one empty correction.
+Discard repeated configurations.
+
+Each correction preserves \eqref{eq:uniform-sign} up to constants
+because each flip costs $O(1)$ in every eigenvalue and in every
+$C_h$. It costs a total $O(m\log m)=o(m^2\eta^3)$ in the endpoint
+cubic statistic by the deterministic one-flip bound. This proves
+the lemma.
+\end{proof}
+
+\subsection{The row sum along the path}
+
+\begin{lemma}\label{lem:balance}
+Some $E$ on the path in Lemma~\ref{lem:path} has fixed point
+$V$ in \eqref{eq:fp} with common row sum $r=O(\beta)$.
+\end{lemma}
+\begin{proof}
+Write $V_0=2E/m$. Uniformly on the path,
+$\norm{V_0}=O(\eta)$, $\norm{V_0}_F=O(1)$ and
+$\norm{V_0^2}_F=O(m\beta)$ by \eqref{eq:uniform-sign}, including
+the square diagonal $4(m-1)/m^2$. On a Frobenius ball of radius
+$C m\beta$ about $V_0$ the map in \eqref{eq:fp} has Lipschitz
+constant $O(\eta)$ by the derivative estimate of
+Proposition~\ref{prop:color}, since $m\beta=o(\eta)$.
+At the center its displacement is at most $\norm{V_0^2}_F/2$
+by $\sqrt{1+x^2}-1\le x^2/2$. Taking $C$ large and then $m$
+large makes this ball invariant. Thus for $H=\HH(V)$,
+\[
+ \norm V=O(\eta),\quad \norm V_F=O(1),\quad
+          \norm{V-V_0}_F+\norm{V^2}_F+\norm H_F=O(m\beta).
+\]
+Uniqueness makes $V$ circulant. Each row of $V-V_0$ has norm
+$O(\sqrt m\,\beta)$, and those of $V,V_0$ have norm $O(m^{-1/2})$.
+Taking products of rows and using \eqref{eq:uniform-sign} gives
+$(V^2)_{ij}=O(\beta)$ off the diagonal. As $2H=V^2-H^2$ and
+$(H^2)_{ii}=O(m\beta^2)=o(\beta)$, we have
+\begin{equation}\label{eq:small-off}
+ |(V^2)_{ij}|+|H_{ij}|=O(\beta),\qquad
+                   |V_{ij}|+H_{ij}=2/m\quad(i\ne j).
+\end{equation}
+The last equality uses $\beta=o(1/m)$ in \eqref{eq:fp}.
+
+\emph{The endpoints.}
+With $\ip{\cdot}{\cdot}_F$ the entrywise inner product, the row
+sum of the fixed point is
+\begin{align*}
+ r&=\frac2m\sum_x e(x)-\frac1m\ip EH_F\\
+  &=\frac2m\sum_x e(x)-\frac14\tr(V_0^3)+O(m^2\beta^2)\\
+  &=\frac2m\sum_x e(x)-\frac{2X(e)}{m^2}+O(m^2\beta^2).
+\end{align*}
+Indeed $V_0=V+E\circ H$ and $2H=V^2-H^2$, so the terms with two
+factors of $H$ are $O(\norm H_F^2)$. To change the cubic trace
+use Cauchy--Schwarz on $V-V_0$ and $V^2+VV_0+V_0^2$, each of
+Frobenius norm $O(m\beta)$. Since $m^{-1}+m^2\beta^2=o(\eta^3)$
+and the signed count is bounded, Lemma~\ref{lem:path} gives
+opposite signs for the endpoint row sums.
+
+\emph{One swap.}
+The cubic expansion by itself has too large an error to estimate
+one step. Use primes for the next matrices and put
+$F=H'-H$, $B=(E'-E)\circ(2J/m-H)$. Then
+\begin{equation}\label{eq:sqrt-change}
+ \begin{gathered}
+ V'-V=B-E'\circ F,\qquad F=(V'+V)(V'-V)T,\\
+ T=(\sqrt{I+V'^2}+\sqrt{I+V^2})^{-1}.
+ \end{gathered}
+\end{equation}
+The square-root difference formula holds for any two commuting
+real symmetric matrices. Here at most four entries per row of $B$
+are nonzero, all $O(1/m)$. Thus $\norm B=O(1/m)$,
+$\norm B_F=O(m^{-1/2})$ and $\norm T\le1/2$.
+Use the Frobenius norm of $V'+V$ against $B$ and its operator
+norm against $E'\circ F$ in \eqref{eq:sqrt-change}. This gives
+$\norm F_F\le O(1/m)+O(\eta)\norm F_F$, hence
+$\norm F_F=O(1/m)$.
+
+The row sum of $B$ is $O(\beta)$ since the constant part cancels
+by balance and \eqref{eq:small-off} applies to the changed entries.
+For the remaining term,
+\[
+ \frac1m\ip{E'}F_F=\tfrac12\tr(V'F)+O(\beta),
+\]
+since $\norm{H'}_F\norm F_F=O(\beta)$. Put $W=V'(V'+V)$.
+We have $\norm W_F=O(m\beta)$ by
+$\norm{V'-V}_F=O(m^{-1/2})$ and $\norm{V'}=O(\eta)$.
+Its off-diagonal entries are $O(\beta)$ by \eqref{eq:small-off}
+and the row norm $O(1/m)$ of $V-V'$. Now
+\[
+                 \tr(V'F)=\tr(WBT)-\tr(W(E'\circ F)T).
+\]
+The second term is $O(m\beta)\norm F_F=O(\beta)$.
+In the first, replacing $T$ by $I/2$ costs $O(\eta^2/m)=o(\beta)$
+since $\norm{T-I/2}=O(\eta^2)$, $\norm B=O(1/m)$ and the two
+factors of $W$ have bounded Frobenius norms. Finally
+$|\tr(WB)|=O(\beta)$ by the off-diagonal bound and
+$\sum|B_{ij}|=O(1)$. Thus $|r'-r|=O(\beta)$.
+The change of sign proves the lemma.
+\end{proof}
+
+\subsection{Centering and normalization}
+\begin{proof}[Proof of \eqref{eq:all-orders}]
+Use the fixed point of Lemma~\ref{lem:balance}. The common
+diagonal of $H$ is $2/m+O(\beta^2/m)$ by \eqref{eq:row-square},
+since the row sum of $H$ is $\sqrt{1+r^2}-1$. Put
+\[
+                         V_c=V-r(J-I)/(m-1).
+\]
+It has zero diagonal and row sums. Its difference from $V$ is
+$O(\beta/m)$ entrywise and $O(\beta/\sqrt m)$ per row in Euclidean
+norm. Apply the second identity of \eqref{eq:sqrt-change} to
+$V_c,V$, placing the commuting inverse between the other factors.
+The row norms of $V_c+V$ are $O(m^{-1/2})$, so the change of $H$
+is $O(\beta/m)$ entrywise. Thus the off-diagonal inequalities
+\eqref{eq:reciprocal-cap} for $V_c$ have excess at most
+$C\beta/m$ for an absolute $C$.
+
+Take $V_1=(1-K\beta)V_c$ with fixed $K>C+1$. Off-diagonal
+absolute entries decrease by at least $K\beta/m$ for large $m$
+by \eqref{eq:small-off}. The change in $\HH$ is a scalar
+$O(\beta)$ times $V_c^2(I/2+O_{\op}(\eta^2))$ by the same
+difference formula. The square has off-diagonal entries
+$o(1/m)$ and diagonal $O(1/m)$. Placing one $V_c$ on each side
+of the operator error bounds its contribution inside this product
+by $O(\eta^2/m)$ entrywise. Thus the off-diagonal change in
+$\HH$ is $o(\beta/m)$ and the diagonal change is $O(\beta/m)$.
+Consequently $V_1$ satisfies \eqref{eq:reciprocal-cap} and
+$\HH(V_1)$ has constant diagonal $a=2/m+O(\beta/m)$.
+Proposition~\ref{prop:reciprocal} now gives a Gram matrix of
+rank $m-1$ with maximum off-diagonal entry
+\[
+           \frac1{m-1+ma}=\frac1{m+1}+O(\beta/m^2).
+\]
+Since $m=d+1$, this is the required approximation.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BV} C. Bachoc and F. Vallentin,
+\emph{Optimality and uniqueness of the $(4,10,1/6)$ spherical code},
+J. Combin. Theory Ser. A 116 (2009), 195--204.
+\href{https://arxiv.org/abs/0708.3947}{arXiv:0708.3947}.
+\bibitem{Balla} I. Balla, \emph{Small codes},
+Bull. Lond. Math. Soc. 56 (2024), 1680--1686.
+\href{https://arxiv.org/abs/2305.19047}{arXiv:2305.19047}.
+\bibitem{Ballinger} B. Ballinger, G. Blekherman, H. Cohn,
+N. Giansiracusa, E. Kelly and A. Sch\"urmann,
+\emph{Experimental study of energy-minimizing point configurations on spheres},
+Exp. Math. 18 (2009), 257--283.
+\href{https://arxiv.org/abs/math/0611451}{arXiv:math/0611451}.
+\bibitem{BBGK} K. B\"or\"oczky, K. J. B\"or\"oczky, A. Glazyrin and \'A. Kov\'acs,
+\emph{Stability of the simplex bound for packings by equal spherical caps
+determined by simplicial regular polytopes},
+in \emph{Discrete Geometry and Symmetry}, Springer, 2018, 31--60.
+\href{https://arxiv.org/abs/1711.00211}{arXiv:1711.00211}.
+\bibitem{BC} B. Bukh and C. Cox,
+\emph{Nearly orthogonal vectors and small antipodal spherical codes},
+Israel J. Math. 238 (2020), 359--388.
+\href{https://arxiv.org/abs/1803.02949}{arXiv:1803.02949}.
+\bibitem{CDL} H. Cohn, D. de Laat and N. Leijenhorst,
+\emph{Optimality of spherical codes via exact semidefinite programming bounds},
+\href{https://arxiv.org/abs/2403.16874v2}{arXiv:2403.16874v2}.
+\bibitem{FMT} M. Fickus, D. G. Mixon and J. C. Tremain,
+\emph{Steiner equiangular tight frames},
+Linear Algebra Appl. 436 (2012), 1014--1027.
+\href{https://arxiv.org/abs/1009.5730}{arXiv:1009.5730}.
+\bibitem{He} J. He, \emph{Spherical codes with $2d+k$ points},
+\href{https://hexagonmath.org/2612.02972v1}{Hexagon 2612.02972v1} (2026).
+\bibitem{Rankin} R. A. Rankin,
+\emph{The closest packing of spherical caps in $n$ dimensions},
+Proc. Glasgow Math. Assoc. 2 (1955), 139--144.
+\href{https://doi.org/10.1017/S2040618500033219}{doi:10.1017/S2040618500033219}.
+\bibitem{Welch} L. R. Welch,
+\emph{Lower bounds on the maximum cross correlation of signals},
+IEEE Trans. Inform. Theory 20 (1974), 397--399.
+\href{https://doi.org/10.1109/TIT.1974.1055219}{doi:10.1109/TIT.1974.1055219}.
+\end{thebibliography}
+\end{document}

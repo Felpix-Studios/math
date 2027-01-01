@@ -4,6 +4,8 @@
 
 How few coordinates suffice to realize the edges of the binary cube as unit contacts, keeping all other distances strictly greater than one? For Euclidean space the answer is asymptotic to $2n/\log_2 n$. Allowing shorter edges leaves the leading term unchanged. The same constant holds for cubicity.
 
+## Main results
+
 For any fixed connected graph $G$ on $q\ge2$ vertices and any fixed $1\le p\le\infty$, both the threshold dimension and the contact dimension of its Cartesian $n$th power in $\ell_p$ equal
 
 $$
@@ -21,10 +23,12 @@ $$
 
 For $2<p<\infty$, the binary cube has optimal minimum nonedge distance $2^{1-1/p}$ at edge bound one. Attainment in $n$ coordinates is equivalent to a real Hadamard matrix of order $n$. Near attainment uses only $(2+o(1))n/\log_2 n$ coordinates.
 
+The proof is analytic and probabilistic. It requires no numerical certificate.
+
 ## Build
 
-The proof is analytic and probabilistic. It requires no numerical certificate. Run twice in this folder.
+Run twice from this directory.
 
-~~~sh
+```sh
 pdflatex -no-shell-escape -halt-on-error paper.tex
-~~~
+```

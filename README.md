@@ -2,6 +2,8 @@
 
 Mathematical fun and whimsy in the form of papers and proofs, thanks to AI and organized by Felpix.
 
+[Apache License 2.0](LICENSE)
+
 ## Results
 
 | Paper | Preprint | Verification |
@@ -11,14 +13,14 @@ Mathematical fun and whimsy in the form of papers and proofs, thanks to AI and o
 | **Maximum sphericity of a graph on a given number of vertices** | [paper.pdf](maximum-graph-sphericity/paper.pdf) | [Exact scalar checks](maximum-graph-sphericity/check.py) for Section 4 · [Scope and sources](maximum-graph-sphericity/README.md) |
 | **Sublinear representations of Paley graphs and Hadamard matrices along prime subsequences** | [paper.pdf](paley-sphericity/paper.pdf) | [Proof outline and scope](paley-sphericity/README.md) |
 | **Sharp dimensions for Hamming graphs and Cartesian powers** | [paper.pdf](hamming-graph-dimensions/paper.pdf) | [Dimension, contact and gap theorems](hamming-graph-dimensions/README.md) |
-| **Spherical codes with two points beyond the orthoplex** | [paper.pdf](spherical-codes-two-extra/paper.pdf) | [Equality cases and scope](spherical-codes-two-extra/README.md) |
-| **A transition and paired limits for spherical codes beyond the orthoplex** | [paper.pdf](spherical-codes-fixed-excess/paper.pdf) | [Joint asymptotic and fixed excesses](spherical-codes-fixed-excess/README.md) |
+| **Spherical Codes Beyond the Orthoplex: Exact Bounds, Paired Limits, and a Phase Transition** | [paper.pdf](spherical-codes-beyond-the-orthoplex/paper.pdf) | [Equality cases, paired limits and transition](spherical-codes-beyond-the-orthoplex/README.md) |
 | **Optimal density with nonparallel cylinders** | [paper.pdf](nonparallel-cylinders/paper.pdf) | [Construction and sphere packing applications](nonparallel-cylinders/README.md) |
 
 <details>
 <summary>How to cite</summary>
 
 If you use or write about this repository, please credit Felpix and cite this repository. For public-facing work, you may link to Felpix on [X](https://x.com/felpix_) and [GitHub](https://github.com/Felpix-Studios).
+
 ```bibtex
 @misc{felpixMathProblems,
   author       = {{Felpix}},
