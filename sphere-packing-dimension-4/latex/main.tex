@@ -1,0 +1,80 @@
+\documentclass{amsart}
+
+\usepackage{microtype}
+\UseMicrotypeSet[expansion]{basictext}
+\usepackage{booktabs}
+\usepackage{mathtools,amssymb}
+\usepackage{tabularx,graphicx,float}
+\usepackage{enumitem}
+\usepackage[colorlinks,citecolor=black,linkcolor=black,urlcolor=black,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The sphere packing problem in dimension 4},
+ pdfsubject={The sharp density bound and periodic equality in dimension four, formalized in Lean 4},
+ pdfkeywords={sphere packing, four dimensions, 24-cell, positive definite kernels, formal verification, Lean, rigidity},
+ pdfauthor={},pdflang={en-US}}
+\usepackage{xurl}
+% Keep large delimiters and sums legible when copying a formula from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+% Run-in headings in italics. The class default has no emphasis.
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\linespacing\@plus.2\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+
+\title{The sphere packing problem in dimension 4}
+\date{December 16, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the greatest upper density of a packing of
+congruent balls in four dimensions is $\pi^2/16$. Up to scaling and
+isometry, the $D_4$ lattice packing is the unique periodic maximizer.
+For any finite set of centers in a packing of unit balls, the balls of
+radius $\sqrt2$ about those centers have a union of volume at least eight
+per center. The proof combines a sharp cubic weighted count of neighbors
+with a partition of the open neighborhood into sectors. A single angular
+comparison on chains of faces yields the score inequalities for cells
+with four or five sites. The formal proof checks the polynomial and
+matrix certificates by exact arithmetic.
+The author was made aware of a
+solution produced by an internal version of Claude at Anthropic
+several months ago.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\nocite{BV,DLLK,Hales,Lean,Marchal,Mathlib,Tomar}
+\input{sections/introduction}
+\input{sections/local}
+\input{sections/partition}
+\input{sections/account}
+\input{sections/signs}
+\input{sections/window}
+\input{sections/stars}
+\input{sections/pairing}
+\input{sections/cells}
+\input{sections/verification}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

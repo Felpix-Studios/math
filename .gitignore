@@ -1,0 +1,22 @@
+.DS_Store
+.lake/
+build/
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/sphere-packing-dimension-4/latex/main.pdf
+
+# C++ build artifacts
+*.o
+*.dSYM/
+/kissing-numbers-d19-d21/check_kissing
