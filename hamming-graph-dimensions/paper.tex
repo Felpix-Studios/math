@@ -1,0 +1,740 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\date{}
+\newcommand{\sph}{\operatorname{sph}}
+\newcommand{\cdim}{\operatorname{cdim}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdftitle={Sharp dimensions for Hamming graphs and Cartesian powers}}
+\title[Dimensions of Hamming graphs]{Sharp dimensions for Hamming graphs\\ and Cartesian powers}
+\keywords{Sphericity, contact dimension, cubicity, Hamming graph, selective balancing}
+\begin{document}
+\begin{abstract}
+The Euclidean sphericity, contact dimension and cubicity of the
+$n$-cube are all asymptotic to $2n/\log_2 n$. More generally, in
+$\ell_p$ the threshold and contact dimensions of the Cartesian
+$n$th power of any fixed connected graph on $q\ge2$ vertices are
+asymptotic to $\min(p,2)n\log q/\log n$. A random sum of sparse
+integer vectors controls short differences by small intersections
+of supports. Reduction modulo $q$ at the first level with many
+changes controls all longer differences. The leading dimension
+persists for fixed distance powers of Hamming graphs. We determine
+the largest possible separation of edges and nonedges in several
+norms, classify the main equality cases, and approach the optimal
+separations in the same asymptotic dimension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a finite simple graph $G$, write $\sph_p(G)$ for the least $D$
+such that the vertices can be represented by distinct points in
+$\ell_p^D$ with edge distances at most one and nonedge distances
+strictly greater than one. Nonedges always have distinct endpoints.
+Requiring strict inequalities also on edges gives the same number
+by rescaling. Requiring all edges to have length exactly one gives
+the \emph{contact dimension} $\cdim_p(G)$. The cases $\sph_2$ and
+$\sph_\infty$ are Euclidean sphericity and cubicity, respectively.
+In particular a contact representation gives a packing of balls of
+radius $1/2$ with the prescribed contact graph.
+
+Let $G^{\square n}$ be the Cartesian power, with an edge for changing
+one symbol along an edge of $G$. Its graph distance is the sum of
+the distances in the factors. The distance power $G^r$ joins pairs at
+graph distances $1,\ldots,r$. The Hamming graph is
+$H(n,q)=K_q^{\square n}$, with $Q_n=H(n,2)$ the cube. All logarithms
+without subscripts are natural.
+
+\begin{theorem}\label{main}
+Fix $1\le p\le\infty$ and put $a=\min(p,2)$. For each fixed connected
+graph $G$ on $q\ge2$ vertices, both $\sph_p(G^{\square n})$ and
+$\cdim_p(G^{\square n})$ equal
+\begin{equation}\label{main-dim}
+ \frac{a n\log q}{\log n}
+       + O\left(\frac{n\log\log n}{(\log n)^2}\right).
+\end{equation}
+For each fixed positive integer $r$, the same estimate holds for
+$\sph_p(H(n,q)^r)$. For $p=\infty$ it holds even for
+$\cdim_\infty((G^{\square n})^r)$ with all nonedge distances at least two.
+\end{theorem}
+
+For the binary cube, Frankl and Maehara \cite[Theorems 3 and 4]{FM}
+bounded the leading coefficient of $n/\log_2 n$ in Euclidean
+sphericity between $1$ and $2\log_2 3$. Maehara \cite[\S7]{M}
+studied its contact dimension. The cubicity of $Q_n$ has been known
+to have order $n/\log n$ since work of Chandran and Sivadasan
+\cite{CS}. Chandran, Imrich, Mathew and Rajendraprasad \cite{CIMR}
+obtained the order for fixed Cartesian factors. See the survey
+\cite[\S9.4]{CFS}. The coefficient in all three cube problems is two.
+
+A closely related earlier theorem is due to Blokhuis and Chen
+\cite[Proposition 2]{BC}. They construct
+$(1/2-o(1))D\log_2 D$ Euclidean unit vectors in dimension $D$ whose
+ternary sums with a nonzero coefficient vector have length at
+least one. Taking subset sums
+gives the sharp leading coefficient for the cube when additional
+contacts are allowed. In their binary construction two nested
+supports at adjacent levels with the same translate give inner
+product $1/2$, so the corresponding two-term difference has length
+exactly one. Their closing remark states, without proof, a strict
+separation result using an odd radix $b\ge5$, with the level count
+proportional to $\log_b D$. We obtain strict separation at the sharp
+coefficient and can in fact make all nonedges almost as long as the
+best possible minimum in unrestricted dimension.
+
+Write $\gamma$ for the minimum length of a nonedge under the edge
+bound one. We call its supremum over all dimensions the optimal gap.
+The following results quantify the separation in Theorem~\ref{main}.
+
+\begin{theorem}\label{gaps}
+Fix integers $q\ge2$ and $r\ge1$. For all sufficiently large $n$,
+the optimal gap for $H(n,q)^r$ in $\ell_p$, $1\le p\le2$, is
+\[
+       (R/r)^{1/p},\qquad
+       R=\begin{cases}
+          r+2 & q=2\text{ and }r\text{ even},\\
+          r+1 & \text{otherwise}.
+       \end{cases}
+\]
+It is attained and can be approached within $o(1)$ in
+dimension~\eqref{main-dim}. In Euclidean space the exact maximizer
+is the orthogonal product of regular simplices, up to isometry, with
+two exceptions. For $q=2$ and $r$ even one must append an orthogonal
+parity coordinate of the same scale. For $(q,r)=(3,2)$ uniqueness fails.
+\end{theorem}
+
+\begin{theorem}\label{binary-high}
+For $2<p<\infty$ the optimal gap for $Q_n$, $n\ge2$, is $2^{1-1/p}$.
+Exact attainment requires at least $n$ dimensions, with equality
+precisely when a real Hadamard matrix of order $n$ exists. For fixed
+$p$ the gap can be approached within $o(1)$ by contact representations
+in dimension~\eqref{main-dim}.
+\end{theorem}
+
+For $r=1$ and $1\le p\le2$ we also approach the optimum with exact
+contacts. For $p=\infty$ the gap two in Theorem~\ref{main} is optimal
+once $n>r$, by a pair at product distance $r+1$ and a path of length
+two in the distance power.
+
+\subsection*{Idea of the proof}
+There are $3^n$ signed differences between vertices of the binary
+cube but only $2^n$ vertices. The random sign construction of
+\cite{FM} pays for the former count. The detecting matrices of
+Lindstr\"om \cite{L} and Cantor and Mills \cite{CM} illustrate how
+parity can save the difference between the two counts for
+injectivity. For a distance threshold we need many surviving rows
+at the appropriate scale. Our construction places almost $m$ input
+positions at each of about $(\log_q m)/a$ levels in $m$ dimensions.
+Each successive level uses larger multiples of $q$ on fewer rows.
+The resulting single changes all have nearly the same norm. At the
+first level with many changes we delete the rows used by earlier
+changes, then remove the effect of every later change by reduction
+modulo $q$. The number of tests at that level is governed by the
+alphabet itself. Counting by subgroups makes the method work for
+composite alphabets.
+
+\section{Dimension lower bounds}\label{lower}
+
+Consider a threshold representation $f$ in dimension $D$ of any
+graph in Theorem~\ref{main}. A change in a single position moves
+$f$ by at most $C=\diam(G)$, using a path in the factor. For a
+uniform random word $X$ expose its letters one at a time and let
+$\Delta_i$ be the successive differences of the conditional
+expectations of $f(X)$. Each $\Delta_i$ has norm at most $C$,
+by averaging changes with a common suffix.
+
+For $1\le p\le2$ we have $\E\norm{f(X)-\E f(X)}_p^p=O(n)$.
+For $p=1$ this follows by summing the increments. For $1<p\le2$
+apply the inequality
+\[
+ |x+y|^p\le |x|^p+p\,\operatorname{sgn}(x)|x|^{p-1}y+C_p|y|^p
+\]
+coordinatewise to the partial sums. The linear term has conditional
+mean zero. The inequality follows by Taylor expansion for
+$|y|<|x|/2$ and a direct bound otherwise. Hence half the vertices
+lie in a ball of radius $O(n^{1/p})$. The maximum degree is
+$O_{q,r}(n^r)$, so greedy selection finds at least $q^n/n^{O(1)}$
+independent vertices there. The open balls of radius $1/2$ about
+their images are disjoint. Comparing volumes bounds their number
+by $(C' n^{1/p})^D$.
+
+For $2<p\le\infty$, each increment has Euclidean norm at most
+$CD^{1/2-1/p}$, with $1/\infty=0$. Orthogonality of martingale
+increments in Euclidean mean square gives a Euclidean ball of
+radius $O(\sqrt n)D^{1/2-1/p}$ containing half the vertices.
+About the images of an independent subset as above put disjoint
+open cubes of side $D^{-1/p}$, each inside the corresponding
+$\ell_p$ ball of radius $1/2$. These cubes fit in a Euclidean ball
+of radius $O(\sqrt n)D^{1/2-1/p}$. Using the Euclidean unit ball
+volume bound $(C''/\sqrt D)^D$ gives at most $(C'''\sqrt n)^D$
+cubes. In either case
+\[
+ D\ge \frac{a n\log q-O(\log n)}{\log n+O(1)} .
+\]
+
+For later comparison, in the Euclidean Hamming case there is a
+finite inequality at arbitrary gap $\gamma>0$,
+\begin{equation}\label{finite}
+ q^{2(n-1)/D}\le
+ 1+\frac{2(q-1)}{q\gamma^2}\left(1+\frac2D\right)n .
+\end{equation}
+Indeed the variance about $\mu=\E f(X)$ is at most $(q-1)n/(2q)$.
+The contribution of letter $i$ is at most half the mean squared
+distance when resampling it independently, by conditional variance
+and Jensen's inequality with the same suffix. Color words by their
+sum modulo $q$. Some independent class of size $M=q^{n-1}$ has
+average squared distance to $\mu$ at most this variance. The
+disjoint balls of radius $b=\gamma/2$ about that class have mean
+squared distance to $\mu$ at most $(q-1)n/(2q)+Db^2/(D+2)$.
+The centered ball of equal volume minimizes this moment, by
+comparing the portions gained and lost across its boundary. Its
+moment is $DM^{2/D}b^2/(D+2)$, proving~\eqref{finite}.
+
+\section{Sparse integer sums}\label{integers}
+
+We give the construction with one free parameter for the accuracy
+of short distances. Fix $1\le a\le2$ and put $\lambda=\log m$.
+Let $B\ge\lambda^{100}$ with $\log B=o(\lambda)$.
+
+\begin{lemma}\label{layers}
+There is a map of words on $q$ symbols in
+\[
+ N=\left\lfloor m-\frac m\lambda\right\rfloor
+       \left(1+\left\lfloor
+          \frac{\lambda-90\log B}{a\log q}\right\rfloor\right)
+\]
+positions to $\ell_a^m$, additive over the positions, with the
+following bounds. If the words differ in $t$ positions then the
+$a$th power of the distance is
+\[
+ \begin{cases}
+ t(1+O(B^{-1})) & 1\le t\le B^5,\\
+ \text{at least }c_q B & t>B^5 .
+ \end{cases}
+\]
+The estimates hold simultaneously as $m$ tends to infinity.
+\end{lemma}
+
+\begin{proof}
+Put $k=\lfloor m-m/\lambda\rfloor$ and $h=\lceil B\rceil$.
+At each integer level $j\ge0$ with
+\[
+                   w_j=m B^{-40}q^{-aj}\ge B^{50}
+\]
+use $k$ new input positions. Identify the alphabet with $\Z/q\Z$.
+The unnormalized map is
+\[
+            x\longmapsto\sum_i q^{j(i)} F_i(x_i)\in\Z^m .
+\]
+For each position $i$ at level $j$ and each row independently,
+activate that row with probability $\theta_j=w_j/m$. Inactive
+entries of $F_i$ are zero at every symbol. At an active row use
+the entry
+\[
+                    [A b]_q+qh\,\xi_b
+\]
+at symbol $b$, with $[\,\cdot\,]_q$ the least nonnegative residue,
+$A$ uniform modulo $q$ and $(\xi_b)_b$ independent fair bits,
+independent of $A$. Use fresh randomness at every position and row.
+
+\smallskip\noindent
+\emph{Short differences.}
+Write $S_i$ for the active set of position $i$. With probability
+tending to one the following hold simultaneously.
+\begin{itemize}
+\item $|S_i|\le2w_j$. For each pair of distinct symbols at $i$,
+the number of rows in $S_i$ with different high bits is
+$(1/2+O(B^{-1}))w_j$.
+\item For distinct positions $i,i'$ at levels $j,j'$,
+$|S_i\cap S_{i'}|\le B^{-20}\min(w_j,w_{j'})$.
+\end{itemize}
+The individual counts are binomial with means $w_j$ and $w_j/2$.
+The intersection means are at most $B^{-40}\min(w_j,w_{j'})$.
+The Chernoff bounds, including
+$\Pr(X\ge u)\le(e\E X/u)^u$ for $u\ge\E X$, dominate the
+polynomial number of tests.
+
+Put $L^a=(qh)^a w_0/2$. A single change contributes
+$(1+O(B^{-1}))L^a$ to the $a$th power of the norm since
+$q^{aj}w_j=w_0$. For $t\le B^5$ changes, each summand has at most
+$t B^{-20}w_j$ rows meeting another summand. On such rows use
+$|\sum b_i|^a\le t^{a-1}\sum |b_i|^a$. The possible loss and
+excess relative to $tL^a$ are $O(t^a B^{-20})$. Division of the
+map by $L$ gives the first bound.
+
+\smallskip\noindent
+\emph{Many changes on one level.}
+Fix $j$ and delete any union of supports of at most $B^5$ positions
+from earlier levels. There are $\exp(O(B^5\lambda))$ choices.
+Condition on the earlier levels only. We test every remaining set
+of $M\ge m(1-2B^{-35})$ rows so obtained, which includes all choices
+when the preceding size bounds hold. We claim that for every
+$\delta\in(\Z/q\Z)^k$ with $t=|\supp\delta|\ge B^4$ the vector
+\begin{equation}\label{residue}
+ \left(\sum_{i\text{ at level }j}\one_{S_i}(u) A_{i,u}\delta_i
+                                            \pmod q\right)_{u}
+\end{equation}
+on the remaining rows has at least $B^3 w_j$ nonzero entries.
+For the probability estimate write $w=w_j$ and $\theta=w/m$.
+
+If $t\theta\le1$, a row is nonzero with probability at least
+$c t\theta$ by activating exactly one nonzero position. Multiplication
+by a nonzero residue sends a uniform residue to the uniform law on
+a subgroup of size at least two. The lower-tail bound gives failure
+probability $\exp(-\Omega(tw))$ per vector, since $t\ge B^4$.
+This pays for $(kq)^t$ choices and all deletions.
+
+If $t\theta>1$ and $t\le m/\lambda^3$, a row is nonzero with
+probability at least $(1-e^{-1})/2$. Conditional on the active set,
+the sum is uniform on the subgroup generated by the active residues,
+by equal fiber sizes of a homomorphism. At least one nonzero
+position is hit with probability at least $1-e^{-1}$. Failure
+therefore costs $\exp(-\Omega(m))$ for each of $\exp(o(m))$ tests.
+
+If $t>m/\lambda^3$, call a nonzero residue frequent when it occurs
+at least $m/(q\lambda^3)$ times. At least one is frequent. Let $H$
+be the subgroup they generate and $b=|H|\ge2$. A row hits every
+frequent residue except with probability at most
+$q\exp(-w/(q\lambda^3))$. Conditional on all these hits, the
+subgroup of the sum contains $H$. The probability of zero is thus
+at most $b^{-1}+q\exp(-w/(q\lambda^3))$. At most $m/\lambda^3$
+positions are outside $H$, so for each possible subgroup there are
+at most
+\[
+ b^k\sum_{i\le m/\lambda^3}\binom ki q^i
+                 =b^k\exp(o(m/\lambda))
+\]
+vectors. By independence across rows, choosing at most
+$B^3 w\le mB^{-37}$ exceptions and forcing all other rows to zero
+costs at most $b^{-M}\exp(o(m/\lambda))$ per vector.
+Since $M-k\ge m/(2\lambda)$, the total tends to zero even after
+summing over all subgroups, deletions and levels. This proves the
+simultaneous claim with probability tending to one.
+
+\smallskip\noindent
+\emph{Long differences.}
+If more than $B^5$ positions change, some level has at least $B^4$
+changes since there are $O(\lambda)$ levels. At the first such
+level delete all rows used by earlier changes. There are at most
+$O(\lambda B^4)\le B^5$ earlier positions to delete. Divide the
+remaining difference by $q^j$ before normalization and reduce
+modulo $q$. Later levels vanish. Each surviving nonzero entry
+in~\eqref{residue} forces absolute value at least one. Hence the
+normalized distance to power $a$ is at least
+\[
+              q^{aj} B^3 w_j/L^a=2 B^3/(qh)^a\ge c_q B .
+\]
+Both required events have probability tending to one.
+\end{proof}
+
+\section{From the sums to threshold representations}\label{realize}
+
+Take $B=(\log m)^{100}$ unless otherwise specified.
+We will use two consequences of Lemma~\ref{layers} at $a=2$.
+For $2<p<\infty$, rotate the map by a uniform orthogonal
+transformation. On every difference with at most $B^5$ changed
+positions the ratio of the new $\ell_p$ norm to the old Euclidean
+norm is simultaneously
+\[
+ (1+O(1/B))\,m^{1/p-1/2}(\E|Z|^p)^{1/p}
+\]
+with probability tending to one, where $Z$ is a standard Gaussian.
+Indeed the direction of each individual image has the law of $m$
+independent standard Gaussians divided by their Euclidean length.
+Clip the Gaussians to $[-B^4,B^4]$ at a cost of probability at most
+$2m\exp(-B^8/2)$. The changes of the second and $p$th moments are
+$o(1/B)$. Hoeffding's inequality for their sample averages with
+tolerance $1/B$ has exponent at least $c_p m/B^{8p+2}$. These
+bounds pay for $\exp(O(B^5\log m))$ different short differences,
+since the unchanged symbols cancel. For all longer differences use
+$\norm{v}_p\ge m^{1/p-1/2}\norm{v}_2$. Dividing by the common scale
+therefore gives for every finite $p$, using Lemma~\ref{layers}
+directly when $p\le2$,
+\begin{equation}\label{approx}
+ \norm{f(x)-f(y)}_p^a
+ =t(1+O(1/B))\quad(1\le t\le B^5),\qquad
+ \norm{f(x)-f(y)}_p^a\ge c_{p,q} B\quad(t>B^5).
+\end{equation}
+For $p=\infty$ it suffices to rotate so all single changes have
+sup norm at most $C\sqrt{(\log m)/m}$ by the Gaussian tail bound
+over polynomially many entries. After division by this scale, a
+change on more than $B^5$ positions has sup norm at least
+$c_q\sqrt{B/\log m}$ by comparison with the Euclidean norm.
+
+\subsection{Finite norms}
+For each fixed $r$, \eqref{approx} already separates the first $r$
+Hamming distances from all larger ones by rescaling. In fact, if
+$r=r(n)$ and $\log(r+1)=o(\log n)$ then
+\[
+ \sph_p(H(n,q)^r)=\frac{a n\log q}{\log n}
+   +O_{p,q}\left(\frac{nL}{(\log n)^2}\right),\qquad
+ L=\log\log n+\log(r+1).
+\]
+Take
+$B=\max((\log m)^{100},r^2\log m)$ with $m$ of order $n/\log n$.
+The proof of \eqref{approx} uses just $B=m^{o(1)}$ and
+$B\ge(\log m)^{100}$. Since $r/B=o(1)$, the errors on shells
+$r,r+1$ sum to $o(1)$, while the long bound is much larger than $r$.
+As $\log B=O(L)$, taking $m=\lceil a n\log q/(\log n-CL)\rceil$
+with a sufficiently large constant $C$ gives at least $n$ positions
+in Lemma~\ref{layers}. In Section~\ref{lower} the greedy step
+loses at most a factor $(nq)^{r+1}$ in independent set size.
+This costs $O_{p,q}(r+1)=o(n/(\log n)^2)$ in dimension.
+
+For exact contacts of $G^{\square n}$ let $d_i(b,b')$ be the
+$p$th power of the norm of the change from $b$ to $b'$ at
+position $i$. These numbers equal $1+O(1/B)$ uniformly.
+Prescribe increments to make them $1+\eta$ on edges of $G$
+and $1+\eta+\eta^2$ on nonedges. For sufficiently small fixed
+$\eta>0$ and then sufficiently large $m$, these increments belong
+to the cone generated by the cut vectors
+$\delta_S(b,b')=|\one_S(b)-\one_S(b')|$ on unordered symbol pairs.
+Indeed after division by $\eta$ they are within $O(\eta+1/(B\eta))$
+of the all-ones vector. This vector is interior to the cone.
+The sum of all cuts is a positive constant vector and they span
+the full space since
+$\delta_{\{b\}}+\delta_{\{b'\}}-\delta_{\{b,b'\}}$
+is twice the corresponding coordinate vector.
+
+At each position realize the combination of cuts by using one
+indicator per cut, multiplied by the $p$th root of its coefficient.
+Sum these maps over positions in the same $2^q$ extra coordinates.
+A single change gives precisely its prescribed increment, and a
+multiple change cannot decrease its old distance. The latter's
+$p$th power is at least $2^{p/a}-o(1)$. Dividing the entire map by
+$(1+\eta)^{1/p}$ gives exact contacts and strictly separated
+nonedges. For $G=K_q$ take $\eta=C_{p,q}/B$ with a sufficiently
+large constant. This gives gap at least $2^{1/a}-O_{p,q}(1/B)$.
+
+\subsection{Cubicity and contacts at twice the threshold}
+Use the rotated sup norm map scaled so every single change costs
+at most $1/r$. Edges of $(G^{\square n})^r$ cost at most one,
+and differences on more than $B^5$ positions have norm greater
+than two for large $m$. Independently take $\lceil B^7\rceil$
+random integer sums
+\[
+ F(x)=\sum_i \varepsilon_i\,d_G(x_i,A_i)
+\]
+with fresh independent uniform vertices $A_i$ of $G$ and fair signs
+$\varepsilon_i$. Each is $1$-Lipschitz in the product distance.
+For each sum append the $r$ coordinates
+\[
+            \left\lfloor\frac{F(x)+j}{r}\right\rfloor,
+                         \qquad 0\le j<r .
+\]
+Their maximum absolute change equals
+$\lceil |F(x)-F(y)|/r\rceil$, by considering the residues of
+the smaller integer.
+
+For $1\le t\le B^5$ require the first $\min(t,r+1)$ changed terms
+to realize their positive graph distances, and the remaining sum
+of differences to be nonnegative. The probability in a single
+sum is at least $(2q)^{-(r+1)}/2$ by choosing endpoints and using
+symmetry. The first requirement uses all changes if the pair is
+an edge. Thus some shifted coordinate changes by one on an edge
+or by at least two on a nonedge. A union bound over
+$\exp(O(B^5\log m))$ lists of changed positions and their symbols
+gives the assertion simultaneously. Only differences of the
+integer sums enter this test, because we used every shift.
+
+\subsection{Dimension accounting}
+For the default $B$, the number of available positions is
+$m(\log m-O(\log\log m))/(a\log q)$. The extra dimensions are
+bounded by a fixed power of $\log m$. Taking
+\[
+        m=\left\lceil\frac{a n\log q}{\log n-C\log\log n}\right\rceil
+\]
+with a sufficiently large constant $C$ gives at least $n$ positions.
+Fix the unused symbols. This proves Theorem~\ref{main}.
+
+For $p=\infty$ the estimate~\eqref{main-dim} holds uniformly for
+both dimensions of $(G^{\square n})^r$ when $1\le r\le c\log n$
+and $c<1/\log(2q)$ is fixed. Indeed the long bound after scaling
+is at least a constant times $\sqrt{B/\log m}/r$, which diverges.
+Use $T=\lceil(2q)^{r+1}B^6\rceil$ random sums instead. Each
+short pattern fails with probability at most $\exp(-B^6/2)$.
+The cost $rT=O(n^{c\log(2q)}(\log n)^{601})$ fits the error in
+\eqref{main-dim}, as does the loss in the greedy step above.
+The nonedge distances still reach at least two.
+
+The accuracy parameter also permits a tradeoff. In the Euclidean
+contact construction with $G=K_q$, taking $B=(\log m)^{100+K}$
+for any fixed $K>0$ gives gap $\sqrt2-O((\log n)^{-K})$ with
+the same dimension error order. For each $0<\alpha<1$ take
+$B=\exp(2(\log m)^\alpha)$. There are then contact representations
+with
+\[
+ D=\frac{2n\log q}{\log n}\bigl(1+O((\log n)^{\alpha-1})\bigr),
+ \qquad \gamma\ge\sqrt2-O\bigl(\exp(-(\log n)^\alpha)\bigr),
+\]
+by the same count of levels, using $\log m\sim\log n$.
+
+\section{Optimal gaps for Hamming distance powers}\label{shells}
+
+We prove Theorem~\ref{gaps}. The spectral calculation uses two
+nearby distance classes. Compare Vallentin's use of the first
+and last classes for least distortion \cite[\S4.1]{V}.
+
+\begin{lemma}\label{shell-lemma}
+Put $c=q/(q-1)$ and let $u_j(k)$ be the expected product of $k$
+entries sampled without replacement from $n-j$ copies of $1$
+and $j$ copies of $1-c$. For fixed $q,r$ and all sufficiently
+large $n$, with $R$ as in Theorem~\ref{gaps},
+\[
+       A_j(R)\le A_j(r),\qquad A_j(k)=\frac{1-u_j(k)}{k}
+                        \quad(0\le j\le n).
+\]
+Equality occurs at $j=0,1$, also at $j=n-1,n$ for $q=2$ and
+$r$ even, and also at $j=n$ for $(q,r)=(3,2)$. There are no
+other equalities.
+\end{lemma}
+
+\begin{proof}
+With falling factorials $f_h=(j)_h/(n)_h$, expansion gives
+$u_j(k)=\sum_{h=0}^k\binom kh(-c)^h f_h$.
+In $A_j(r)-A_j(R)$ the linear terms cancel and the quadratic term
+is $c^2(R-r)f_2/2$. The absolute remainder is
+$O_{q,r}((j/n)f_2)$ since $f_h\le f_2(j/n)^{h-2}$ for $h\ge3$.
+This proves the assertion for $j\le\delta n$ with a small fixed
+$\delta>0$. In the binary even case we can reduce to $j\le n/2$
+by negating the population.
+
+Sampling with replacement gives $(1-cj/n)^k$ with an error
+$O_r(1/n)$ from the collision probability. Put $x=1-cj/n$.
+For $0\le x<1$, $(1-x^k)/k=\int_x^1 t^{k-1}\dd t$ strictly
+decreases with $k$. For $x\le0$ and $r$ odd, the value at $r$
+is at least $1/r$ and at $r+1$ at most $1/(r+1)$. For $q\ge3$
+and $r$ even, put $z=-x\in[0,1/2]$ in the negative range.
+The required bound follows from
+$z^r(r+1+rz)\le(1+3r/2)2^{-r}\le1$.
+Equality throughout requires $r=2$ and $z=1/2$.
+These strict bounds are uniform on the remaining compact range,
+apart from $(q,r)=(3,2)$. For that case the exact formula
+\[
+ A_j(2)-A_j(3)=c^2 f_2
+      \left(\frac12-\frac{c(j-2)}{3(n-2)}\right)
+\]
+gives the result, including $j=n$.
+\end{proof}
+
+Decompose a Euclidean map orthogonally as $f=\sum_S f_S$ in
+$L^2$ of the uniform word, by expanding the product of the
+one-coordinate mean projections and their complements. A term
+indexed by $S$ is constant outside $S$ and has mean zero in each
+coordinate in $S$. The one-coordinate operator of changing a
+symbol uniformly to a different symbol has eigenvalues $1$ and
+$-1/(q-1)$ on the two spaces. Therefore the mean squared distance
+at Hamming distance $k$ is
+\[
+ D(k)=2\sum_{S\subseteq[n]}(1-u_{|S|}(k))\norm{f_S}_{L^2}^2 .
+\]
+Lemma~\ref{shell-lemma} gives $D(R)/R\le D(r)/r$. Since
+$D(r)\le1$ and $D(R)\ge\gamma^2$, this bounds the gap.
+For $1\le p<2$ the same proof works with the $p$th power of
+the norm in place of its square, by the scalar identity
+\[
+ |a-b|^p=C_p\int_0^\infty |e^{iua}-e^{iub}|^2 u^{-1-p}\dd u .
+\]
+It follows by scaling and convergence at both ends. Use the
+Hilbert vectors $\sqrt{C_p}(e^{iua}-1)$ with this measure, in
+a separate summand for each scalar coordinate, and take their
+finite-dimensional real span.
+
+For attainment, take equilateral sets of unit edge length in
+disjoint blocks, for example scaled coordinate vectors. The
+$p$th power of the distance is $k$ at Hamming distance $k$.
+In the binary even case append a unit parity coordinate, so it
+becomes $k+\one_{\{k\ {\rm odd}\}}$. Scale by $r^{-1/p}$.
+For approximate attainment in~\eqref{main-dim} apply
+\eqref{approx} to the words or their parity extensions and
+rescale to edge bound one.
+
+\subsection{Euclidean equality}
+Every pair in class $r$ is at the edge bound and every pair in
+class $R$ is at the nonedge minimum. The only surviving summands
+$f_S$ are on the equality levels of Lemma~\ref{shell-lemma}.
+In the ordinary case this gives
+$f(x)=f_0+\sum_i u_i(x_i)$. For $r\ge2$, select $r$ positions
+and a pair of different symbols in each. All orientations give
+the same squared distance $\norm{\sum_i\varepsilon_i v_i}^2$,
+where $v_i$ are the selected changes. Averaging against
+$\varepsilon_i\varepsilon_j$ shows that different factor spans are
+orthogonal. Varying one pair and then comparing two $r$-subsets
+differing in one position shows that all single changes have the
+same length. For $r=1$ the single lengths are fixed already and
+the sign test applies at distance two. This proves the claimed
+simplex product structure, requiring dimension $n(q-1)$.
+
+For $q=2$ and $r$ even, write $x_i\in\{\pm1\}$ and
+$\sigma=\prod_i x_i$. The equality levels give
+\[
+             f(x)=f_0+\sigma w+\sum_i(u_i+\sigma v_i)x_i .
+\]
+Rescale to make the squared distances at $r$ and $r+2$ equal
+to $4r$ and $4(r+2)$. The two lists $a_i=u_i+v_i$ and
+$b_i=u_i-v_i$ are orthonormal by the sign test within each
+parity, using one outside position to impose the desired parity.
+Choose the first word uniformly in the positive parity class
+and flip the signs in an odd set $T$. Write $\delta_i=-1$ on
+$T$, $1$ elsewhere. The mean squared distance is
+\[
+               4\norm w^2+\sum_i(2-2\delta_i\,a_i\cdot b_i)
+\]
+since distinct signs have mean product zero for $n\ge3$.
+Starting at $|T|=r-1$, adjoining distinct $i,j$ outside $T$
+increases this mean by $4(a_i\cdot b_i+a_j\cdot b_j)$.
+The increase is at least eight by the edge and nonedge bounds.
+Hence $a_i=b_i$ for all $i$ and both bounds are equalities.
+It follows that $\norm w=1$. Varying signs in the resulting
+identity $\norm{w+\sum_{i\in T}a_i x_i}^2=r$ gives $w\perp a_i$
+for every $i$. This is the parity extension in dimension $n+1$.
+
+For $(q,r)=(3,2)$ add in an orthogonal summand a small positive
+multiple of the tensor product of the corresponding centered
+unit equilateral triples, one per position. Its squared distance
+at $k$ before scaling is $2(1-(-1/2)^k)$. The ratio at classes
+three and two is $3/2$. The tensor term is bounded, so a small
+coefficient keeps the maximum edge length at two changes and
+the minimum nonedge length at three. The ratio of the first
+two distances changes. This proves nonuniqueness and completes
+Theorem~\ref{gaps}.
+
+\subsection{A dimension cost for approaching the Euclidean optimum}
+For $H(n,q)$ set $\epsilon=1-\gamma^2/2$, $t=q-1$ and $N=nt$.
+When $12t\epsilon<1$ and $n\ge2$ we have
+\begin{equation}\label{stability}
+ D\ge \frac{N}{1+(N-t)(2t\epsilon/(1-12t\epsilon))^2}.
+\end{equation}
+In a square the sum of squared side lengths minus the sum of
+squared diagonal lengths is the squared norm of the alternating
+vertex sum. Thus each squared side length is at least
+$2\gamma^2-3=1-4\epsilon$. With one corner at zero, adjacent
+corners $u,v$ and opposite corner $z$, the diagonal $u-v$
+gives $u\cdot v\le\epsilon$. The side bounds give
+$\norm{z-(u+v)/2}^2\le1-\norm{(u-v)/2}^2$. Hence
+$\gamma^2\le\norm z^2\le2(1+u\cdot v)$, giving $u\cdot v\ge-\epsilon$.
+
+Take the $t$ incident vectors per factor at one fixed vertex.
+Each factor Gram is within $6t\epsilon$ in operator norm of
+$(I+J)/2$ by polarization. The cross blocks have entries at
+most $\epsilon$ in absolute value. Orthonormalize each block by
+its inverse Gram square root. Now the cross entries are bounded by
+$t\epsilon/(1/2-6t\epsilon)$. Comparing squared trace with rank
+times squared Frobenius norm gives~\eqref{stability}. For fixed $q$,
+$\epsilon=o(n^{-1/2})$ forces $D\ge(1-o(1))N$. In dimension
+\eqref{main-dim} we need $\epsilon=\Omega_q(\sqrt{\log n/n})$.
+
+\section{The binary cube above two}\label{above}
+
+\begin{proof}[Proof of Theorem~\ref{binary-high}]
+For one scalar coordinate of a square with cyclic vertices
+$a,b,c,d$, put $u=a-c$, $v=b-d$, $h=(a+c-b-d)/2$. Its four
+side lengths are the absolute values of $h\pm(u+v)/2$ and
+$h\pm(u-v)/2$. The sum of their $p$th powers is at least
+\[
+ 2^{1-p}(|u+v|^p+|u-v|^p)\ge 2^{2-p}(|u|^p+|v|^p).
+\]
+The first inequality is convexity. For the second average the
+squares and apply Jensen to the power $p/2$, then use
+$(u^2+v^2)^{p/2}\ge |u|^p+|v|^p$. Equality requires $h=0$
+and $uv=0$. Summing over the scalar coordinates gives
+$4\ge2^{3-p}\gamma^p$.
+
+At equality all sides have unit length and both diagonals attain
+the gap. The map preserves parallelograms on every square, so
+changes along a fixed direction are independent of all other
+letters. In each scalar coordinate the two diagonal differences
+are the sum and difference of two side increments up to signs.
+Thus $uv=0$ forces all increments in that coordinate to have
+equal absolute value. Up to translation the map is exactly
+\begin{equation}\label{sign}
+  x\longmapsto\left(w_j^{1/p}\sum_{i=1}^n s_{ji}x_i\right)_{j=1}^D,
+       \quad x\in\{0,1\}^n,\qquad s_{ji}\in\{\pm1\},
+\end{equation}
+with $w_j\ge0$, $\sum_j w_j=1$. The two diagonals require that
+agreement and disagreement each have weight $1/2$ for any two
+sign columns. Equivalently $\sum_j w_j s_{ji}s_{jk}=0$ for $i\ne k$.
+
+Conversely choose a row randomly with these weights. For a change
+on $t$ inputs let $Y$ be the signed sum of the corresponding row
+entries. We have $\E Y^2=t$. For $t=2$, $\E|Y|^p=2^{p-1}$.
+For $t=3$, $|Y|$ is three with probability $1/4$ and one otherwise,
+so $\E|Y|^p=(3^p+3)/4>2^{p-1}$. For $t\ge4$ Jensen gives at least
+$t^{p/2}>2^{p-1}$. Thus every map~\eqref{sign} with these weights
+works. Existence follows by taking $n$ columns of a Sylvester
+Hadamard matrix of order a power of two at least $n$.
+The columns weighted by $\sqrt{w_j}$ are orthonormal, so $D\ge n$.
+For $D=n$ the row norms give $nw_j=1$, the claimed Hadamard criterion.
+
+Finally scale the block~\eqref{approx} by $B^{-1/4}$.
+All differences with more than $B^5$ changes still diverge in
+norm and single changes cost $o(1)$. Append
+$T=\lceil B^{12p+10}\rceil$ independent sign sums as in
+\eqref{sign} with uniform weights, choosing independent fair
+entries. For a $t$-position change, $t\le B^5$, the $p$th power
+in this block is the mean of $T$ independent copies of
+$|\varepsilon_1+\cdots+\varepsilon_t|^p\le B^{5p}$.
+Hoeffding's bound at tolerance $1/B$ pays for the
+$\exp(O(B^5\log m))$ patterns. By the preceding calculation all
+nonedges thus have length at least $2^{1-1/p}-o(1)$ and the new
+edges have length $1+o(1)$. Add one scalar coordinate with
+coefficient at each position the $p$th root of the difference
+between the maximum edge length to power $p$ and that position's
+own power. This equalizes all edges and cannot decrease any
+distance. Scale to unit edge length. The number of added
+coordinates is polylogarithmic as required.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BC} A. Blokhuis and H. Chen,
+\href{https://arxiv.org/abs/1605.05121}{\emph{Selectively balancing unit vectors}},
+Combinatorica 38 (2018), 67--74.
+\bibitem{CM} D. G. Cantor and W. H. Mills,
+\href{https://doi.org/10.4153/CJM-1966-007-2}{\emph{Determination of a subset from certain combinatorial properties}},
+Canad. J. Math. 18 (1966), 42--48.
+\bibitem{CFS} L. S. Chandran, M. C. Francis and S. K. Sahoo,
+\href{https://doi.org/10.1007/s13226-025-00893-4}{\emph{A survey on the boxicity and cubicity of graphs}},
+Indian J. Pure Appl. Math. 57 (2026), 4--38.
+\bibitem{CIMR} L. S. Chandran, W. Imrich, R. Mathew and D. Rajendraprasad,
+\href{https://arxiv.org/abs/1305.5233}{\emph{Boxicity and cubicity of product graphs}},
+European J. Combin. 48 (2015), 100--109.
+\bibitem{CS} L. S. Chandran and N. Sivadasan,
+\href{https://arxiv.org/abs/math/0605246}{\emph{The cubicity of hypercube graphs}},
+Discrete Math. 308 (2008), 5795--5800.
+\bibitem{FM} P. Frankl and H. Maehara,
+\href{https://doi.org/10.1016/S0195-6698(86)80026-9}{\emph{Embedding the $n$-cube in lower dimensions}},
+European J. Combin. 7 (1986), 221--225.
+\bibitem{L} B. Lindstr\"om,
+\href{https://doi.org/10.4153/CMB-1965-034-2}{\emph{On a combinatorial problem in number theory}},
+Canad. Math. Bull. 8 (1965), 477--490.
+\bibitem{M} H. Maehara,
+\href{https://doi.org/10.1007/BF02582952}{\emph{Contact patterns of equal nonoverlapping spheres}},
+Graphs Combin. 1 (1985), 271--282.
+\bibitem{V} F. Vallentin,
+\href{https://arxiv.org/abs/math/0509716}{\emph{Optimal distortion embeddings of distance regular graphs into Euclidean spaces}},
+J. Combin. Theory Ser. B 98 (2008), 95--104.
+\end{thebibliography}
+\end{document}

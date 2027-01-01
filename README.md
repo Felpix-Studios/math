@@ -10,6 +10,10 @@ Mathematical fun and whimsy in the form of papers and proofs, thanks to AI and o
 | **Improved kissing numbers in nineteen and twenty-one dimensions** | [paper.pdf](kissing-numbers-d19-d21/paper.pdf) | Exact C++17 checker: [check_kissing.cpp](kissing-numbers-d19-d21/check_kissing.cpp) (`12460` in D19, `31560` in D21) |
 | **Maximum sphericity of a graph on a given number of vertices** | [paper.pdf](maximum-graph-sphericity/paper.pdf) | [Exact scalar checks](maximum-graph-sphericity/check.py) for Section 4 · [Scope and sources](maximum-graph-sphericity/README.md) |
 | **Sublinear representations of Paley graphs and Hadamard matrices along prime subsequences** | [paper.pdf](paley-sphericity/paper.pdf) | [Proof outline and scope](paley-sphericity/README.md) |
+| **Sharp dimensions for Hamming graphs and Cartesian powers** | [paper.pdf](hamming-graph-dimensions/paper.pdf) | [Dimension, contact and gap theorems](hamming-graph-dimensions/README.md) |
+| **Spherical codes with two points beyond the orthoplex** | [paper.pdf](spherical-codes-two-extra/paper.pdf) | [Equality cases and scope](spherical-codes-two-extra/README.md) |
+| **A transition and paired limits for spherical codes beyond the orthoplex** | [paper.pdf](spherical-codes-fixed-excess/paper.pdf) | [Joint asymptotic and fixed excesses](spherical-codes-fixed-excess/README.md) |
+| **Optimal density with nonparallel cylinders** | [paper.pdf](nonparallel-cylinders/paper.pdf) | [Construction and sphere packing applications](nonparallel-cylinders/README.md) |
 
 <details>
 <summary>How to cite</summary>

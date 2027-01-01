@@ -1,0 +1,583 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\date{}
+\hypersetup{pdftitle={Optimal density with nonparallel cylinders}}
+\title{Optimal density with nonparallel cylinders}
+\keywords{Cylinder packings, lower density, efficient coverings, sphere packings, skew flats}
+\begin{document}
+\begin{abstract}
+We construct a packing of congruent infinite circular cylinders
+in three dimensions with pairwise nonparallel axes and density
+$\pi/\sqrt{12}$. The density exists as an ordinary limit in balls,
+attaining the universal upper bound. A finite family of infinite
+strips covers almost all of a square while occupying very little
+area outside it within any prescribed larger square. This lets us
+choose directions on every
+dyadic scale. More generally, tubes about affine flats attain the
+parallel packing density with the smallest possible pairwise
+intersection of direction spaces. A discrete version gives sphere
+packings of optimal density in dimensions three, eight and
+twenty-four in which the contact components are doubly infinite
+straight strings with pairwise nonparallel axes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+An infinite circular cylinder is the closed neighborhood of a line
+in $\R^3$. The density of a packing with union $U$ is the limit
+of $|U\cap B_L|/|B_L|$ as $L\to\infty$, where $B_L$ is the ball
+about the origin of radius $L$ and $|\cdot|$ denotes volume.
+Lower and upper density use the limit inferior and superior.
+
+\begin{theorem}\label{cylinders}
+There is a countably infinite packing of unit-radius cylinders in
+$\R^3$ with pairwise nonparallel axes and density $\pi/\sqrt{12}$.
+\end{theorem}
+
+Bezdek and W.~Kuperberg \cite{BK} proved the upper bound
+$\pi/\sqrt{12}$ for arbitrary packings of congruent infinite circular
+cylinders. Parallel axes through a triangular lattice attain it.
+K.~Kuperberg \cite{K} constructed a positive-density packing with
+no two axes parallel. For the question of reaching the optimal
+density, attributed to her, see \cite[\S4]{IL} and \cite[\S1]{E}.
+Graf and Paukowitsch \cite{GP} obtained $5/12$, and Ismailescu and
+Laskawiec \cite{IL} obtained $1/2$. Eliyahu \cite{E} obtained lower
+densities arbitrarily close to $\pi/6$ and a packing of optimal
+\emph{upper} density. Theorem~\ref{cylinders} answers the question
+in \cite[\S4]{E} on the supremum of the lower density and its
+attainment.
+
+The limit holds about every fixed center. In fact if $U$ is our
+packing in dimension $d$ with density $\delta$, then for every
+bounded Jordan measurable set $A\subset\R^d$,
+\begin{equation}\label{weak}
+                  L^{-d}|U\cap LA|\longrightarrow \delta |A|.
+\end{equation}
+For balls of radius $L$ this is uniform over centers of norm at
+most $ML$ for each fixed $M$. Indeed after rescaling to unit radius,
+use a finite net of centers and the volume of the symmetric
+difference of two nearby balls. We do not assert a uniform limit
+over arbitrary translates.
+
+\subsection*{Why adjacent scales are possible}
+Represent an axis by $(q+tv_q,t)$ for $t\in\R$ and $q,v_q\in\R^2$.
+On any finite patch of a slightly expanded triangular lattice,
+one can choose all velocities very small and different by an
+infinitesimal rotational perturbation, as in \cite[\S2]{IL}.
+The problem with adding a new, much slower patch is that a single
+earlier axis effectively forbids a strip along the \emph{entire}
+line $q+\R v_q$. Repeating the procedure on very sparse annuli
+can lose control of the density between them.
+
+We arrange that the old forbidden strips overlap heavily outside
+their own square. Davies \cite{D} proved that a measurable plane
+set can be covered by lines with no excess area. For more on
+efficient coverings see \cite{CMT}. We give a finite construction
+with a bound on the sum of strip widths independent of the size of
+the surrounding square. The line directions come from ordered
+blocks of binary digits. Assigning every site to its first covering
+strip then limits losses \emph{inside} the current square as well.
+These two controls allow consecutive dyadic annuli.
+
+\subsection*{Two extensions}
+Let $\Delta_n$ be the supremum of upper densities of packings
+of congruent balls in $\R^n$. A tube is the closed fixed-radius
+neighborhood of an affine flat, its carrier. Write $\dir F$ for
+the direction space of an affine flat $F$. We take $n\ge2$ and
+$k\ge1$ throughout.
+
+\begin{theorem}\label{tubes}
+In $\R^{n+k}$ there is a packing of congruent tubes about affine
+$k$-flats, satisfying \eqref{weak} with $\delta=\Delta_n$, in which
+any two distinct carriers $F,F'$ satisfy
+\[
+        \dim(\dir F\cap\dir F')=\max(0,k-n+1).
+\]
+Their directions converge to a single $k$-plane outside finite
+subcollections.
+\end{theorem}
+
+The value $\Delta_n$ is the parallel benchmark, by slicing
+perpendicular to parallel carriers and taking products. Indeed,
+in a ball the slices have radii tending to infinity at each fixed
+interior rescaled height, so the upper bound follows by integration.
+The reverse inequality follows from periodic approximations, recalled
+below. The intersection dimension is minimal since disjointness
+requires $\dir F+\dir F'$ to be a proper subspace.
+For $n=2$ the construction attains the universal upper bound for
+polycylinders proved by Kusner \cite{Ku}. In this case a triangular
+lattice gives the lower bound $\Delta_2\ge\pi/\sqrt{12}$, and
+\cite{BK} applied to parallel cylinders over periodic disk packings
+gives the reverse bound by periodic approximation.
+Thus Theorem~\ref{cylinders} follows from Theorem~\ref{tubes} by
+taking $n=2$, $k=1$ and scaling. For higher codimension we make
+no claim that parallel packings are optimal among all tube packings.
+
+\begin{theorem}\label{layers}
+Let $\Lambda$ be a full lattice of minimum distance one in
+$\R^{n+k}$ and $F$ a $k$-dimensional linear space spanned by
+lattice vectors. Write $B=\Lambda\cap F$. For every
+$1\le r\le\min(k,n-1)$ there is a packing of balls of radius
+$1/2$ of the same density as the lattice packing, satisfying
+\eqref{weak}, whose centers are a union of isometric copies of $B$.
+Different copies have all their cross distances strictly greater
+than one. Their affine hulls have a uniform positive separation
+and any two of their direction spaces intersect in the same
+$(k-r)$-plane.
+\end{theorem}
+
+For $k=1$ choose $F$ along a shortest lattice vector. Then every
+ball has exactly two contacts and each contact component is a
+straight doubly infinite string. No two strings are parallel.
+In particular this attains the optimal sphere packing densities in
+dimensions $3,8,24$ by using the face-centered cubic, $E_8$ and
+Leech lattices \cite{H,V,CKMRV}. The spacing of the axes may be
+less than one. Maintaining the spacing of the \emph{points} on
+different strings will require an additional estimate at arbitrarily
+large heights. No rigidity, saturation or periodicity is asserted.
+
+\section{A finite two-sided strip construction}
+
+Write $Q_R=[-R,R]^2$. We measure the width of a strip by its
+vertical sections.
+
+\begin{lemma}\label{strips}
+For each $0<\eta<1/4$ there is $C=C(\eta)\ge1$ such that for
+every $H\ge2$ there is a finite family of strips
+\[
+            |y-a-bx|\le w/2,\qquad |b|\le1,\qquad \sum w\le C
+\]
+whose union $U$ satisfies
+\[
+       |Q_1\setminus U|\le\eta,\qquad
+       |(Q_H\setminus Q_1)\cap U|\le\eta.
+\]
+\end{lemma}
+\begin{proof}
+Put $\tau=\eta/100$, $u=1-\tau$. Take a nondecreasing list
+$-1\le a_1\le\cdots\le a_N\le1$. Each binary word
+$\omega\in\{0,1\}^N$ specifies a line
+\[
+  y_\omega(x)=\sum_{j=1}^N\omega_j2^{-j} f_x(a_j),
+          \qquad f_x(a)=\tau\frac{1-xa}{1+ua}.
+\]
+Its slope has absolute value at most one. On $[-1,1]$ its
+absolute height is at most two. Give each line vertical width
+$w_0=\tau^2 2^{-N}/4$.
+
+For $|x|\le u$ the function $f_x$ is nonincreasing since its
+derivative is $-\tau(x+u)/(1+ua)^2$, and $f_x\ge\tau^2/2$.
+Two words first differing at digit $j$ have heights separated
+by at least
+\[
+ f_x(a_j)\left(2^{-j}-\sum_{\ell>j}2^{-\ell}\right)
+                  =2^{-N} f_x(a_j)\ge2w_0 .
+\]
+Thus the vertical intervals are disjoint and have total length
+$\tau^2/4$ at each such $x$.
+
+For $1\le |x|\le H$ we can make the length of their union
+arbitrarily small, uniformly in $x$. Order a finite $\rho$-net of
+$[-1,1]$ and repeat each element in a block of $m$ digits.
+One block is within $\rho$ of $1/x$. There $|f_x|\le H\rho$,
+and on the remaining digits $|f_x|\le1+H$. If $j$ digits precede
+this block, all words with the same prefix of length $j$ lie
+within $2^{-j}(H\rho+(1+H)2^{-m})$ of the prefix sum.
+The $2^j$ prefixes thus give total length at most
+\[
+                2H\rho+2(1+H)2^{-m}+2^j w_0,
+                     \qquad 2^j w_0\le2^{-m}.
+\]
+First take $\rho$ small, then $m$ large.
+
+Compress vertically by $\tau$, including the widths. Shift
+vertically by a uniformly random amount in $[-1+3\tau,1-3\tau]$.
+Every interval stays in $[-1,1]$ for $|x|\le1$. For $|x|\le u$
+and $|y|\le1-6\tau$ the probability of covering $(x,y)$ is at least
+$\tau^3/8$, since all the shifts placing any of the disjoint
+intervals over $y$ are allowed. This inner rectangle misses area
+at most $28\tau$ in $Q_1$.
+
+Take $J$ independent shifts with $28\tau+4(1-\tau^3/8)^J\le\eta$.
+Their expected uncovered area is at most $\eta$, and their total
+width is $J\tau^3/4$. With $J,H$ fixed, choose the digit parameters
+so that the uncompressed exterior union length at every
+$1\le |x|\le H$ is at most $\eta/(2HJ\tau)$. Integration gives
+the exterior bound for every choice of shifts. Some choice also
+gives the interior bound, with $C=\max(1,J\tau^3/4)$ independent
+of $H$.
+\end{proof}
+
+\subsection*{The sum over scales}
+Let $\eta_p=2^{-p-3}$ for $p\ge1$. Choose $C_p$ as in the lemma,
+then $H_p\ge2$ with $C_p/H_p\le\eta_p$. Choose such a family of
+$T_p$ strips. We have no need to bound $T_p$ in terms of $p$.
+
+Let $R_i=2^i$. For increasing integers $i_p$ use parameter
+$p=p(i)$ when $i_p\le i<i_{p+1}$. Delay each $i_p$ so that
+$T_p/R_{i_p}\le\eta_p$. A further delay for the horizontal
+packings will be specified below. Let $U_i$ be the union of the
+strips of parameter $p(i)$ dilated about zero by $R_i$. We have
+\begin{equation}\label{miss}
+ |Q_{R_i}\setminus U_i|\le\eta_{p(i)}R_i^2,\qquad
+ \sum_{R_i\le L}|(Q_L\setminus Q_{R_i})\cap U_i|=o(L^2).
+\end{equation}
+Indeed for each fixed parameter $p$, the terms with
+$R_i\le L\le H_pR_i$ sum to at most $2\eta_p L^2$ by the geometric
+series. For $R_i<L/H_p$ use the total width to bound each term by
+$2LC_p R_i$. The sum is at most $4\eta_p L^2$. These bounds are
+summable in $p$, while each fixed $p$ has only finitely many
+levels, contributing $O_p(L)$. This proves \eqref{miss}.
+
+\section{The horizontal sites and the choice of directions}
+
+We prove Theorems~\ref{tubes} and \ref{layers} together. Matrix
+norms are Euclidean operator norms. Split the
+ambient space orthogonally as
+\[
+ \R^n\oplus F_0\oplus F_1,\qquad F=F_0\oplus F_1,\quad
+ \dim F_0=k-r,\quad \dim F_1=r .
+\]
+Take $r=\min(k,n-1)$ for tubes, or any $1\le r\le\min(k,n-1)$
+in Theorem~\ref{layers}. Set $q=(x,y,z)\in\R^n$ with
+$z\in\R^{n-2}$ and $\pi q=(x,y)$. The sites of level $i$ lie in
+\[
+ A_i=\{q:R_i/2<\max(|x|,|y|)\le R_i,\quad
+                               \norm{z}_\infty\le iR_i\}.
+\]
+Omit the last condition for $n=2$. Each region is bounded. The
+complement of their union in $[-L,L]^n$ has volume $o(L^n)$.
+Indeed the finitely many initial planar squares up to level $I$
+cost $O_I(L^{n-2})$, including the central gap. At later levels an
+omission from the last condition implies $R_i<L/I$, costing
+$O_n(L^n/I^2)$. Send $I$ to infinity after $L$.
+
+\subsection*{Two choices of periodic sets}
+Write $\omega_j$ for the unit ball volume in dimension $j$.
+For each parameter $p$ take a periodic set $D_p$ in $\R^n$.
+All candidates in $A_i$ are the points
+$q=(1+\eta_p)x_0$ there with $x_0\in D_p$, where $p=p(i)$.
+
+For tubes use sets of minimum distance at least one whose
+intensities approach $\lambda=2^n\Delta_n/\omega_n$. To obtain
+these, take a packing of radius-$1/2$ balls whose upper density
+exceeds any prescribed value below $\Delta_n$. Take a large cube
+side $a$, then a ball of much larger radius witnessing that density.
+By separation, ignoring a boundary layer of thickness
+$O_n(a+1)$ loses a negligible fraction of either the volume or
+the center count. Partition into cubes of side $a$ and take a full
+cube of at least the average count. Repeat its points with period
+$a+2$ along each coordinate. The loss factor from the gaps tends
+to one as $a\to\infty$, proving the assertion.
+
+For lattice sections take the same $D_p=D$ for every $p$, the
+orthogonal projection of $\Lambda$ on $F^\perp=\R^n$. Indeed
+$B=\Lambda\cap F$ is primitive since a lattice vector with a
+nonzero multiple in $F$ belongs to $F$. Extend a basis of $B$ to a
+basis of $\Lambda$ by lifting a basis of the free quotient. Projection
+of the added basis vectors gives a lattice basis of $D$, and block
+triangularity gives
+\[
+ \det\Lambda=\det B\det D,\qquad \lambda=1/\det D ,
+\]
+where determinants denote covolumes. Attach to each candidate
+the coset $C_{x_0}=\{f\in F:(x_0,f)\in\Lambda\}$ of $B$.
+
+In either case the scaled periodic sets have intensities tending to
+$\lambda$ and a common lower bound $a_0>0$ on within-level
+separation. Choose a bound $\ell_i\ge1$ on their period cell
+diameters, constant for each parameter. Delay $i_p$ if necessary
+so $\ell_{i_p}\le\eta_p R_{i_p}$. In particular $\ell_i=o(R_i)$.
+For every fixed bounded coordinate box $P$ the candidate count is
+\begin{equation}\label{count}
+                 (\lambda |P|+o(1))L^n\qquad\text{in } LP .
+\end{equation}
+Only $R_i\le c_P L$ contribute. Counting whole cells in
+$A_i\cap LP$ incurs errors confined to $O(\ell_i)$ neighborhoods
+of boundedly many coordinate faces. These have volume
+$O_P(\ell_i L^{n-1})$ inside an enlarged box, and separation gives
+the same order for the number of centers there. The errors sum to
+$o(L^n)$ since $\sum_{R_i\le c_PL}\ell_i=o(L)$ by geometric growth.
+The intensities tend to $\lambda$, the early levels are bounded
+and the omitted volume is negligible, proving \eqref{count}.
+
+\subsection*{Selecting finite groups}
+Assign every candidate to the first strip of its level covering
+$\pi q$, in some fixed order, dropping the uncovered sites.
+Process groups in level order and then strip order. Each retained
+site will carry a flat
+\[
+       \mathcal F_q=\{(q+V_q t,f_0,t): f_0\in F_0,\ t\in F_1\},
+          \qquad V_q:F_1\longrightarrow\R^n .
+\]
+Before choosing these maps for the current group, discard each
+candidate $q$ for which
+\begin{equation}\label{discard}
+             \dist(q,z'+\im V_{z'})\le4
+\end{equation}
+for any retained site $z'$ of an earlier group. There are only
+finitely many earlier sites at every step.
+
+Let the current strip be $|\nu\cdot q-a|\le w/2$ with
+$\nu=(-b,1,0,\ldots,0)$. In orthonormal coordinates of $F_1$ take
+$M$ with columns $e_1+b e_2,e_3,\ldots,e_{r+1}$. For the retained
+sites in this group put
+\[
+ W_q=M+\sigma[J_1q\ \cdots\ J_rq],\qquad V_q=sW_q.
+\]
+Choose skew-symmetric matrices $J_j$ such that $[J_1d\ \cdots\ J_rd]$
+has rank $r$ for each nonzero difference $d$ of two such sites.
+Indeed $Jd$ ranges over $d^\perp$ since for $w'\perp d$ we may take
+$J=(w'd^T-d(w')^T)/|d|^2$. Hence each failure lies in a proper
+polynomial zero set since $r\le n-1$. Finitely many such sets
+do not fill the space.
+
+Choose $\sigma>0$ sufficiently small that all $W_q$ have rank $r$
+and
+\begin{equation}\label{angle}
+  |\nu\cdot v|\le\theta_i |v|\quad (v\in\im W_q),\qquad
+                   \theta_i=\frac{2^{-i}}{(i+1)T_p}.
+\end{equation}
+This follows by continuity of projection at $M$, whose image lies
+in $\nu^\perp$. Next choose $s>0$ small enough that
+$\norm{V_q}\le\eta_p$. The following requirements all hold for
+every sufficiently small positive $s$ in the group.
+
+Modulo $F_0$, the vertical limiting direction at $s=0$ intersects
+each older direction trivially since the older map has rank $r$.
+The limiting distance is exactly the left side of \eqref{discard},
+hence exceeds four. Projection perpendicular to the sum of the two
+directions varies continuously since their concatenated basis has
+full column rank at zero. Thus for small $s$ all old-new distances
+between flats exceed one and their direction intersections are
+exactly $F_0$.
+
+Within the group $V_q-V_{q'}$ has rank $r$ for distinct sites, so
+the direction intersections are again $F_0$. At equal parameters
+$t$ the horizontal difference satisfies
+\begin{equation}\label{skew}
+  |q-q'+(V_q-V_{q'})t|
+     =\left|\left(I+s\sigma\sum_{j=1}^r t_j J_j\right)(q-q')\right|
+     \ge |q-q'|
+\end{equation}
+by skew-symmetry. For unequal parameters $t,t'$ the right side is
+therefore bounded by the actual horizontal distance plus
+$\eta_p|t-t'|$. Cauchy--Schwarz gives
+\[
+    \dist(\mathcal F_q,\mathcal F_{q'})
+                   \ge |q-q'|/\sqrt{1+\eta_p^2}.
+\]
+This gives uniform positive separation. For tubes it gives
+strict separation above one since $|q-q'|\ge1+\eta_p$.
+Use radius $1/2$ tubes about these flats.
+
+\subsection*{Preserving the sections of a lattice}
+For the other construction define
+\[
+ Q_q=(I+V_q^*V_q)^{-1/2},\qquad
+ T_q(f_0,f_1)=(q+V_q Q_q f_1,f_0,Q_q f_1).
+\]
+This is an affine isometry onto $\mathcal F_q$. Use
+$T_q(C_{x_0})$ as centers. It remains to ensure distances strictly
+above one between distinct copies in the same group, even for
+points arbitrarily far out on their flats.
+
+Fix two sites $q,q'$ and suppose that for arbitrarily small $s>0$
+there are points $f,f'$ of their cosets whose images have distance
+at most one. With $t=Q_q f_1$ and $t'=Q_{q'}f'_1$ we have
+\[
+ |t-t'|\le1,\qquad |q-q'+s(W_q-W_{q'})t|\le1+s\norm{W_{q'}}.
+\]
+The difference $W_q-W_{q'}$ is injective and independent of $s$.
+Consequently $|t|+|t'|=O(1/s)$ uniformly over these point pairs.
+Since $Q_q^{-1}=I+O(s^2)$ and similarly for $q'$, we have
+$f_1-f'_1=t-t'+O(s)$. The horizontal difference changes by
+$O(s)$ on replacing $t'$ by $t$. All the differences being compared
+are bounded. By \eqref{skew} and separation in the original lattice,
+\begin{align*}
+ |T_q(f)-T_{q'}(f')|^2
+ &\ge |q-q'|^2+|f-f'|^2-O(s)\\
+ &\ge 1+\big((1+\eta_p)^2-1\big)|x_0-x'_0|^2-O(s).
+\end{align*}
+The fixed positive margin gives a contradiction. Thus one
+choice of $s$ works for every site pair in the finite group.
+This completes the construction in both cases.
+
+\section{Counting the losses}
+
+We show that \eqref{count} still holds for the retained sites.
+It suffices to count losses in $[-L,L]^n$. Put balls of radius
+$\min(1/4,a_0/4)$ around the lost sites. They are disjoint within
+each level. Sites within distance one of a planar annulus boundary
+cost $O(L^{n-1}\log(2+L))$ overall by separation and the number of
+levels with $R_i\le2L$. The other balls stay over their own planar
+annuli and are therefore disjoint across levels too.
+
+Work in $[-L-1,L+1]^n$. Each point of a ball at an uncovered
+site either projects into the uncovered region of its level or
+lies within distance one of a strip boundary. The uncovered
+planar areas sum to $o(L^2)$ by
+\eqref{miss} and $\sum_{R_i\le 2L}\eta_{p(i)}R_i^2=o(L^2)$.
+For a rejection by \eqref{discard}, any point $u'$ in the ball
+lies within five of $z'+\im V_{z'}$. If $z'$ was assigned to
+$|\nu\cdot q-a|\le w/2$ at level $i$, \eqref{angle} gives
+\[
+ |\nu\cdot u'-a|\le w/2+10+C_n\theta_i(L+(i+1)R_i)
+\]
+since $|z'|\le C_n(i+1)R_i$ and $|\nu|\le\sqrt 2$.
+In the same level, the rejected site was outside that strip by
+the first-strip rule. Hence $|\nu\cdot u'-a|\ge w/2-1$, so only a
+boundary band is needed. In a later level $\pi u'$ lies outside
+$Q_{R_i}$. It lies either in a boundary band or in the exterior
+part of $U_i$. The latter area is counted once per source level,
+over all later levels together. By \eqref{miss} it totals $o(L^2)$.
+
+For levels $i\ge I$ the planar boundary bands, including the ones
+for uncovered sites, have total area at most
+\[
+ C_n\sum_{\substack{i\ge I\\ R_i\le 2L}}
+           (LT_{p(i)}+2^{-i}L^2)
+                  =o(L^2)+O_n(2^{-I}L^2).
+\]
+Here $T_{p(i)}=o(R_i)$, and the angular term uses the factor
+$i+1$ in \eqref{angle}. Multiply these area bounds by
+$O_n(L^{n-2})$. For $i<I$ the uncovered sites cost $O_I(1)$,
+and the finitely many actual horizontal affine $r$-planes
+from those levels have neighborhoods of
+radius five of total volume $O_I(L^r)=o(L^n)$. Sending $I$ to
+infinity shows that only $o(L^n)$ sites were lost.
+
+\section{Ambient density and examples}
+
+\subsection*{Tubes}
+At height $(f_0,t)$ the section of the tube through $q$ is an
+ellipsoid centered at $q+V_qt$. Indeed at horizontal displacement
+$h$ from this center the squared distance to the flat is
+\[
+ \min_{v\in F_1}\big(|h-V_qv|^2+|v|^2\big)
+                    = h^T(I+V_qV_q^*)^{-1}h .
+\]
+The section contains a ball of radius $1/2$ and lies in one of
+radius $\sqrt{1+\norm{V_q}^2}/2$. For each $\eps>0$ only finitely
+many $q$ have $\norm{V_q}>\eps$. At heights $(f_0,t)=Lu$ with
+$u$ in a fixed bounded box the other centers move by at most
+$\eps L |u|$. Enlarge and shrink $P$ by $2\eps(1+|u|)$ on each
+side before scaling by $L$. For large $L$ the resulting collar
+width exceeds $\eps L|u|+1$. The counts in the two scaled
+boxes give upper and lower bounds for the section volume using
+the two radii, up to $O_\eps(1)$ from the exceptional sites.
+By \eqref{count}, first letting $L\to\infty$ and then
+$\eps\downarrow0$, the section volume divided by $L^n$ tends to
+$\lambda |P|\omega_n/2^n=\Delta_n|P|$.
+Integrate in $u$ by dominated convergence to get \eqref{weak}
+for product boxes. Approximate from inside and outside by finite
+unions of boxes for bounded Jordan measurable sets. This proves
+Theorem~\ref{tubes}, including direction convergence, and thus
+Theorem~\ref{cylinders}.
+
+\subsection*{Spheres}
+For another bounded coordinate box $P'\subset F$, each coset has
+$L^k |P'|/\det B+O_{P'}(L^{k-1})$ points in $LP'$, uniformly in
+the translate by the bounded cell diameter. Before tilting, count
+$(q,f)$ over the retained sites in $LP\times LP'$ by
+\eqref{count}. The limit after division by $L^{n+k}$ is
+$|P||P'|/\det\Lambda$.
+
+The displacement under $T_q$ is at most $2\norm{V_q}|f|$.
+Whenever either the old or the new point is in the observation
+box we have $|f|=O_{P'}(L)$, since $\norm{Q_q^{-1}}$ is uniformly
+bounded. Apart from finitely many sites the displacement is thus
+at most $O_{P'}(\eps L)$ for any fixed $\eps>0$. Each exceptional
+site contributes only $O_{P'}(L^k)$ points in either count.
+Comparison with expanded and contracted product boxes and passage
+to $\eps\downarrow0$ gives the same limiting count after tilting.
+Separation bounds the number of points in a fixed-width boundary
+layer by $O(L^{n+k-1})$. Thus multiplying by
+$\omega_{n+k}/2^{n+k}$ gives \eqref{weak} for boxes and then for
+bounded Jordan measurable sets, proving Theorem~\ref{layers}.
+
+\subsection*{Contact components}
+The string example in the introduction gives density
+$\pi/\sqrt{18}$ in three dimensions. For the earlier density bound
+for parallel strings see Bezdek, Kuperberg and Makai \cite{BKM}.
+Alternatively, choosing a primitive lattice vector of length
+greater than one gives the same density with no contacts.
+
+In dimension 24 one can prescribe entire $E_8$ contact components.
+In the construction of the Leech lattice in
+\cite[condition (2.2) and Corollary 3.14]{S}, with squared
+minimum four, the lattice contains three orthogonal copies of
+$\sqrt2 E_8$. Its section along any one is exactly that copy,
+since a glue word supported on a single coordinate has weight
+at most two whereas nonzero words have weight at least four.
+Scale lengths by $1/2$ and take $n=16$, $k=r=8$. The packing
+has optimal density with pairwise disjoint carrier direction
+spaces apart from zero. Each ball has exactly 240 contacts.
+Indeed the 112 integer roots of $E_8$ generate $D_8$, and
+the 128 half-integral roots supply the other coset \cite{El}.
+
+In the coordinates of \cite{El}, $E_6$ is the section of $E_8$
+with its last three coordinates equal. Its section on the first
+four coordinates is $D_4$. The integer part of $E_6$ has covolume
+$2\sqrt3$ by parity, and adjoining the half-integral coset gives
+$\sqrt3$. Before rescaling, the minimum distance is $\sqrt2$.
+Taking $n=2$, $k=4$, $r=1$ after normalization gives the $E_6$
+density $\pi^3/(48\sqrt3)$ with a common three-plane of directions.
+Each component is a copy of the $D_4$ contact graph, of degree 24,
+since its roots generate $D_4$. This uses no optimality assumption
+in dimension six.
+
+\begin{thebibliography}{99}
+\bibitem{BK} A. Bezdek and W. Kuperberg,
+Maximum density space packing with congruent circular cylinders of infinite length,
+\emph{Mathematika} \textbf{37} (1990), 74--80.
+\bibitem{BKM} A. Bezdek, W. Kuperberg and E. Makai,
+Maximum density space packing with parallel strings of spheres,
+\emph{Discrete Comput. Geom.} \textbf{6} (1991), 277--283.
+\bibitem{CMT} A. Chang, A. McDonald and K. Taylor,
+Prescribed projections and efficient coverings by curves in the plane,
+\emph{Anal. PDE} \textbf{19} (2026), 1937--1964.
+\bibitem{CKMRV} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+The sphere packing problem in dimension 24,
+\emph{Ann. of Math.} \textbf{185} (2017), 1017--1033.
+\bibitem{D} R. O. Davies, On accessibility of plane sets and differentiation of functions of two real variables,
+\emph{Proc. Cambridge Philos. Soc.} \textbf{48} (1952), 215--232.
+\bibitem{E} O. Eliyahu, On non-parallel cylinder packings,
+\href{https://arxiv.org/abs/2310.06943}{arXiv:2310.06943} (2023).
+\bibitem{El} N. D. Elkies, Coxeter--Dynkin diagrams for ADE and affine ADE lattices,
+\href{https://people.math.harvard.edu/~elkies/M272.19/ADE.pdf}{lecture notes}, p.~2.
+\bibitem{GP} C. Graf and P. Paukowitsch,
+M\"oglichst dichte Packungen aus kongruenten Drehzylindern mit paarweise windschiefen Achsen,
+\emph{Elem. Math.} \textbf{52} (1997), 71--83.
+\bibitem{H} T. C. Hales, A proof of the Kepler conjecture,
+\emph{Ann. of Math.} \textbf{162} (2005), 1065--1185.
+\bibitem{IL} D. Ismailescu and P. Laskawiec, Dense packings with nonparallel cylinders,
+\emph{Elem. Math.} \textbf{74} (2019), 89--103.
+\bibitem{K} K. Kuperberg, A nonparallel cylinder packing with positive density,
+\emph{Mathematika} \textbf{37} (1990), 324--331.
+\bibitem{Ku} W. Kusner, On the densest packing of polycylinders in any dimension,
+\emph{Discrete Comput. Geom.} \textbf{55} (2016), 638--641.
+\bibitem{S} H. Shimakura, An $E_8$-approach to the moonshine vertex operator algebra,
+\emph{J. Lond. Math. Soc.} \textbf{83} (2011), 493--516.
+\bibitem{V} M. S. Viazovska, The sphere packing problem in dimension 8,
+\emph{Ann. of Math.} \textbf{185} (2017), 991--1015.
+\end{thebibliography}
+\end{document}
