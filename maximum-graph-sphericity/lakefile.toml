@@ -1,0 +1,24 @@
+name = "graphsphericity"
+version = "1.0.0"
+defaultTargets = ["GraphSphericity"]
+moreLeanArgs = ["-j1", "-s65536"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# The first two targets check just the statements. GraphSphericity imports the proofs.
+
+[[lean_lib]]
+name = "EndStatement"
+moreLeanArgs = ["-DElab.async=false"]
+
+[[lean_lib]]
+name = "PaperStatements"
+moreLeanArgs = ["-DElab.async=false"]
+
+[[lean_lib]]
+name = "GraphSphericity"
+moreLeanArgs = ["-DElab.async=false"]
+

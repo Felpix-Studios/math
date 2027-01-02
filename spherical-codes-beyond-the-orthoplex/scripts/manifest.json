@@ -1,0 +1,3728 @@
+{
+ "audit": {
+  "AuditClosure.lean": {
+   "bytes": 2063,
+   "path": "scripts/audit/AuditClosure.lean",
+   "sha256": "2ea7160141b47833bf5493e25740acf29dbc1e8fefab4021bc9ce6e8db794620"
+  },
+  "ReplayLocal.lean": {
+   "bytes": 5501,
+   "path": "scripts/audit/ReplayLocal.lean",
+   "sha256": "8728e39b9004d8297f603edf765505b86a27f9aa639ca337a3086cb24053074d"
+  }
+ },
+ "external": [
+  "Init",
+  "Mathlib",
+  "Mathlib.Algebra.IsPrimePow",
+  "Mathlib.Algebra.Order.Chebyshev",
+  "Mathlib.Analysis.Asymptotics.AsymptoticEquivalent",
+  "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+  "Mathlib.Analysis.InnerProductSpace.PiL2",
+  "Mathlib.Analysis.InnerProductSpace.Positive",
+  "Mathlib.Analysis.Matrix.Order",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+  "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+  "Mathlib.LinearAlgebra.Matrix.Circulant",
+  "Mathlib.LinearAlgebra.Matrix.Rank",
+  "Mathlib.LinearAlgebra.Matrix.Symmetric",
+  "Mathlib.LinearAlgebra.Trace",
+  "Mathlib.MeasureTheory.Function.L2Space",
+  "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+  "Mathlib.Tactic",
+  "Mathlib.Tactic.FieldSimp",
+  "Mathlib.Tactic.Linarith",
+  "Mathlib.Tactic.Positivity"
+ ],
+ "format": "lean-kernel-1",
+ "lean": "4.33.1",
+ "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+ "modules": {
+  "EndStatement": {
+   "bytes": 4314,
+   "imports": [
+    "Mathlib.Algebra.IsPrimePow",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.Asymptotics.AsymptoticEquivalent",
+    "Mathlib.LinearAlgebra.Matrix.Symmetric",
+    "Mathlib.Analysis.InnerProductSpace.Positive",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.LinearAlgebra.Matrix.Circulant"
+   ],
+   "path": "EndStatement.lean",
+   "sha256": "939a08e0fabdfb2e1b5e0b30a8ffcc7607dbec0ede6af9545e8387a468be5484"
+  },
+  "PaperStatements": {
+   "bytes": 30906,
+   "imports": [
+    "EndStatement"
+   ],
+   "path": "PaperStatements.lean",
+   "sha256": "d90bfc37e8d85864c204b09039747ca4f866f23a299880c78af19022a0d3ae38"
+  },
+  "SphericalCodes": {
+   "bytes": 8167,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Antipodal.Minimum",
+    "SphericalCodes.Antipodal.Strong",
+    "SphericalCodes.Bounds.Critical",
+    "SphericalCodes.Bounds.Exact",
+    "SphericalCodes.Bounds.Expansion",
+    "SphericalCodes.Bounds.Profile",
+    "SphericalCodes.Capacity.KernelExamples",
+    "SphericalCodes.Capacity.Theorems",
+    "SphericalCodes.Compactness.Weak",
+    "SphericalCodes.Constructions.Circulant",
+    "SphericalCodes.Core.Congruence",
+    "SphericalCodes.First.CellValues",
+    "SphericalCodes.First.Theorems",
+    "SphericalCodes.Growth.Theorems",
+    "SphericalCodes.Interval.Antipodal",
+    "SphericalCodes.Interval.First",
+    "SphericalCodes.Interval.Gap",
+    "SphericalCodes.Interval.Limit",
+    "SphericalCodes.Kernel.NormLift",
+    "SphericalCodes.Limit.Gap",
+    "SphericalCodes.Limit.Minimum",
+    "SphericalCodes.Pairing.Threshold",
+    "SphericalCodes.Path.Statements",
+    "SphericalCodes.Primes.Supply",
+    "SphericalCodes.Reciprocal.Simplices",
+    "SphericalCodes.Reciprocal.Statements",
+    "SphericalCodes.Rigidity.Subset",
+    "SphericalCodes.Sampling.Interval",
+    "SphericalCodes.Sampling.Ordered",
+    "SphericalCodes.Sampling.Variance",
+    "SphericalCodes.Spectral.Defect",
+    "SphericalCodes.Spectral.Petersen",
+    "SphericalCodes.Spectral.Rankin",
+    "SphericalCodes.Spectral.UnpairedExample",
+    "SphericalCodes.Spectral.Welch"
+   ],
+   "path": "SphericalCodes.lean",
+   "sha256": "f6275d0ce51a4c77353d0b7d789953e395411a2c4f71ae975462d1e94e819107"
+  },
+  "SphericalCodes.Affine.Construction": {
+   "bytes": 5859,
+   "imports": [
+    "SphericalCodes.Affine.Lines"
+   ],
+   "path": "SphericalCodes/Affine/Construction.lean",
+   "sha256": "292bb649f00d70d40d5e081d69efe38fb101b9272af3bac223c58e07947cfb18"
+  },
+  "SphericalCodes.Affine.Lines": {
+   "bytes": 3335,
+   "imports": [
+    "SphericalCodes.Affine.Simplex"
+   ],
+   "path": "SphericalCodes/Affine/Lines.lean",
+   "sha256": "213c5c1b1c729e7785e8e7c44fc3b3f0ff99d75922a6fd943ea33b9058a1d193"
+  },
+  "SphericalCodes.Affine.Orders": {
+   "bytes": 4804,
+   "imports": [
+    "SphericalCodes.Affine.Padding"
+   ],
+   "path": "SphericalCodes/Affine/Orders.lean",
+   "sha256": "a8d3a104615eb753e2478465940a4db26f4e1c284008d8483d4009bf4ed6b703"
+  },
+  "SphericalCodes.Affine.Padding": {
+   "bytes": 4683,
+   "imports": [
+    "SphericalCodes.Affine.Construction"
+   ],
+   "path": "SphericalCodes/Affine/Padding.lean",
+   "sha256": "dd391ad3967fb74176886b36ead8ef11989f2b5592e0a254ab9804712ef8003c"
+  },
+  "SphericalCodes.Affine.Scales": {
+   "bytes": 5914,
+   "imports": [
+    "SphericalCodes.Affine.Orders"
+   ],
+   "path": "SphericalCodes/Affine/Scales.lean",
+   "sha256": "ce10e86cfced821189a60d46c028e24426dc2e466ef6fbfa83cb0c8a2043fae6"
+  },
+  "SphericalCodes.Affine.Simplex": {
+   "bytes": 4825,
+   "imports": [
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Affine/Simplex.lean",
+   "sha256": "08cabc167045853ae5b816f9d17f80203d7ea631d0c2d77b81eeea1231c8c844"
+  },
+  "SphericalCodes.Affine.Theorems": {
+   "bytes": 5469,
+   "imports": [
+    "SphericalCodes.Affine.Scales"
+   ],
+   "path": "SphericalCodes/Affine/Theorems.lean",
+   "sha256": "6befd7454775ed4f43a081f77ece2cb50d77712055bacab7ad5d1987b8caf4e0"
+  },
+  "SphericalCodes.Antipodal.Forward": {
+   "bytes": 4501,
+   "imports": [
+    "SphericalCodes.Spectral.Directions",
+    "SphericalCodes.Limit.Prepare",
+    "SphericalCodes.Limit.Forward"
+   ],
+   "path": "SphericalCodes/Antipodal/Forward.lean",
+   "sha256": "4a26341cea5c82138d25ac7e051d7de203e45f659dc725406abda77fea306705"
+  },
+  "SphericalCodes.Antipodal.Minimum": {
+   "bytes": 4112,
+   "imports": [
+    "SphericalCodes.Antipodal.Recovery",
+    "SphericalCodes.Capacity.KernelExamples"
+   ],
+   "path": "SphericalCodes/Antipodal/Minimum.lean",
+   "sha256": "cea421e8c2aeea9b8d1bfeefbf166d54b227c1aa5f8c864f21e5cda796ca515d"
+  },
+  "SphericalCodes.Antipodal.Recovery": {
+   "bytes": 3177,
+   "imports": [
+    "SphericalCodes.Antipodal.Forward",
+    "SphericalCodes.Repeat.Strong"
+   ],
+   "path": "SphericalCodes/Antipodal/Recovery.lean",
+   "sha256": "f61a782a78c311e553d99c492a1d7b06d2178e1bed9248f3d0519015ab53e5c1"
+  },
+  "SphericalCodes.Antipodal.Strong": {
+   "bytes": 2962,
+   "imports": [
+    "SphericalCodes.Antipodal.Recovery"
+   ],
+   "path": "SphericalCodes/Antipodal/Strong.lean",
+   "sha256": "c62e35fb7deaef83aa9066b218355e9a90e23fd6ad75a16410e3b1ea1ab715b9"
+  },
+  "SphericalCodes.Blocks.Caps": {
+   "bytes": 4472,
+   "imports": [
+    "SphericalCodes.Blocks.Compress"
+   ],
+   "path": "SphericalCodes/Blocks/Caps.lean",
+   "sha256": "545a0fe8c20a69e9c365958acc9c93803316675cb96d0e28a11c2711418c1f47"
+  },
+  "SphericalCodes.Blocks.Clip": {
+   "bytes": 5382,
+   "imports": [
+    "SphericalCodes.Blocks.Caps"
+   ],
+   "path": "SphericalCodes/Blocks/Clip.lean",
+   "sha256": "47bd1ec1a6f58e2312997e87e94172dad6a39f43b06dabdc26d2710d404b19f5"
+  },
+  "SphericalCodes.Blocks.Compress": {
+   "bytes": 2781,
+   "imports": [
+    "SphericalCodes.Blocks.Realization"
+   ],
+   "path": "SphericalCodes/Blocks/Compress.lean",
+   "sha256": "bf64b79fac64716ecf64f6a504f23a74f753dcffdda1434ed3e7bab85f04c49a"
+  },
+  "SphericalCodes.Blocks.Errors": {
+   "bytes": 6776,
+   "imports": [
+    "SphericalCodes.Blocks.Projected"
+   ],
+   "path": "SphericalCodes/Blocks/Errors.lean",
+   "sha256": "86a8a089d292516be15d4da990fe2c2fbcf53bbd566a3250161d4bc6ddb5e2f4"
+  },
+  "SphericalCodes.Blocks.Inverse": {
+   "bytes": 4668,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Blocks/Inverse.lean",
+   "sha256": "94e45777b1a89b468815781d1f41004bb7cf050843deb57bd9510b71c4df2f3b"
+  },
+  "SphericalCodes.Blocks.Limit": {
+   "bytes": 3676,
+   "imports": [
+    "SphericalCodes.Blocks.Errors",
+    "SphericalCodes.Pairing.Budget"
+   ],
+   "path": "SphericalCodes/Blocks/Limit.lean",
+   "sha256": "1d3fe842ea59123d80d10e88cd99bc4230c550a089b5cba3e206aa9928a17b3c"
+  },
+  "SphericalCodes.Blocks.Projected": {
+   "bytes": 5167,
+   "imports": [
+    "SphericalCodes.Blocks.Clip",
+    "SphericalCodes.Blocks.Residual",
+    "SphericalCodes.Growth.Pairs",
+    "SphericalCodes.Pairing.Errors"
+   ],
+   "path": "SphericalCodes/Blocks/Projected.lean",
+   "sha256": "040337fcddf50c03fc2fb5df35e513d47737ae0300e46e661d94efd5f7c2f071"
+  },
+  "SphericalCodes.Blocks.Realization": {
+   "bytes": 3458,
+   "imports": [
+    "SphericalCodes.Core.Minimum",
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Blocks/Realization.lean",
+   "sha256": "83a55719ed16ed863331a48a21c811e97a9f544cd122f6a3be4ed1827e74ce40"
+  },
+  "SphericalCodes.Blocks.Residual": {
+   "bytes": 2366,
+   "imports": [
+    "SphericalCodes.Blocks.Schur"
+   ],
+   "path": "SphericalCodes/Blocks/Residual.lean",
+   "sha256": "cba14231f8b3096b8a9e7ae8d2fa26ed1bd992513fd91d2632915a470110b712"
+  },
+  "SphericalCodes.Blocks.Schur": {
+   "bytes": 5154,
+   "imports": [
+    "SphericalCodes.Blocks.Inverse",
+    "SphericalCodes.Blocks.Realization"
+   ],
+   "path": "SphericalCodes/Blocks/Schur.lean",
+   "sha256": "5c9b80ba2057a982620b915cccdcf83f5b40622f84cadb01be13ce5e3e4bf770"
+  },
+  "SphericalCodes.Bounds.Critical": {
+   "bytes": 5643,
+   "imports": [
+    "SphericalCodes.Bounds.Transition",
+    "SphericalCodes.Primes.Supply"
+   ],
+   "path": "SphericalCodes/Bounds/Critical.lean",
+   "sha256": "8961037850e7cdaae9b0de5d452a8640468d976213da4df4f244b413b9ad4c94"
+  },
+  "SphericalCodes.Bounds.Exact": {
+   "bytes": 3049,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Rigidity.Theorems",
+    "SphericalCodes.Constructions.Density",
+    "SphericalCodes.Constructions.Support"
+   ],
+   "path": "SphericalCodes/Bounds/Exact.lean",
+   "sha256": "4915192601406dbe7f204c73e2cc82273bc39683be4724f8072e0d3cf66230f7"
+  },
+  "SphericalCodes.Bounds.Expansion": {
+   "bytes": 2149,
+   "imports": [
+    "SphericalCodes.Constructions.AllOrders",
+    "SphericalCodes.Rigidity.Theorems"
+   ],
+   "path": "SphericalCodes/Bounds/Expansion.lean",
+   "sha256": "a4c6309285b704a790938a0873ac7243406675856b92b9d2dec7a2e0fc07b47f"
+  },
+  "SphericalCodes.Bounds.Limits": {
+   "bytes": 3188,
+   "imports": [
+    "SphericalCodes.Affine.Orders",
+    "SphericalCodes.Spectral.Complement",
+    "SphericalCodes.Fixed.Strict",
+    "SphericalCodes.Pairing.Approx"
+   ],
+   "path": "SphericalCodes/Bounds/Limits.lean",
+   "sha256": "1a6723f76f51b0c2e36abb3069e0da96ab829c7d22e7eda63e3b597847c1f963"
+  },
+  "SphericalCodes.Bounds.Profile": {
+   "bytes": 7638,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Bounds.Limits",
+    "SphericalCodes.Bounds.Transition"
+   ],
+   "path": "SphericalCodes/Bounds/Profile.lean",
+   "sha256": "ad5c487c8cfdfc965baf52de3256d6d2a1ce602ac1d214a74b34c229d6adf2a5"
+  },
+  "SphericalCodes.Bounds.Transition": {
+   "bytes": 4934,
+   "imports": [
+    "SphericalCodes.Growth.Lower",
+    "SphericalCodes.Spectral.Antipodal",
+    "SphericalCodes.Affine.Theorems"
+   ],
+   "path": "SphericalCodes/Bounds/Transition.lean",
+   "sha256": "f278eeab1e036d22ad6de845137121f8b0bca5a18c1a7e49aa8ebd3d83c04fa1"
+  },
+  "SphericalCodes.Capacity.Basic": {
+   "bytes": 3320,
+   "imports": [
+    "PaperStatements",
+    "Mathlib",
+    "SphericalCodes.Affine.Padding"
+   ],
+   "path": "SphericalCodes/Capacity/Basic.lean",
+   "sha256": "d0b3dfea7ee5b8202b2884559204fc81a371f6f22d407261bfbe346e46b54c1b"
+  },
+  "SphericalCodes.Capacity.Boundary": {
+   "bytes": 6929,
+   "imports": [
+    "PaperStatements",
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Capacity/Boundary.lean",
+   "sha256": "52a5116f10367c889032683ef2f46d9d1b5eba5e0fbdf6a0dc67257d78579cf8"
+  },
+  "SphericalCodes.Capacity.Inverse": {
+   "bytes": 7305,
+   "imports": [
+    "SphericalCodes.Capacity.Basic",
+    "SphericalCodes.Growth.Lower",
+    "SphericalCodes.Spectral.Antipodal",
+    "SphericalCodes.Affine.Scales"
+   ],
+   "path": "SphericalCodes/Capacity/Inverse.lean",
+   "sha256": "926e7332c6609fdd4ccf6f2e2cf68f38d548d87dfb4c3df985af38fd98b721d6"
+  },
+  "SphericalCodes.Capacity.Jump": {
+   "bytes": 4580,
+   "imports": [
+    "SphericalCodes.Capacity.One",
+    "SphericalCodes.Fixed.Limits",
+    "SphericalCodes.Pairing.Approx",
+    "SphericalCodes.Bounds.Exact"
+   ],
+   "path": "SphericalCodes/Capacity/Jump.lean",
+   "sha256": "d014a76a0b1b97bfe953b6ace380b16a5274189d76910d714928117de38e0780"
+  },
+  "SphericalCodes.Capacity.KernelExamples": {
+   "bytes": 5980,
+   "imports": [
+    "SphericalCodes.Capacity.ThreeCells",
+    "SphericalCodes.Kernel.Rectangle",
+    "SphericalCodes.Recovery.Minimum",
+    "SphericalCodes.Residual.Lift",
+    "SphericalCodes.Strong.Envelope"
+   ],
+   "path": "SphericalCodes/Capacity/KernelExamples.lean",
+   "sha256": "3fdbbcc94c05689ed752977a787a23135de0c0b581b19f733fdd5df91962e121"
+  },
+  "SphericalCodes.Capacity.One": {
+   "bytes": 3402,
+   "imports": [
+    "SphericalCodes.Capacity.Basic"
+   ],
+   "path": "SphericalCodes/Capacity/One.lean",
+   "sha256": "7159a0798b5b68b67267ccf4f2201409d4cd5f8cda1392855732a3784f31e138"
+  },
+  "SphericalCodes.Capacity.Profile": {
+   "bytes": 7204,
+   "imports": [
+    "SphericalCodes.Capacity.Boundary",
+    "SphericalCodes.Capacity.Inverse",
+    "SphericalCodes.Growth.Boundary",
+    "SphericalCodes.Affine.Theorems"
+   ],
+   "path": "SphericalCodes/Capacity/Profile.lean",
+   "sha256": "737d353d39646f772113e0d1c7811f869b780e50017359472ca0f18d4769e1c8"
+  },
+  "SphericalCodes.Capacity.Theorems": {
+   "bytes": 1210,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Capacity.Jump",
+    "SphericalCodes.Capacity.Profile"
+   ],
+   "path": "SphericalCodes/Capacity/Theorems.lean",
+   "sha256": "ce415f6fac4539aaac062783833f6061462979c3728c1afbacd7558b48aaaa12"
+  },
+  "SphericalCodes.Capacity.ThreeCells": {
+   "bytes": 2673,
+   "imports": [
+    "SphericalCodes.Fixed.Strict"
+   ],
+   "path": "SphericalCodes/Capacity/ThreeCells.lean",
+   "sha256": "23c425480603e08b459f24b46ad39f97c2b619291317864bfe726e9ae22aaca4"
+  },
+  "SphericalCodes.Compactness.Cells": {
+   "bytes": 5326,
+   "imports": [
+    "SphericalCodes.Kernel.Intervals"
+   ],
+   "path": "SphericalCodes/Compactness/Cells.lean",
+   "sha256": "d87d06dabf6c67a7e3add24a310e747ab075723892faf03026cf3b3ae7813462"
+  },
+  "SphericalCodes.Compactness.Operators": {
+   "bytes": 3071,
+   "imports": [
+    "SphericalCodes.Compactness.Vectors",
+    "SphericalCodes.Kernel.Lift"
+   ],
+   "path": "SphericalCodes/Compactness/Operators.lean",
+   "sha256": "b8bbd2b4478234ecc9ea85875a6084f3a7337aeeb5d1b49ab34047e3fd1195a7"
+  },
+  "SphericalCodes.Compactness.Sorting": {
+   "bytes": 3190,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Compactness/Sorting.lean",
+   "sha256": "bd604f940aa3fd9e4243098cacdd6404a11e5aacaa2a3df55ce8e8adcaf06f7b"
+  },
+  "SphericalCodes.Compactness.Theorems": {
+   "bytes": 2356,
+   "imports": [
+    "SphericalCodes.Compactness.Truncation",
+    "SphericalCodes.Compactness.Operators"
+   ],
+   "path": "SphericalCodes/Compactness/Theorems.lean",
+   "sha256": "f482fd880906bc430c98407ec1643f371a1074109d9b286aeb75f9d940a0b5db"
+  },
+  "SphericalCodes.Compactness.Truncation": {
+   "bytes": 7806,
+   "imports": [
+    "SphericalCodes.Spectral.Bounds"
+   ],
+   "path": "SphericalCodes/Compactness/Truncation.lean",
+   "sha256": "ca2ce5de4ea4b9fda12ce6705b475c4002b485719261fc7dfe868a93798e9ce7"
+  },
+  "SphericalCodes.Compactness.Vectors": {
+   "bytes": 3242,
+   "imports": [
+    "SphericalCodes.Compactness.Cells",
+    "SphericalCodes.Compactness.Sorting",
+    "SphericalCodes.Kernel.Embed"
+   ],
+   "path": "SphericalCodes/Compactness/Vectors.lean",
+   "sha256": "4ab63a0cee8c7661e87e6f00bd7e03ad7454159eb29f4db24ae23f1f566926c9"
+  },
+  "SphericalCodes.Compactness.Weak": {
+   "bytes": 2106,
+   "imports": [
+    "SphericalCodes.Compactness.Theorems",
+    "SphericalCodes.Kernel.Rectangle",
+    "SphericalCodes.Trace.Weak"
+   ],
+   "path": "SphericalCodes/Compactness/Weak.lean",
+   "sha256": "8e40180afe8bbe9e237a55a977929403dc37caf1c707cef13034cb6b38d002ec"
+  },
+  "SphericalCodes.Constructions.AllOrders": {
+   "bytes": 2257,
+   "imports": [
+    "SphericalCodes.Constructions.Endpoints"
+   ],
+   "path": "SphericalCodes/Constructions/AllOrders.lean",
+   "sha256": "b9d66479c92ea9794ad7fcb1f93e68e1401e20fcc78d7fff29696df0b44d9f7b"
+  },
+  "SphericalCodes.Constructions.Alternating": {
+   "bytes": 6498,
+   "imports": [
+    "SphericalCodes.Constructions.Offsets"
+   ],
+   "path": "SphericalCodes/Constructions/Alternating.lean",
+   "sha256": "4604f2139ceb4aecbccca5bf9ca70e833b3d904e461b2d425d1f421567bf18a0"
+  },
+  "SphericalCodes.Constructions.Balanced": {
+   "bytes": 2391,
+   "imports": [
+    "SphericalCodes.Constructions.Swap"
+   ],
+   "path": "SphericalCodes/Constructions/Balanced.lean",
+   "sha256": "931d1f5b5a69f20b9df729c56f718a19f6981eed1ee36da2f92dd2f7f4cb27a8"
+  },
+  "SphericalCodes.Constructions.Centered": {
+   "bytes": 4152,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Centered.lean",
+   "sha256": "ddd5421bbbe33acfb1c3f2624862aa129929a9d0a9f46021de2b91ff2a16d664"
+  },
+  "SphericalCodes.Constructions.Character": {
+   "bytes": 3829,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Character.lean",
+   "sha256": "e892728af659d15f1a4bbab3058224a6bbffbfefa2f1a7af1421a228d93a4f76"
+  },
+  "SphericalCodes.Constructions.Circulant": {
+   "bytes": 4723,
+   "imports": [
+    "SphericalCodes.Constructions.ColoringBalance"
+   ],
+   "path": "SphericalCodes/Constructions/Circulant.lean",
+   "sha256": "65825cf782856f98dea5063ea24b30cf00988427dbb238333a20dc80033349f1"
+  },
+  "SphericalCodes.Constructions.Coin": {
+   "bytes": 4320,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Coin.lean",
+   "sha256": "640a22606e26ef633cfd31a6263a2c52302b269444530e9d5e86bcbcd97d0936"
+  },
+  "SphericalCodes.Constructions.ColoringBalance": {
+   "bytes": 6570,
+   "imports": [
+    "SphericalCodes.Constructions.ColoringError",
+    "SphericalCodes.Constructions.Endpoints",
+    "SphericalCodes.Reciprocal.Transitive"
+   ],
+   "path": "SphericalCodes/Constructions/ColoringBalance.lean",
+   "sha256": "5d26eac0070cdbee4e9967921d686a2a38707e09ce3643e3fd49fd5005eae4ff"
+  },
+  "SphericalCodes.Constructions.ColoringError": {
+   "bytes": 3165,
+   "imports": [
+    "SphericalCodes.Reciprocal.FixedPoint"
+   ],
+   "path": "SphericalCodes/Constructions/ColoringError.lean",
+   "sha256": "85bcac2cfeea7001dc4a957e415f2cb898b01e2324d607f81b4706a2bb1848fd"
+  },
+  "SphericalCodes.Constructions.Density": {
+   "bytes": 5900,
+   "imports": [
+    "SphericalCodes.Constructions.Divergence",
+    "SphericalCodes.Constructions.Exact",
+    "SphericalCodes.Constructions.Progression"
+   ],
+   "path": "SphericalCodes/Constructions/Density.lean",
+   "sha256": "a629e7cf941dc9f915ca0993adc93b23cf6d4c8687e32a84aed5646aaa90c52f"
+  },
+  "SphericalCodes.Constructions.Divergence": {
+   "bytes": 5402,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Divergence.lean",
+   "sha256": "9e25ce6bb3cfec1789d7366abb7c471f9fabcc74f2bc8aab687faa81e15fc2a6"
+  },
+  "SphericalCodes.Constructions.Endpoints": {
+   "bytes": 3591,
+   "imports": [
+    "SphericalCodes.Constructions.Path",
+    "SphericalCodes.Constructions.Reciprocal"
+   ],
+   "path": "SphericalCodes/Constructions/Endpoints.lean",
+   "sha256": "7ebbc3d0c04e1229bbeb24e39e5414419d88bb2d7cddd01590f5978dbac7614c"
+  },
+  "SphericalCodes.Constructions.Exact": {
+   "bytes": 7127,
+   "imports": [
+    "SphericalCodes.Constructions.Paley",
+    "SphericalCodes.Constructions.Repeat",
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Constructions/Exact.lean",
+   "sha256": "257035b197479ffc2a38749fc6091e503d8a25ee7fcb2645c04c70e74b603168"
+  },
+  "SphericalCodes.Constructions.FixedBounds": {
+   "bytes": 8021,
+   "imports": [
+    "SphericalCodes.Constructions.FixedColumn"
+   ],
+   "path": "SphericalCodes/Constructions/FixedBounds.lean",
+   "sha256": "45d98a5592cd9b0fab105aed7ebcf458ca3019333453ea05f4042391812feff8"
+  },
+  "SphericalCodes.Constructions.FixedColumn": {
+   "bytes": 6807,
+   "imports": [
+    "SphericalCodes.Constructions.Scale"
+   ],
+   "path": "SphericalCodes/Constructions/FixedColumn.lean",
+   "sha256": "64006985a8e42dedff4732f4630dc9b81a8f69545453101ce2c0703e612168ed"
+  },
+  "SphericalCodes.Constructions.Moments": {
+   "bytes": 7008,
+   "imports": [
+    "SphericalCodes.Constructions.Coin",
+    "SphericalCodes.Constructions.Scale"
+   ],
+   "path": "SphericalCodes/Constructions/Moments.lean",
+   "sha256": "2855d6edf866af191e379244dbb8bb95f52fb453ab58428a5e882815184df69e"
+  },
+  "SphericalCodes.Constructions.Offsets": {
+   "bytes": 5742,
+   "imports": [
+    "SphericalCodes.Constructions.Moments"
+   ],
+   "path": "SphericalCodes/Constructions/Offsets.lean",
+   "sha256": "cfb943bb5ec9b2f88853aac1f59934ae8d83ea4207ce1451555295c2458d6fef"
+  },
+  "SphericalCodes.Constructions.Pair": {
+   "bytes": 4162,
+   "imports": [
+    "EndStatement",
+    "SphericalCodes.Constructions.Centered",
+    "SphericalCodes.Constructions.Realize"
+   ],
+   "path": "SphericalCodes/Constructions/Pair.lean",
+   "sha256": "5b1a8d3c2d38fed51acabecadcd35d864a080d771d85da66f78cc64cebea1418"
+  },
+  "SphericalCodes.Constructions.Paley": {
+   "bytes": 6223,
+   "imports": [
+    "SphericalCodes.Constructions.Character",
+    "SphericalCodes.Constructions.Pair"
+   ],
+   "path": "SphericalCodes/Constructions/Paley.lean",
+   "sha256": "72372a61027b0b06dd929d517984863ecf31545ac741c2f2ea5dff8bca754f81"
+  },
+  "SphericalCodes.Constructions.Patch": {
+   "bytes": 6051,
+   "imports": [
+    "SphericalCodes.Constructions.Window"
+   ],
+   "path": "SphericalCodes/Constructions/Patch.lean",
+   "sha256": "e58d5b8f5341a8f622500c0cb39ac8cf7cf5128886cbe915b8701486726936e2"
+  },
+  "SphericalCodes.Constructions.Path": {
+   "bytes": 8555,
+   "imports": [
+    "SphericalCodes.Constructions.Patch",
+    "SphericalCodes.Constructions.Balanced"
+   ],
+   "path": "SphericalCodes/Constructions/Path.lean",
+   "sha256": "d79872bfe15d1687353be6960f0aef48ed7bc422bf7844b58ecf7beccc587498"
+  },
+  "SphericalCodes.Constructions.Progression": {
+   "bytes": 4972,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Progression.lean",
+   "sha256": "d045765d499b929fd088767da77d24b234bce8d743fad3dbbe56721c59242ab3"
+  },
+  "SphericalCodes.Constructions.Realize": {
+   "bytes": 3734,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Realize.lean",
+   "sha256": "2ee5d7d622d48e2b9fcee783be0427676e6f27c7bbfd4cf95786ae2c9a67d2c1"
+  },
+  "SphericalCodes.Constructions.Reciprocal": {
+   "bytes": 6962,
+   "imports": [
+    "SphericalCodes.Constructions.Balanced",
+    "SphericalCodes.Constructions.Pair",
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Constructions/Reciprocal.lean",
+   "sha256": "11ab72b09f198c00750c328f8ede53a5e494d98017ff86acb46500bd841695a1"
+  },
+  "SphericalCodes.Constructions.Repeat": {
+   "bytes": 3785,
+   "imports": [
+    "SphericalCodes.Constructions.Pair"
+   ],
+   "path": "SphericalCodes/Constructions/Repeat.lean",
+   "sha256": "5548052799c2a28e3b37ceafec4c432db1861fd2525f3f90e5970fc64def75d6"
+  },
+  "SphericalCodes.Constructions.RowChange": {
+   "bytes": 6245,
+   "imports": [
+    "SphericalCodes.Constructions.FixedBounds"
+   ],
+   "path": "SphericalCodes/Constructions/RowChange.lean",
+   "sha256": "a8e2d45be662d5e37fddc0c4722beedfc1416da555236ffe56bd834c1f8538f0"
+  },
+  "SphericalCodes.Constructions.Rows": {
+   "bytes": 8388,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Constructions/Rows.lean",
+   "sha256": "f195486a83523d2b29f94e74891d77a20bb61c47b5854bcd07ed19c0b0d42da6"
+  },
+  "SphericalCodes.Constructions.Scale": {
+   "bytes": 7793,
+   "imports": [
+    "SphericalCodes.Constructions.Rows"
+   ],
+   "path": "SphericalCodes/Constructions/Scale.lean",
+   "sha256": "4a532d7d5285135292d2b85a932650f6e7923f5d878fb7c401eda345b02e09fc"
+  },
+  "SphericalCodes.Constructions.Selection": {
+   "bytes": 6207,
+   "imports": [
+    "SphericalCodes.Constructions.Moments"
+   ],
+   "path": "SphericalCodes/Constructions/Selection.lean",
+   "sha256": "2b783453259833169fb73c95a4c312a13ab98217947e138ff29b98a97c604e70"
+  },
+  "SphericalCodes.Constructions.Support": {
+   "bytes": 4589,
+   "imports": [
+    "SphericalCodes.Constructions.Pair"
+   ],
+   "path": "SphericalCodes/Constructions/Support.lean",
+   "sha256": "12a89d3795670457449b2b6df6f36e28c06b7250a2b7224ca24b5cdddfaf23ea"
+  },
+  "SphericalCodes.Constructions.Swap": {
+   "bytes": 7865,
+   "imports": [
+    "SphericalCodes.Constructions.RowChange"
+   ],
+   "path": "SphericalCodes/Constructions/Swap.lean",
+   "sha256": "f1674c68c9658eaa68cd8072b3e5f142e61dd8662b9ac897536ff44fad985029"
+  },
+  "SphericalCodes.Constructions.Window": {
+   "bytes": 6305,
+   "imports": [
+    "SphericalCodes.Constructions.Alternating",
+    "SphericalCodes.Constructions.Selection"
+   ],
+   "path": "SphericalCodes/Constructions/Window.lean",
+   "sha256": "02172ef7d5a15cef0ad6f0565bf112f3c275c719b17aff661b343165c84c789a"
+  },
+  "SphericalCodes.Core.Congruence": {
+   "bytes": 2620,
+   "imports": [
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Core/Congruence.lean",
+   "sha256": "77a515efdbce4bde2e94560c8bf9923db20f55812dc2df798bbd4f149b61c1ea"
+  },
+  "SphericalCodes.Core.Minimum": {
+   "bytes": 3710,
+   "imports": [
+    "Mathlib",
+    "EndStatement"
+   ],
+   "path": "SphericalCodes/Core/Minimum.lean",
+   "sha256": "fb597fb8b7cd6bbddefe6c16d22e26cea5e232dd24fee42a0cf95093ba90edaa"
+  },
+  "SphericalCodes.Discrepancy.Paley": {
+   "bytes": 4069,
+   "imports": [
+    "SphericalCodes.Discrepancy.Sample",
+    "SphericalCodes.Constructions.Paley"
+   ],
+   "path": "SphericalCodes/Discrepancy/Paley.lean",
+   "sha256": "cdcdd2e9d720e60953ee44d471ca971876b1c47f72581ceb3909b01d7108201e"
+  },
+  "SphericalCodes.Discrepancy.Projection": {
+   "bytes": 3744,
+   "imports": [
+    "SphericalCodes.Discrepancy.Paley",
+    "SphericalCodes.Strong.Envelope"
+   ],
+   "path": "SphericalCodes/Discrepancy/Projection.lean",
+   "sha256": "f982d705cbfe8c040a481731add7e9f8d33e5b935f2f28102fceb93ca3959d7c"
+  },
+  "SphericalCodes.Discrepancy.Relabel": {
+   "bytes": 3345,
+   "imports": [
+    "SphericalCodes.Discrepancy.Sequence",
+    "SphericalCodes.Limit.Relabel",
+    "SphericalCodes.Trace.Weak"
+   ],
+   "path": "SphericalCodes/Discrepancy/Relabel.lean",
+   "sha256": "fb32ae0e7d970fb6a75fd6687c04189f24cd299be36614878fb0949db2542ca2"
+  },
+  "SphericalCodes.Discrepancy.Sample": {
+   "bytes": 3290,
+   "imports": [
+    "SphericalCodes.Repeat.Pairing",
+    "SphericalCodes.Limit.Defs"
+   ],
+   "path": "SphericalCodes/Discrepancy/Sample.lean",
+   "sha256": "628655b243dcaece8c0552b58b64dad9870278badf29eb6258c46b115ce90377"
+  },
+  "SphericalCodes.Discrepancy.Sequence": {
+   "bytes": 4778,
+   "imports": [
+    "SphericalCodes.Discrepancy.Projection"
+   ],
+   "path": "SphericalCodes/Discrepancy/Sequence.lean",
+   "sha256": "a5a9a5adaf8f8defc472c6940f21dc5bd45049baa37974e334fc0291c96d61c2"
+  },
+  "SphericalCodes.Discrepancy.Theorem": {
+   "bytes": 1519,
+   "imports": [
+    "SphericalCodes.Discrepancy.Relabel",
+    "SphericalCodes.Limit.Clipping"
+   ],
+   "path": "SphericalCodes/Discrepancy/Theorem.lean",
+   "sha256": "a0838628e0d28fbdf88163bde8c976e41ee8f9ddfbc1ac9b5bed73949b2d577a"
+  },
+  "SphericalCodes.First.Bounded": {
+   "bytes": 3624,
+   "imports": [
+    "SphericalCodes.First.Reciprocal"
+   ],
+   "path": "SphericalCodes/First/Bounded.lean",
+   "sha256": "8f3389f04e4fb0a6ced15bc019c105cdabe302e311533f208f8f23902e7a5d2e"
+  },
+  "SphericalCodes.First.CellValues": {
+   "bytes": 7115,
+   "imports": [
+    "SphericalCodes.Kernel.Integral",
+    "SphericalCodes.First.Cells",
+    "SphericalCodes.Sampling.Ordered.Cells"
+   ],
+   "path": "SphericalCodes/First/CellValues.lean",
+   "sha256": "86f4df118bbc03cb4dc4eece41715886f0aa233a3706b8730900dcadaecd2782"
+  },
+  "SphericalCodes.First.Cells": {
+   "bytes": 4351,
+   "imports": [
+    "SphericalCodes.First.Squares",
+    "SphericalCodes.Reciprocal.Dictionary"
+   ],
+   "path": "SphericalCodes/First/Cells.lean",
+   "sha256": "233f5299709f4be49cec3840c21b266a51a9f135cce61c9c00a1e76db4486c35"
+  },
+  "SphericalCodes.First.Continuity": {
+   "bytes": 2720,
+   "imports": [
+    "SphericalCodes.First.Radial"
+   ],
+   "path": "SphericalCodes/First/Continuity.lean",
+   "sha256": "641717ce8b155411eb0980866b8b3bc528c3785548b7333701b742bb11d9a16a"
+  },
+  "SphericalCodes.First.Converse": {
+   "bytes": 4109,
+   "imports": [
+    "SphericalCodes.First.Bounded"
+   ],
+   "path": "SphericalCodes/First/Converse.lean",
+   "sha256": "0b3a5a9c23a1b386735cdbe045ae2ecf447a1275eb5937cfab747e549ae9b928"
+  },
+  "SphericalCodes.First.Coordinates": {
+   "bytes": 4749,
+   "imports": [
+    "SphericalCodes.First.Passage",
+    "SphericalCodes.Discrepancy.Projection"
+   ],
+   "path": "SphericalCodes/First/Coordinates.lean",
+   "sha256": "2594af3397f4e3e2f546429ee56c05323285e95e1dc309c73fcb963a58b49147"
+  },
+  "SphericalCodes.First.Defect": {
+   "bytes": 4706,
+   "imports": [
+    "SphericalCodes.First.Converse",
+    "SphericalCodes.First.Trace"
+   ],
+   "path": "SphericalCodes/First/Defect.lean",
+   "sha256": "d1ba24925786120e51243f4d78b4d2119f538a70668a52b5d26a5d2b150e2c34"
+  },
+  "SphericalCodes.First.Endpoint": {
+   "bytes": 4978,
+   "imports": [
+    "SphericalCodes.First.Cells",
+    "SphericalCodes.First.Continuity",
+    "SphericalCodes.Reciprocal.StableGram",
+    "SphericalCodes.Reciprocal.Transitive",
+    "SphericalCodes.Kernel.Rectangle"
+   ],
+   "path": "SphericalCodes/First/Endpoint.lean",
+   "sha256": "5e6af6702207d2790e29871f16884b15c83c7d4c593a8c247f4aefdb3ab2c9d5"
+  },
+  "SphericalCodes.First.Equality": {
+   "bytes": 3233,
+   "imports": [
+    "SphericalCodes.First.Projection"
+   ],
+   "path": "SphericalCodes/First/Equality.lean",
+   "sha256": "8e5d652d9c883a14510a4dce0b5936393eab702077fba291609c23f051e9df1a"
+  },
+  "SphericalCodes.First.Exhaust": {
+   "bytes": 3261,
+   "imports": [
+    "SphericalCodes.First.Trace",
+    "SphericalCodes.First.Reciprocal"
+   ],
+   "path": "SphericalCodes/First/Exhaust.lean",
+   "sha256": "e68fcebd9082b6ab85081a0adfcd3c0d01f7adcf2f87c5c9ce8ddcc85689ba8c"
+  },
+  "SphericalCodes.First.Order": {
+   "bytes": 2585,
+   "imports": [
+    "SphericalCodes.First.Converse"
+   ],
+   "path": "SphericalCodes/First/Order.lean",
+   "sha256": "2cfcc01f0ac671b4f06e568232789efa8c6cc1d9f9cc3d39fb48e7c538f8c85d"
+  },
+  "SphericalCodes.First.Orient": {
+   "bytes": 3646,
+   "imports": [
+    "SphericalCodes.First.Tests"
+   ],
+   "path": "SphericalCodes/First/Orient.lean",
+   "sha256": "c7e04db22154982665eb9c4c7c6ef6f89597e8f812b97d1fa8b402313bdc9419"
+  },
+  "SphericalCodes.First.Passage": {
+   "bytes": 6981,
+   "imports": [
+    "SphericalCodes.First.Endpoint",
+    "SphericalCodes.Compactness.Theorems"
+   ],
+   "path": "SphericalCodes/First/Passage.lean",
+   "sha256": "8bc924430f7b7be63e8b668cbe7c322d968198960a7e3b721992af1d1ece573a"
+  },
+  "SphericalCodes.First.Pointwise": {
+   "bytes": 3906,
+   "imports": [
+    "SphericalCodes.First.Defect",
+    "SphericalCodes.Kernel.Integral"
+   ],
+   "path": "SphericalCodes/First/Pointwise.lean",
+   "sha256": "28e71089be99dd7f683781e362a5108a5a26f2099be42212709743a9caca6a0d"
+  },
+  "SphericalCodes.First.Positive": {
+   "bytes": 3537,
+   "imports": [
+    "SphericalCodes.First.Orient"
+   ],
+   "path": "SphericalCodes/First/Positive.lean",
+   "sha256": "879c818bbb919be69b36f6e656fb2a81972cb8bd3b3ae33b70f397583872ccd5"
+  },
+  "SphericalCodes.First.Projection": {
+   "bytes": 5057,
+   "imports": [
+    "SphericalCodes.First.Saturation"
+   ],
+   "path": "SphericalCodes/First/Projection.lean",
+   "sha256": "ca6a284952da200cdfd5d5877758131a1666cfde531fbe3e186277f0ad2121db"
+  },
+  "SphericalCodes.First.Radial": {
+   "bytes": 4474,
+   "imports": [
+    "SphericalCodes.First.Order"
+   ],
+   "path": "SphericalCodes/First/Radial.lean",
+   "sha256": "d2bd03ee4b930180cda8e9e3a51a539795b7124f43fbb357b6bd4bfb9bb98c0c"
+  },
+  "SphericalCodes.First.Reciprocal": {
+   "bytes": 4319,
+   "imports": [
+    "SphericalCodes.First.Root",
+    "SphericalCodes.First.Equality",
+    "SphericalCodes.Trace.Basic"
+   ],
+   "path": "SphericalCodes/First/Reciprocal.lean",
+   "sha256": "cd82a0ca328fdf055a9ca43c8761eb831f9da98e41a784b536daaf66dab2003e"
+  },
+  "SphericalCodes.First.Root": {
+   "bytes": 4621,
+   "imports": [
+    "SphericalCodes.First.Positive"
+   ],
+   "path": "SphericalCodes/First/Root.lean",
+   "sha256": "12e38c1f81bfd5e0bc86f915b3b81b40ba7967d0014b0b17863318fb43da6d0e"
+  },
+  "SphericalCodes.First.Saturation": {
+   "bytes": 3617,
+   "imports": [
+    "SphericalCodes.First.Orient",
+    "SphericalCodes.Kernel.Density"
+   ],
+   "path": "SphericalCodes/First/Saturation.lean",
+   "sha256": "84ccf12761206da9ea091f1ba5752c6e76f3a4f7674c24efade734f96311daa9"
+  },
+  "SphericalCodes.First.Sign": {
+   "bytes": 3174,
+   "imports": [
+    "SphericalCodes.Kernel.Intervals"
+   ],
+   "path": "SphericalCodes/First/Sign.lean",
+   "sha256": "4180ab173c4903464a37fbcaf75f3c240677ebcce587c15d66f613537c204312"
+  },
+  "SphericalCodes.First.Squares": {
+   "bytes": 2416,
+   "imports": [
+    "SphericalCodes.First.Exhaust",
+    "SphericalCodes.First.Converse"
+   ],
+   "path": "SphericalCodes/First/Squares.lean",
+   "sha256": "c9497af51780cec107a403795f0a7f4b2b4442d31d1d851cfc995e8eb38664df"
+  },
+  "SphericalCodes.First.Tests": {
+   "bytes": 4838,
+   "imports": [
+    "SphericalCodes.First.Sign"
+   ],
+   "path": "SphericalCodes/First/Tests.lean",
+   "sha256": "77ac37911150bdbe85fd5fbf546d11e97d829b714e6c233c4c2970c356b327b9"
+  },
+  "SphericalCodes.First.Theorems": {
+   "bytes": 1305,
+   "imports": [
+    "SphericalCodes.First.Coordinates",
+    "SphericalCodes.First.Pointwise"
+   ],
+   "path": "SphericalCodes/First/Theorems.lean",
+   "sha256": "d54d2a91dc6894b259c98c4bfdab67aa6ec2d87ec38ea1b2929051eb8b1de71a"
+  },
+  "SphericalCodes.First.Trace": {
+   "bytes": 2920,
+   "imports": [
+    "SphericalCodes.First.Equality",
+    "SphericalCodes.Kernel.Hilbert"
+   ],
+   "path": "SphericalCodes/First/Trace.lean",
+   "sha256": "0fda1e25a8a2d281c24780f2bbf5b110bdf7f043e5759650bb9d8fd28619e96f"
+  },
+  "SphericalCodes.Fixed.Cells": {
+   "bytes": 5109,
+   "imports": [
+    "SphericalCodes.Fixed.Energy"
+   ],
+   "path": "SphericalCodes/Fixed/Cells.lean",
+   "sha256": "a2dd0ddeee6fdadb15aaa60b1deea61cdd39b3b34409130180bf7f0409b0c3d7"
+  },
+  "SphericalCodes.Fixed.Compression": {
+   "bytes": 6731,
+   "imports": [
+    "SphericalCodes.Fixed.Tests"
+   ],
+   "path": "SphericalCodes/Fixed/Compression.lean",
+   "sha256": "5bbc9e0da450ba82f00e0f6785d3d04b2338a25d9526dc46652fee2c0fdcd093"
+  },
+  "SphericalCodes.Fixed.Covariance": {
+   "bytes": 5748,
+   "imports": [
+    "SphericalCodes.Fixed.Squares"
+   ],
+   "path": "SphericalCodes/Fixed/Covariance.lean",
+   "sha256": "a26d58327c25b49ae991cc64b7893d6bb0876571dffebf71257934707923b325"
+  },
+  "SphericalCodes.Fixed.Defect": {
+   "bytes": 6081,
+   "imports": [
+    "SphericalCodes.Fixed.Frame"
+   ],
+   "path": "SphericalCodes/Fixed/Defect.lean",
+   "sha256": "0c490124eb082169b679db7545c19f4b277e4a4f9b3ea9715a11b1020eb7c884"
+  },
+  "SphericalCodes.Fixed.Energy": {
+   "bytes": 12062,
+   "imports": [
+    "SphericalCodes.Fixed.Setup"
+   ],
+   "path": "SphericalCodes/Fixed/Energy.lean",
+   "sha256": "48334a1a5e22a00596f985c30d7d9c018ab5c1164d81bc7c192baa7c75f95b4f"
+  },
+  "SphericalCodes.Fixed.Errors": {
+   "bytes": 6093,
+   "imports": [
+    "SphericalCodes.Fixed.Defect"
+   ],
+   "path": "SphericalCodes/Fixed/Errors.lean",
+   "sha256": "2482be1853f1d45b5abfe91d5225c1f77b5728b19512c691eef29221e5a17a8d"
+  },
+  "SphericalCodes.Fixed.Forms": {
+   "bytes": 6344,
+   "imports": [
+    "SphericalCodes.Fixed.Cells"
+   ],
+   "path": "SphericalCodes/Fixed/Forms.lean",
+   "sha256": "79e003ed0eafde9a75579f4f79d1abde5abac94f00b4e0be1ab99690099db34e"
+  },
+  "SphericalCodes.Fixed.Frame": {
+   "bytes": 5206,
+   "imports": [
+    "SphericalCodes.Fixed.Table"
+   ],
+   "path": "SphericalCodes/Fixed/Frame.lean",
+   "sha256": "d9ee8e691f71ca2f2a79802084cd853e8bd48b7e7b0caf7ed1a7fa0c343298ad"
+  },
+  "SphericalCodes.Fixed.Length": {
+   "bytes": 3692,
+   "imports": [
+    "SphericalCodes.Fixed.Errors"
+   ],
+   "path": "SphericalCodes/Fixed/Length.lean",
+   "sha256": "0c4f2d6a75ddadacdf71547ba02c0520e1ff0d8704a10b88ed10df08b832f4e4"
+  },
+  "SphericalCodes.Fixed.Limits": {
+   "bytes": 4541,
+   "imports": [
+    "SphericalCodes.Core.Minimum",
+    "SphericalCodes.Fixed.Compression",
+    "SphericalCodes.Fixed.Repeat",
+    "SphericalCodes.Fixed.Defect"
+   ],
+   "path": "SphericalCodes/Fixed/Limits.lean",
+   "sha256": "a9480e4c96fd02a6f7af2f395a79d37fe602827985258b4d89d5d7f889550a2b"
+  },
+  "SphericalCodes.Fixed.Moments": {
+   "bytes": 5938,
+   "imports": [
+    "SphericalCodes.Fixed.Setup"
+   ],
+   "path": "SphericalCodes/Fixed/Moments.lean",
+   "sha256": "7169d85e30ac1cf93e329d7ab109edb381a2e5f9a020d514448c6868172c22b9"
+  },
+  "SphericalCodes.Fixed.Repeat": {
+   "bytes": 10002,
+   "imports": [
+    "SphericalCodes.Fixed.Setup",
+    "EndStatement"
+   ],
+   "path": "SphericalCodes/Fixed/Repeat.lean",
+   "sha256": "1e094b96e77a0d9a2acb93a741f06d3210b061b0c88a6cd14aca397cfa486fe7"
+  },
+  "SphericalCodes.Fixed.Selection": {
+   "bytes": 8586,
+   "imports": [
+    "SphericalCodes.Fixed.Weights"
+   ],
+   "path": "SphericalCodes/Fixed/Selection.lean",
+   "sha256": "f34feed7efdd7937ce03dff0ee9d3e6c368e394ddfe3a7df0a8403cda943dd1c"
+  },
+  "SphericalCodes.Fixed.Setup": {
+   "bytes": 1717,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Fixed/Setup.lean",
+   "sha256": "20b8a03d8214a3509e1970463cf6319022f2dbf39d4dcf4f464174f064d4aec0"
+  },
+  "SphericalCodes.Fixed.Squares": {
+   "bytes": 5724,
+   "imports": [
+    "SphericalCodes.Fixed.Length"
+   ],
+   "path": "SphericalCodes/Fixed/Squares.lean",
+   "sha256": "ff3f31c9a5018d69959b5ff70181e12849e331d1982b9888c6403ae44d95e5c4"
+  },
+  "SphericalCodes.Fixed.Strict": {
+   "bytes": 4242,
+   "imports": [
+    "SphericalCodes.Fixed.Limits",
+    "SphericalCodes.Fixed.Transfer"
+   ],
+   "path": "SphericalCodes/Fixed/Strict.lean",
+   "sha256": "b12aa5eda1ce1e1342f7565f92214339b6b0cfe582425e1b3da0aa182e6af155"
+  },
+  "SphericalCodes.Fixed.Table": {
+   "bytes": 5033,
+   "imports": [
+    "SphericalCodes.Fixed.Moments"
+   ],
+   "path": "SphericalCodes/Fixed/Table.lean",
+   "sha256": "70ddc947e6b87186d7f7ceae14a879c879fb741bb59dadc6c905b4572367f66d"
+  },
+  "SphericalCodes.Fixed.Tests": {
+   "bytes": 4910,
+   "imports": [
+    "SphericalCodes.Fixed.Selection"
+   ],
+   "path": "SphericalCodes/Fixed/Tests.lean",
+   "sha256": "2c1059ca1ca9939f7da9af246350c9078ac026e2071c1237eaba4801a86a5599"
+  },
+  "SphericalCodes.Fixed.Transfer": {
+   "bytes": 7406,
+   "imports": [
+    "SphericalCodes.Fixed.Covariance"
+   ],
+   "path": "SphericalCodes/Fixed/Transfer.lean",
+   "sha256": "a029c7c1f5e632cc5407a509701bdf2338a2ce4f3e0f580757ca17482910aa11"
+  },
+  "SphericalCodes.Fixed.Weights": {
+   "bytes": 6060,
+   "imports": [
+    "SphericalCodes.Fixed.Forms"
+   ],
+   "path": "SphericalCodes/Fixed/Weights.lean",
+   "sha256": "a40b89557e52a4958e905e57ced9fa9a9ddc0de235e411d08e895cbe5ac44fcd"
+  },
+  "SphericalCodes.Gap": {
+   "bytes": 2432,
+   "imports": [
+    "SphericalCodes.Gap.Limit",
+    "SphericalCodes.Constructions.AllOrders"
+   ],
+   "path": "SphericalCodes/Gap.lean",
+   "sha256": "e65efcada8bf89eeffccc2c2fcb065e39963c52f9393b5d71812002a239b82ec"
+  },
+  "SphericalCodes.Gap.Finite": {
+   "bytes": 5283,
+   "imports": [
+    "SphericalCodes.Limit.Defs",
+    "SphericalCodes.Kernel.Trace",
+    "SphericalCodes.Rigidity.Theorems"
+   ],
+   "path": "SphericalCodes/Gap/Finite.lean",
+   "sha256": "0b5e64368cea0cb75cd9d4956e4e09169a8f873fec4f99aac35ae650e3fd74ef"
+  },
+  "SphericalCodes.Gap.Limit": {
+   "bytes": 7338,
+   "imports": [
+    "SphericalCodes.Gap.Finite",
+    "SphericalCodes.Limit.Scale"
+   ],
+   "path": "SphericalCodes/Gap/Limit.lean",
+   "sha256": "148cc7900084e531e8f710ff05ae65d6416cd84ec6cff5f34b9a9e151919e5bd"
+  },
+  "SphericalCodes.Gap.Maximum": {
+   "bytes": 3677,
+   "imports": [
+    "SphericalCodes.Gap"
+   ],
+   "path": "SphericalCodes/Gap/Maximum.lean",
+   "sha256": "a668a6fe320f718e70bd01c1fa45917d8bf873ec782b67a4c73e7de32943c836"
+  },
+  "SphericalCodes.Growth.BlockRows": {
+   "bytes": 3140,
+   "imports": [
+    "SphericalCodes.Growth.Cross",
+    "SphericalCodes.Spectral.Polynomial"
+   ],
+   "path": "SphericalCodes/Growth/BlockRows.lean",
+   "sha256": "b2ef5c0789eab4d8d6d90c054b5cde1d1a408fb86a334a848ad681506b89bc5c"
+  },
+  "SphericalCodes.Growth.Boundary": {
+   "bytes": 7374,
+   "imports": [
+    "SphericalCodes.Growth.Lower"
+   ],
+   "path": "SphericalCodes/Growth/Boundary.lean",
+   "sha256": "e9d8294e0a3dbb95592e77015fc5368b2fbd891d7b4e51e816b21f666ecf5ef7"
+  },
+  "SphericalCodes.Growth.CenterEntries": {
+   "bytes": 3873,
+   "imports": [
+    "SphericalCodes.Growth.Majorant",
+    "SphericalCodes.Spectral.Rows"
+   ],
+   "path": "SphericalCodes/Growth/CenterEntries.lean",
+   "sha256": "66847eb3f9e63b1e6e2845c4f4599d4aa4769e8231e1628615a3e3aa2a3eeee6"
+  },
+  "SphericalCodes.Growth.CenterSpectrum": {
+   "bytes": 6898,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Growth/CenterSpectrum.lean",
+   "sha256": "fabf019fdc5e318b613803d0b63e757154bfe3c7bf720ccd8c0a27ef96ac3137"
+  },
+  "SphericalCodes.Growth.Control": {
+   "bytes": 6141,
+   "imports": [
+    "SphericalCodes.Growth.Cutoff"
+   ],
+   "path": "SphericalCodes/Growth/Control.lean",
+   "sha256": "88cae987cce1b31037fd360937287d009443ccba0d1a0126dabb4ebf403fe12b"
+  },
+  "SphericalCodes.Growth.Cross": {
+   "bytes": 6392,
+   "imports": [
+    "SphericalCodes.Growth.Pairs"
+   ],
+   "path": "SphericalCodes/Growth/Cross.lean",
+   "sha256": "834df2a2aadfe170f917d5e0fe78d8b23c52f04c8ab4cf1dae20e1bdfce95b79"
+  },
+  "SphericalCodes.Growth.CrossTerms": {
+   "bytes": 5010,
+   "imports": [
+    "SphericalCodes.Growth.BlockRows"
+   ],
+   "path": "SphericalCodes/Growth/CrossTerms.lean",
+   "sha256": "a18278507cf4cb589cb1eba42ccb3c58c5a58884f412344229eeed111d18022a"
+  },
+  "SphericalCodes.Growth.Cutoff": {
+   "bytes": 4524,
+   "imports": [
+    "SphericalCodes.Growth.Scale",
+    "SphericalCodes.Pairing.Extract",
+    "SphericalCodes.Spectral.Few"
+   ],
+   "path": "SphericalCodes/Growth/Cutoff.lean",
+   "sha256": "230a64022d2999810870a8a9e481db51898d2c6b1d172395585cf22934366826"
+  },
+  "SphericalCodes.Growth.Exceptional": {
+   "bytes": 5454,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Growth/Exceptional.lean",
+   "sha256": "cb266558a7cbb6da919e63f5fb8a182ac91a94888ad36743feaa6cce721b8337"
+  },
+  "SphericalCodes.Growth.FiniteLower": {
+   "bytes": 8648,
+   "imports": [
+    "SphericalCodes.Growth.Threshold",
+    "SphericalCodes.Pairing.Project"
+   ],
+   "path": "SphericalCodes/Growth/FiniteLower.lean",
+   "sha256": "1b0ea2cfa20f7e7c8aa5aee847689aa806d1f0a1a66f0c342dc6b01eb732832a"
+  },
+  "SphericalCodes.Growth.Frame": {
+   "bytes": 7605,
+   "imports": [
+    "SphericalCodes.Growth.Cross",
+    "SphericalCodes.Growth.Exceptional"
+   ],
+   "path": "SphericalCodes/Growth/Frame.lean",
+   "sha256": "d84fc0ae128de360c83ed1ea5417f4a0cb1c7872a00b552429c281ad9ddcfc2d"
+  },
+  "SphericalCodes.Growth.Lower": {
+   "bytes": 8319,
+   "imports": [
+    "SphericalCodes.Growth.FiniteLower"
+   ],
+   "path": "SphericalCodes/Growth/Lower.lean",
+   "sha256": "c21cb24079063a620ff5f5e506fb01aec093585c62c87b878b229306711f9b9e"
+  },
+  "SphericalCodes.Growth.Majorant": {
+   "bytes": 12071,
+   "imports": [
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Tactic"
+   ],
+   "path": "SphericalCodes/Growth/Majorant.lean",
+   "sha256": "587eb4e8eb7eb02f73b0c2e5537a480137fff51212aef7a6274f72522d44b8ce"
+  },
+  "SphericalCodes.Growth.Pairs": {
+   "bytes": 6855,
+   "imports": [
+    "SphericalCodes.Growth.Rank",
+    "SphericalCodes.Pairing.Endpoints",
+    "SphericalCodes.Pairing.Projected"
+   ],
+   "path": "SphericalCodes/Growth/Pairs.lean",
+   "sha256": "f95f40eedea56e9d4994c2921a81dbb2dabbf46cae4e6af0ee0fda0acabb712e"
+  },
+  "SphericalCodes.Growth.Parameter": {
+   "bytes": 3588,
+   "imports": [
+    "SphericalCodes.Growth.Sequences"
+   ],
+   "path": "SphericalCodes/Growth/Parameter.lean",
+   "sha256": "f91077ef584ea9c0b9ac0cdf9a040bb7ef6c9cf9fd15f6abbf8b758e49c544c7"
+  },
+  "SphericalCodes.Growth.Projection": {
+   "bytes": 2012,
+   "imports": [
+    "SphericalCodes.Growth.Majorant",
+    "Mathlib.LinearAlgebra.Trace",
+    "Mathlib.LinearAlgebra.Matrix.Rank"
+   ],
+   "path": "SphericalCodes/Growth/Projection.lean",
+   "sha256": "25a79af5f084e591aaf00198bd6db7a61a0248398bdcc2233e494c1b8805ed87"
+  },
+  "SphericalCodes.Growth.Rank": {
+   "bytes": 10783,
+   "imports": [
+    "SphericalCodes.Growth.Majorant",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.LinearAlgebra.Trace"
+   ],
+   "path": "SphericalCodes/Growth/Rank.lean",
+   "sha256": "9cc5897aedec21a8a0e15e69d0eff2825ac3a638bccd0f75992f8b365e4f05c2"
+  },
+  "SphericalCodes.Growth.Scale": {
+   "bytes": 10761,
+   "imports": [
+    "SphericalCodes.Growth.CenterEntries",
+    "SphericalCodes.Growth.CenterSpectrum",
+    "SphericalCodes.Growth.Frame"
+   ],
+   "path": "SphericalCodes/Growth/Scale.lean",
+   "sha256": "3b652a802f1ce17812b004da0bc6107d945c4d8750689398a8fa9b1e70fec66a"
+  },
+  "SphericalCodes.Growth.Sequences": {
+   "bytes": 9373,
+   "imports": [
+    "SphericalCodes.Growth.Lower"
+   ],
+   "path": "SphericalCodes/Growth/Sequences.lean",
+   "sha256": "4ef0e70774886298e5ca0db1d9fa2b6bb0cc044fe00a4b24d444b18f94fbe0d4"
+  },
+  "SphericalCodes.Growth.Theorems": {
+   "bytes": 3409,
+   "imports": [
+    "SphericalCodes.Growth.Parameter",
+    "SphericalCodes.Growth.CrossTerms",
+    "SphericalCodes.Growth.Projection",
+    "SphericalCodes.Growth.Boundary"
+   ],
+   "path": "SphericalCodes/Growth/Theorems.lean",
+   "sha256": "24d1f2bc7301af89d71df71842ebd7c08b3fcb6dd2a41b61bb325e11c7c9309a"
+  },
+  "SphericalCodes.Growth.Threshold": {
+   "bytes": 6926,
+   "imports": [
+    "SphericalCodes.Growth.Control"
+   ],
+   "path": "SphericalCodes/Growth/Threshold.lean",
+   "sha256": "c56219b35505c4c3b5916e395a45e6fa5afe040cb9486f24eda9e4a56a2b64a2"
+  },
+  "SphericalCodes.Interval.Antipodal": {
+   "bytes": 1763,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Antipodal.Minimum",
+    "SphericalCodes.Capacity.ThreeCells",
+    "SphericalCodes.Limit.Minimum"
+   ],
+   "path": "SphericalCodes/Interval/Antipodal.lean",
+   "sha256": "5da86ddf7a2fb72106194550b6d27ec7db3176e84b2206b932d2ea5e0aae57de"
+  },
+  "SphericalCodes.Interval.Arrays": {
+   "bytes": 1849,
+   "imports": [
+    "SphericalCodes.Interval.Bridge",
+    "SphericalCodes.Interval.Grid"
+   ],
+   "path": "SphericalCodes/Interval/Arrays.lean",
+   "sha256": "ce48d4c7a1fc304ecfe1259e76df69b785901ea9951509e0a7345d93b95dce18"
+  },
+  "SphericalCodes.Interval.Bridge": {
+   "bytes": 5650,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Kernel.Admissible"
+   ],
+   "path": "SphericalCodes/Interval/Bridge.lean",
+   "sha256": "f64c822655576940b508e4925abd39c877d6c6d2c24015b7cace24098efa6bad"
+  },
+  "SphericalCodes.Interval.First": {
+   "bytes": 1806,
+   "imports": [
+    "SphericalCodes.Interval.FirstSigns",
+    "SphericalCodes.Interval.FirstParameter",
+    "SphericalCodes.First.CellValues",
+    "SphericalCodes.First.Radial"
+   ],
+   "path": "SphericalCodes/Interval/First.lean",
+   "sha256": "e495fb1f05d7f283b28feb8e615533aea00da9badeba9d92843e3188268a99a6"
+  },
+  "SphericalCodes.Interval.FirstParameter": {
+   "bytes": 1869,
+   "imports": [
+    "SphericalCodes.First.Pointwise",
+    "SphericalCodes.Interval.Bridge"
+   ],
+   "path": "SphericalCodes/Interval/FirstParameter.lean",
+   "sha256": "42a5a35f56802faa4343cff19298cc6453595af93e905685e1e5014fdcbb0eb5"
+  },
+  "SphericalCodes.Interval.FirstSigns": {
+   "bytes": 3823,
+   "imports": [
+    "SphericalCodes.First.Reciprocal",
+    "SphericalCodes.Kernel.Integral"
+   ],
+   "path": "SphericalCodes/Interval/FirstSigns.lean",
+   "sha256": "4f2d07b48bcf034fcc76222c90f6c497f26027820e323bc16bc3f7664c96ca10"
+  },
+  "SphericalCodes.Interval.Gap": {
+   "bytes": 3734,
+   "imports": [
+    "SphericalCodes.Interval.Arrays",
+    "SphericalCodes.Limit.Gap"
+   ],
+   "path": "SphericalCodes/Interval/Gap.lean",
+   "sha256": "18d8a8834e0350c744d4396660659694dda9fbb9250000d2094cb502826e4eb2"
+  },
+  "SphericalCodes.Interval.Grid": {
+   "bytes": 2031,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.First.CellValues",
+    "SphericalCodes.Limit.Relabel"
+   ],
+   "path": "SphericalCodes/Interval/Grid.lean",
+   "sha256": "eb5f8a03075baf7b05ebeda5a5f4500e01487e0eb27f97a229353670268fc188"
+  },
+  "SphericalCodes.Interval.Limit": {
+   "bytes": 2980,
+   "imports": [
+    "SphericalCodes.Interval.Arrays",
+    "SphericalCodes.Limit.Minimum"
+   ],
+   "path": "SphericalCodes/Interval/Limit.lean",
+   "sha256": "0cb88adc8f574e15252891ce67cee7177952c3a290a77705f3dc5c35ff1ba02c"
+  },
+  "SphericalCodes.Kernel.Admissible": {
+   "bytes": 4738,
+   "imports": [
+    "SphericalCodes.Kernel.Integral"
+   ],
+   "path": "SphericalCodes/Kernel/Admissible.lean",
+   "sha256": "8011e31030feff9c178c24f73b4faeb5cfd02bcfcef456bbf42171d6878a3701"
+  },
+  "SphericalCodes.Kernel.Correspondence": {
+   "bytes": 3141,
+   "imports": [
+    "SphericalCodes.Kernel.Representation"
+   ],
+   "path": "SphericalCodes/Kernel/Correspondence.lean",
+   "sha256": "5e846f74dcb9416ac94d704a4daa0a171880caa045694498a722657433b06f42"
+  },
+  "SphericalCodes.Kernel.Defs": {
+   "bytes": 3385,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Kernel/Defs.lean",
+   "sha256": "89edb35f72192e6aaa885aea860fe8a997ec84fcebb9b83f4a285c3dd02c88ed"
+  },
+  "SphericalCodes.Kernel.Density": {
+   "bytes": 5549,
+   "imports": [
+    "SphericalCodes.Kernel.Embed"
+   ],
+   "path": "SphericalCodes/Kernel/Density.lean",
+   "sha256": "0512ce361ac84c4e7f11524ae8d059442744a12282601c2a27e0b97d6fd1fe32"
+  },
+  "SphericalCodes.Kernel.Embed": {
+   "bytes": 3481,
+   "imports": [
+    "SphericalCodes.Kernel.Intervals"
+   ],
+   "path": "SphericalCodes/Kernel/Embed.lean",
+   "sha256": "4fc0a24bb8305ac617362b14eb62acf959a575c60f66ccee7fbf54a38f3e7924"
+  },
+  "SphericalCodes.Kernel.Hilbert": {
+   "bytes": 5563,
+   "imports": [
+    "SphericalCodes.Kernel.Trace"
+   ],
+   "path": "SphericalCodes/Kernel/Hilbert.lean",
+   "sha256": "295d4a1e864fe587aa650dbdf3d51db5300093b7d2422a38e76dd25b8c7a5192"
+  },
+  "SphericalCodes.Kernel.Integral": {
+   "bytes": 1861,
+   "imports": [
+    "SphericalCodes.Kernel.Correspondence"
+   ],
+   "path": "SphericalCodes/Kernel/Integral.lean",
+   "sha256": "c98c425ec12f5ef77c17d6616d6ac8f0af5762a772dd508f2be42dfd29c6bb04"
+  },
+  "SphericalCodes.Kernel.Intervals": {
+   "bytes": 4875,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Kernel/Intervals.lean",
+   "sha256": "7abe71ee811c049e7231c310585c58159378f2663c3e174c5b563f159c10f257"
+  },
+  "SphericalCodes.Kernel.Lift": {
+   "bytes": 4319,
+   "imports": [
+    "SphericalCodes.Kernel.Embed"
+   ],
+   "path": "SphericalCodes/Kernel/Lift.lean",
+   "sha256": "3f13b5503a0b862309a238120d3a91e9c59fab1c8f7dc8ccb6f253bb678f2882"
+  },
+  "SphericalCodes.Kernel.NormLift": {
+   "bytes": 631,
+   "imports": [
+    "SphericalCodes.Kernel.Lift"
+   ],
+   "path": "SphericalCodes/Kernel/NormLift.lean",
+   "sha256": "a5cb6fe5c5f35fb6a65061d1b14efdd1c8e8c03a2768666883976af478753d46"
+  },
+  "SphericalCodes.Kernel.Rectangle": {
+   "bytes": 3169,
+   "imports": [
+    "SphericalCodes.Kernel.Hilbert"
+   ],
+   "path": "SphericalCodes/Kernel/Rectangle.lean",
+   "sha256": "a4004196689fe81d6a1ad1a3f3ac7696b005e3e6d50ff1e24be68c739da66ddd"
+  },
+  "SphericalCodes.Kernel.Represent": {
+   "bytes": 4184,
+   "imports": [
+    "SphericalCodes.Kernel.Tensor",
+    "SphericalCodes.Kernel.Rectangle"
+   ],
+   "path": "SphericalCodes/Kernel/Represent.lean",
+   "sha256": "7380e6640e259eb26d483885b89ae6f508cf5e5ccf16cfd7d6c55d7b7f380237"
+  },
+  "SphericalCodes.Kernel.Representation": {
+   "bytes": 4714,
+   "imports": [
+    "SphericalCodes.Kernel.Represent",
+    "SphericalCodes.Kernel.Square"
+   ],
+   "path": "SphericalCodes/Kernel/Representation.lean",
+   "sha256": "fc78cd3f11130fcf4aa28a3872ba814c000b3fffc7df916da0021fce8e6b63be"
+  },
+  "SphericalCodes.Kernel.Square": {
+   "bytes": 5673,
+   "imports": [
+    "SphericalCodes.Kernel.Tensor",
+    "SphericalCodes.Kernel.Density"
+   ],
+   "path": "SphericalCodes/Kernel/Square.lean",
+   "sha256": "cce58110c32027308fe8d6238f8af6616aecd0ae51c9b64b1d1a26acb231eeeb"
+  },
+  "SphericalCodes.Kernel.Tensor": {
+   "bytes": 5577,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Kernel/Tensor.lean",
+   "sha256": "ddf3bb53bb64a11b8dd140fa542600a97d139d1f2531c0648e0c40dc1a52d123"
+  },
+  "SphericalCodes.Kernel.Trace": {
+   "bytes": 4461,
+   "imports": [
+    "SphericalCodes.Kernel.Density",
+    "SphericalCodes.Kernel.Lift",
+    "SphericalCodes.Trace.Basic",
+    "SphericalCodes.Recovery.Realize"
+   ],
+   "path": "SphericalCodes/Kernel/Trace.lean",
+   "sha256": "40c339f337ef0cf53a3e7c95ca0e0502cc816f462adf805270e08f40bcddbacd"
+  },
+  "SphericalCodes.Limit.Clipping": {
+   "bytes": 4029,
+   "imports": [
+    "SphericalCodes.Limit.Scale",
+    "SphericalCodes.Limit.Relabel",
+    "SphericalCodes.Kernel.Rectangle",
+    "SphericalCodes.Trace.Weak"
+   ],
+   "path": "SphericalCodes/Limit/Clipping.lean",
+   "sha256": "9ccd591f7e0a732da7c1e47fb0ac8e8dd9fafde2e9d6fe5b2049f99c665100a9"
+  },
+  "SphericalCodes.Limit.Compact": {
+   "bytes": 2018,
+   "imports": [
+    "SphericalCodes.Compactness.Theorems",
+    "SphericalCodes.Limit.Clipping"
+   ],
+   "path": "SphericalCodes/Limit/Compact.lean",
+   "sha256": "4c9e4507460154d5cf7001532e85614fe818465494a8f494b42947563b4feb7a"
+  },
+  "SphericalCodes.Limit.Defs": {
+   "bytes": 1193,
+   "imports": [
+    "SphericalCodes.Kernel.Defs",
+    "SphericalCodes.Blocks.Errors"
+   ],
+   "path": "SphericalCodes/Limit/Defs.lean",
+   "sha256": "83c211753a4b5e6481b82c497b2aa887e82b765a4b1aa79140b16ec54921f878"
+  },
+  "SphericalCodes.Limit.Forward": {
+   "bytes": 4667,
+   "imports": [
+    "SphericalCodes.Limit.Compact",
+    "SphericalCodes.Residual.Lift",
+    "SphericalCodes.Residual.Limit",
+    "SphericalCodes.Trace.Loss"
+   ],
+   "path": "SphericalCodes/Limit/Forward.lean",
+   "sha256": "6b2581c19b2602bce5e6d48416ef992aa7d126140aa3db153bf3308c12383fef"
+  },
+  "SphericalCodes.Limit.Gap": {
+   "bytes": 3629,
+   "imports": [
+    "SphericalCodes.Limit.Forward",
+    "SphericalCodes.Strong.Gap",
+    "SphericalCodes.First.Trace",
+    "SphericalCodes.Gap.Maximum",
+    "SphericalCodes.Sharpness.Theorem",
+    "SphericalCodes.Discrepancy.Theorem"
+   ],
+   "path": "SphericalCodes/Limit/Gap.lean",
+   "sha256": "60d40b56e5d99f8a4babb031726541804ee9115b1f27aeb328799352251d95b7"
+  },
+  "SphericalCodes.Limit.Minimum": {
+   "bytes": 742,
+   "imports": [
+    "SphericalCodes.Limit.Theorems",
+    "SphericalCodes.Interval.Bridge"
+   ],
+   "path": "SphericalCodes/Limit/Minimum.lean",
+   "sha256": "027aa6d04822b1a9bd4a1af7bde89148ede8174b95eae9bd823b8fe9ed85ffee"
+  },
+  "SphericalCodes.Limit.Prepare": {
+   "bytes": 4154,
+   "imports": [
+    "SphericalCodes.Limit.Scale",
+    "SphericalCodes.Pairing.Project",
+    "SphericalCodes.Pairing.Extract"
+   ],
+   "path": "SphericalCodes/Limit/Prepare.lean",
+   "sha256": "b328ce196475a9e15a1b729d12f3be7a55cd22fed68b7114477763bcb7fc67c7"
+  },
+  "SphericalCodes.Limit.Projection": {
+   "bytes": 6620,
+   "imports": [
+    "SphericalCodes.Growth.Majorant",
+    "SphericalCodes.Residual.Transfer",
+    "SphericalCodes.Strong.Norms",
+    "SphericalCodes.Recovery.Minimum",
+    "SphericalCodes.Fixed.Strict"
+   ],
+   "path": "SphericalCodes/Limit/Projection.lean",
+   "sha256": "117579e21280d98455e70dca84bbeaea849e00359f2f2bfa4cf47f740576870f"
+  },
+  "SphericalCodes.Limit.Relabel": {
+   "bytes": 1537,
+   "imports": [
+    "SphericalCodes.Limit.Defs"
+   ],
+   "path": "SphericalCodes/Limit/Relabel.lean",
+   "sha256": "ad686344f439e9f2c1e956ff119e2616edbbe2f9e00d5d8164dfcd853cb81da0"
+  },
+  "SphericalCodes.Limit.Scale": {
+   "bytes": 5099,
+   "imports": [
+    "SphericalCodes.Limit.Defs",
+    "SphericalCodes.Blocks.Limit",
+    "SphericalCodes.Kernel.Hilbert",
+    "SphericalCodes.Bounds.Limits"
+   ],
+   "path": "SphericalCodes/Limit/Scale.lean",
+   "sha256": "a553b5cf4303e067f1767b26c0bdc7e802439750be852e768171e5d0684e1993"
+  },
+  "SphericalCodes.Limit.Theorems": {
+   "bytes": 3481,
+   "imports": [
+    "SphericalCodes.Bounds.Limits",
+    "SphericalCodes.Kernel.Admissible",
+    "SphericalCodes.Limit.Prepare",
+    "SphericalCodes.Limit.Forward",
+    "SphericalCodes.Limit.Projection",
+    "SphericalCodes.Recovery.Minimum",
+    "SphericalCodes.Repeat.Strong"
+   ],
+   "path": "SphericalCodes/Limit/Theorems.lean",
+   "sha256": "01a73234dc01f4db591876085b3854769102607b68b2b8cd3d499a6b1b876b03"
+  },
+  "SphericalCodes.Pairing.Approx": {
+   "bytes": 6354,
+   "imports": [
+    "SphericalCodes.Pairing.Errors",
+    "SphericalCodes.Pairing.Budget",
+    "SphericalCodes.Pairing.Extract"
+   ],
+   "path": "SphericalCodes/Pairing/Approx.lean",
+   "sha256": "f7337325f59650854a693babe12dfe670b643c8d56f3ca1488a2a34669801c2c"
+  },
+  "SphericalCodes.Pairing.Basic": {
+   "bytes": 3270,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Pairing/Basic.lean",
+   "sha256": "066e787941e723735919d3e9b1ce3a63191c2bf605d41d0f35b54bf57199a70f"
+  },
+  "SphericalCodes.Pairing.Budget": {
+   "bytes": 3306,
+   "imports": [
+    "SphericalCodes.Pairing.Basic",
+    "SphericalCodes.Spectral.Cube"
+   ],
+   "path": "SphericalCodes/Pairing/Budget.lean",
+   "sha256": "484eeaf95661d9fb84ffc8eb53fd324529e4f14d640e84a3dfe054111648bc6a"
+  },
+  "SphericalCodes.Pairing.Cut": {
+   "bytes": 3001,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Pairing/Cut.lean",
+   "sha256": "bd520d3e672165b2f44c40546bc83f7b0908bf61afa870eac267ae18e7926a17"
+  },
+  "SphericalCodes.Pairing.Endpoints": {
+   "bytes": 1589,
+   "imports": [
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Pairing/Endpoints.lean",
+   "sha256": "834c27291980114f9f8c220aac102a497c920947bd89fe4d67bc20fe8950a831"
+  },
+  "SphericalCodes.Pairing.Errors": {
+   "bytes": 3871,
+   "imports": [
+    "SphericalCodes.Pairing.Project",
+    "SphericalCodes.Fixed.Setup"
+   ],
+   "path": "SphericalCodes/Pairing/Errors.lean",
+   "sha256": "7eb4374bdecded4b0e4e3f4b1c11109b0bd819c87a27fd3f90873bfd6c86507b"
+  },
+  "SphericalCodes.Pairing.Extract": {
+   "bytes": 3364,
+   "imports": [
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Pairing/Extract.lean",
+   "sha256": "161cd7cffd6b9eb6f7b4a2dfa01df765dea91b5716962389af080d62b7e5ab65"
+  },
+  "SphericalCodes.Pairing.Loss": {
+   "bytes": 3372,
+   "imports": [
+    "SphericalCodes.Pairing.Removal",
+    "SphericalCodes.Spectral.Shift"
+   ],
+   "path": "SphericalCodes/Pairing/Loss.lean",
+   "sha256": "b7a77bec5f77ed5759af3e026542e3d89584a1831198581980a9233117dabded"
+  },
+  "SphericalCodes.Pairing.Positive": {
+   "bytes": 3367,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Pairing/Positive.lean",
+   "sha256": "f1d58e8508c5e96ab718784e60d25a63287e976164f7d9bf77d45428d0ed512d"
+  },
+  "SphericalCodes.Pairing.Project": {
+   "bytes": 2837,
+   "imports": [
+    "SphericalCodes.Pairing.Endpoints",
+    "SphericalCodes.Pairing.Projected",
+    "SphericalCodes.Pairing.Loss"
+   ],
+   "path": "SphericalCodes/Pairing/Project.lean",
+   "sha256": "fe87a23b7374459a599fc7c768fddb402197431368adffa43ad334176c0187c6"
+  },
+  "SphericalCodes.Pairing.Projected": {
+   "bytes": 874,
+   "imports": [
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Pairing/Projected.lean",
+   "sha256": "74c4113669394ea7078b4e6adba6b20bc5018d7b3132fac856fa41fe7dbc5cf3"
+  },
+  "SphericalCodes.Pairing.Removal": {
+   "bytes": 6818,
+   "imports": [
+    "SphericalCodes.Pairing.Selection"
+   ],
+   "path": "SphericalCodes/Pairing/Removal.lean",
+   "sha256": "f30c6ea46af1818150f27014a691316b03fed6f36b0b78c467df71e5b6bd05f2"
+  },
+  "SphericalCodes.Pairing.Selection": {
+   "bytes": 5104,
+   "imports": [
+    "SphericalCodes.Pairing.Cut",
+    "SphericalCodes.Pairing.Positive",
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Pairing/Selection.lean",
+   "sha256": "94a0982921f995a8f7b975521d89724d569ff6268a44630f6c0a6354726c08ef"
+  },
+  "SphericalCodes.Pairing.Threshold": {
+   "bytes": 4680,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Pairing/Threshold.lean",
+   "sha256": "316139d901c797ea7e8c0a8d19b6359af157f719ff75ae76e0ca610b9ed81516"
+  },
+  "SphericalCodes.Path.Balance": {
+   "bytes": 4021,
+   "imports": [
+    "SphericalCodes.Path.BalanceMatrix",
+    "SphericalCodes.Path.BalanceSwap"
+   ],
+   "path": "SphericalCodes/Path/Balance.lean",
+   "sha256": "63a4c707c121dd7b784768806da9553543c12d5821c09a3e3335d7c9417976ba"
+  },
+  "SphericalCodes.Path.BalanceBounds": {
+   "bytes": 5122,
+   "imports": [
+    "SphericalCodes.Path.Defs",
+    "SphericalCodes.Constructions.FixedColumn"
+   ],
+   "path": "SphericalCodes/Path/BalanceBounds.lean",
+   "sha256": "7611329f4c9bbb8e53f4692466330ef64cdd759ae2df2c45cc611a65fabb49b4"
+  },
+  "SphericalCodes.Path.BalanceChange": {
+   "bytes": 5079,
+   "imports": [
+    "SphericalCodes.Path.BalanceEntry"
+   ],
+   "path": "SphericalCodes/Path/BalanceChange.lean",
+   "sha256": "70b6fb7c32917f287afcc917742df30a8e2fad295f6ab43fde5bf2c69cd13559"
+  },
+  "SphericalCodes.Path.BalanceEntry": {
+   "bytes": 4506,
+   "imports": [
+    "SphericalCodes.Path.BalanceFixed"
+   ],
+   "path": "SphericalCodes/Path/BalanceEntry.lean",
+   "sha256": "619154a32b094cb787c89b3ab01260480eadd47304e14a4d661636b0e57bcd77"
+  },
+  "SphericalCodes.Path.BalanceFixed": {
+   "bytes": 3718,
+   "imports": [
+    "SphericalCodes.Path.BalanceBounds"
+   ],
+   "path": "SphericalCodes/Path/BalanceFixed.lean",
+   "sha256": "1edebb484b2507eb6200df10b4f8924370c04309842ab807a4322eaec6bad854"
+  },
+  "SphericalCodes.Path.BalanceMatrix": {
+   "bytes": 3308,
+   "imports": [
+    "SphericalCodes.Path.BalanceEntry",
+    "SphericalCodes.Reciprocal.Coloring"
+   ],
+   "path": "SphericalCodes/Path/BalanceMatrix.lean",
+   "sha256": "c7017da44dca84bbee1214c9af9a3c471b2401312e2b2d93f99f36b7ac25cde2"
+  },
+  "SphericalCodes.Path.BalanceSwap": {
+   "bytes": 3342,
+   "imports": [
+    "SphericalCodes.Path.BalanceChange"
+   ],
+   "path": "SphericalCodes/Path/BalanceSwap.lean",
+   "sha256": "04dd09004d41e3245189dade48be55c1f0e0a88afdcceab8e96a93123e32f4ab"
+  },
+  "SphericalCodes.Path.Bias": {
+   "bytes": 5246,
+   "imports": [
+    "SphericalCodes.Path.Defs"
+   ],
+   "path": "SphericalCodes/Path/Bias.lean",
+   "sha256": "4934ba6b603dbadde1965f82306eaff5a9ea4e96fecb27f9319f44ae785db532"
+  },
+  "SphericalCodes.Path.Correction": {
+   "bytes": 9147,
+   "imports": [
+    "SphericalCodes.Path.Defs"
+   ],
+   "path": "SphericalCodes/Path/Correction.lean",
+   "sha256": "e562e278c3fa5801edf19c39805aedbf430bf1bf324efcc588bcb288bb7f5396"
+  },
+  "SphericalCodes.Path.Cubic": {
+   "bytes": 7767,
+   "imports": [
+    "SphericalCodes.Path.Means",
+    "SphericalCodes.Path.Probability",
+    "SphericalCodes.Constructions.Selection"
+   ],
+   "path": "SphericalCodes/Path/Cubic.lean",
+   "sha256": "97e9e39b7cd8640753965b1f347e6889cc0178c8bc80e8994d3c73e574fb393a"
+  },
+  "SphericalCodes.Path.Defs": {
+   "bytes": 1912,
+   "imports": [
+    "SphericalCodes.Constructions.Window"
+   ],
+   "path": "SphericalCodes/Path/Defs.lean",
+   "sha256": "7a98539f3fb9ccccef9be61a1796da577754ed03cc9e86d43b2b46f998dd3e9f"
+  },
+  "SphericalCodes.Path.Fourier": {
+   "bytes": 3342,
+   "imports": [
+    "SphericalCodes.Constructions.Scale"
+   ],
+   "path": "SphericalCodes/Path/Fourier.lean",
+   "sha256": "8ea0b1810b02d34de7cbfb56ec9c0ef7947bd6b760fa1793654c7d6604fa718e"
+  },
+  "SphericalCodes.Path.Law": {
+   "bytes": 4880,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Path/Law.lean",
+   "sha256": "1d057e1363ec99d30afa143f89dccf3059338e73140147f1ca09e38b10b84147"
+  },
+  "SphericalCodes.Path.Mask": {
+   "bytes": 2569,
+   "imports": [
+    "SphericalCodes.Path.Defs"
+   ],
+   "path": "SphericalCodes/Path/Mask.lean",
+   "sha256": "ebe8071173ba0ff4cc5c9c99b8222f520d2fd9808fd33b15efeab2062cb6fae2"
+  },
+  "SphericalCodes.Path.Means": {
+   "bytes": 4193,
+   "imports": [
+    "SphericalCodes.Path.Mask",
+    "SphericalCodes.Path.Law"
+   ],
+   "path": "SphericalCodes/Path/Means.lean",
+   "sha256": "7cbf61500bced75a01a8e7e0cbb61eec3052d89695e06449c797e6d723fa33e4"
+  },
+  "SphericalCodes.Path.Perturb": {
+   "bytes": 1770,
+   "imports": [
+    "SphericalCodes.Path.Defs"
+   ],
+   "path": "SphericalCodes/Path/Perturb.lean",
+   "sha256": "cda983f82825f07d06232e69514dc05b780de550264491edcca89632c064a7f8"
+  },
+  "SphericalCodes.Path.Probability": {
+   "bytes": 10142,
+   "imports": [
+    "SphericalCodes.Path.Law"
+   ],
+   "path": "SphericalCodes/Path/Probability.lean",
+   "sha256": "6748bcf89062488dcefc0ad9d07a2afb5550064b0de1f1f5acc485d4fbe72595"
+  },
+  "SphericalCodes.Path.Scales": {
+   "bytes": 2695,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Path/Scales.lean",
+   "sha256": "25b59e8932d983b9d79cd4120a20eebe27939f74f12a2ae57541a5ea640d3376"
+  },
+  "SphericalCodes.Path.Select": {
+   "bytes": 4279,
+   "imports": [
+    "SphericalCodes.Path.Probability"
+   ],
+   "path": "SphericalCodes/Path/Select.lean",
+   "sha256": "0ef693c166211d2a2dc75dcac387218303d344565911fac9e476080ad949c5fd"
+  },
+  "SphericalCodes.Path.Statements": {
+   "bytes": 3003,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Path.Theorems",
+    "SphericalCodes.Reciprocal.Statements"
+   ],
+   "path": "SphericalCodes/Path/Statements.lean",
+   "sha256": "1a017fa6cb9263263e81e16caeebc546d9ed260f3dd922b02215efadaf2934a1"
+  },
+  "SphericalCodes.Path.Theorems": {
+   "bytes": 1473,
+   "imports": [
+    "SphericalCodes.Path.Walk",
+    "SphericalCodes.Path.Balance"
+   ],
+   "path": "SphericalCodes/Path/Theorems.lean",
+   "sha256": "2b15ad9efe641291e240e742e5d533778560dda04f89fb55686a0df45dc93ff3"
+  },
+  "SphericalCodes.Path.Transfer": {
+   "bytes": 3172,
+   "imports": [
+    "SphericalCodes.Path.Correction",
+    "SphericalCodes.Path.Fourier",
+    "SphericalCodes.Path.Perturb"
+   ],
+   "path": "SphericalCodes/Path/Transfer.lean",
+   "sha256": "f12b890096aee2f58bfcb6a68e0fbfb1c0cf96731889135ac387825ff7cd6b78"
+  },
+  "SphericalCodes.Path.Uniform": {
+   "bytes": 4656,
+   "imports": [
+    "SphericalCodes.Path.Bias",
+    "SphericalCodes.Path.Cubic",
+    "SphericalCodes.Path.Select",
+    "SphericalCodes.Path.Transfer"
+   ],
+   "path": "SphericalCodes/Path/Uniform.lean",
+   "sha256": "44bf7c1888c705d00b26b09d8061c86777f51f1be7b6259b5d83a2d4417178c6"
+  },
+  "SphericalCodes.Path.Walk": {
+   "bytes": 3205,
+   "imports": [
+    "SphericalCodes.Path.Uniform",
+    "SphericalCodes.Path.Scales"
+   ],
+   "path": "SphericalCodes/Path/Walk.lean",
+   "sha256": "5fc06170c18ce08b2160916c33b78677fc6d70a764f51c618da1b6dbe7829c93"
+  },
+  "SphericalCodes.Primes.Pole": {
+   "bytes": 6559,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Primes/Pole.lean",
+   "sha256": "a6b3251b5ce3fbfeba28e66334cdd1079848dd7989c70c7a953752c259ea9d7d"
+  },
+  "SphericalCodes.Primes.Series": {
+   "bytes": 5100,
+   "imports": [
+    "SphericalCodes.Primes.Pole"
+   ],
+   "path": "SphericalCodes/Primes/Series.lean",
+   "sha256": "5d7b07092fb450d0e140114e9f0b0af3c8c8cb571b5dfad67699a31eb052075a"
+  },
+  "SphericalCodes.Primes.Supply": {
+   "bytes": 1983,
+   "imports": [
+    "SphericalCodes.Primes.Test",
+    "SphericalCodes.Primes.Transform"
+   ],
+   "path": "SphericalCodes/Primes/Supply.lean",
+   "sha256": "6421d5c7839bd2e62c1e184bef8de852d5dfb407e1aa2b08867991659ac2adfc"
+  },
+  "SphericalCodes.Primes.Test": {
+   "bytes": 7795,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Primes/Test.lean",
+   "sha256": "104817594eaded465a84054246b2c7bf958dd6a55348ac80080dac701c2b979c"
+  },
+  "SphericalCodes.Primes.Transform": {
+   "bytes": 6229,
+   "imports": [
+    "SphericalCodes.Primes.Series"
+   ],
+   "path": "SphericalCodes/Primes/Transform.lean",
+   "sha256": "4c81a88dd3e054566a3b75140cba09a68572b6650b639b72d1db89ee0f1c7b8d"
+  },
+  "SphericalCodes.Reciprocal.Blocks": {
+   "bytes": 5389,
+   "imports": [
+    "SphericalCodes.Reciprocal.Root"
+   ],
+   "path": "SphericalCodes/Reciprocal/Blocks.lean",
+   "sha256": "f42b1306e2d578a9415dca4d190b1ba60e0c875aac1d50ec902fc8f420e75df5"
+  },
+  "SphericalCodes.Reciprocal.Centering": {
+   "bytes": 4339,
+   "imports": [
+    "SphericalCodes.Reciprocal.CrossError"
+   ],
+   "path": "SphericalCodes/Reciprocal/Centering.lean",
+   "sha256": "9de24c8ba2ecc1f5b9975c2177c344fc0b3e55410c42797934bcc1287d2425de"
+  },
+  "SphericalCodes.Reciprocal.Coloring": {
+   "bytes": 4833,
+   "imports": [
+    "SphericalCodes.Reciprocal.FixedPoint"
+   ],
+   "path": "SphericalCodes/Reciprocal/Coloring.lean",
+   "sha256": "d8ace88c310ad2cf5f7750d96752c8c8cc1ea2ccc6b81868436b7af5a16d02b7"
+  },
+  "SphericalCodes.Reciprocal.Construction": {
+   "bytes": 6832,
+   "imports": [
+    "SphericalCodes.Reciprocal.Dictionary"
+   ],
+   "path": "SphericalCodes/Reciprocal/Construction.lean",
+   "sha256": "91e2ae997d30782f5ac9a6b1a4a480ac01e0fc968689acdc057bc1efdbd027a0"
+  },
+  "SphericalCodes.Reciprocal.CrossError": {
+   "bytes": 5700,
+   "imports": [
+    "SphericalCodes.Reciprocal.Multiplier"
+   ],
+   "path": "SphericalCodes/Reciprocal/CrossError.lean",
+   "sha256": "d48c79d54e7e12ff07fafeea38d83073792831503dc2ef275db86064eb1f408e"
+  },
+  "SphericalCodes.Reciprocal.Design": {
+   "bytes": 7419,
+   "imports": [
+    "SphericalCodes.Constructions.Paley"
+   ],
+   "path": "SphericalCodes/Reciprocal/Design.lean",
+   "sha256": "69b2caf3d4e71a3495a2e71120e14e1be9b118df4df1998b594513922d3efd9f"
+  },
+  "SphericalCodes.Reciprocal.Dictionary": {
+   "bytes": 5786,
+   "imports": [
+    "SphericalCodes.Reciprocal.Blocks"
+   ],
+   "path": "SphericalCodes/Reciprocal/Dictionary.lean",
+   "sha256": "acb84bc291cb2a2c0cf730758c515ed5d1c343bd989fe1e22f4aad81e079a918"
+  },
+  "SphericalCodes.Reciprocal.Five": {
+   "bytes": 2467,
+   "imports": [
+    "SphericalCodes.Reciprocal.Labelled",
+    "SphericalCodes.Sharpness.Five",
+    "SphericalCodes.Sharpness.Repeat"
+   ],
+   "path": "SphericalCodes/Reciprocal/Five.lean",
+   "sha256": "36c7341bb31b15136e8475d08c1f98b7b7f8943560b33f04bf49df88dce32fd8"
+  },
+  "SphericalCodes.Reciprocal.FixedPoint": {
+   "bytes": 4730,
+   "imports": [
+    "SphericalCodes.Reciprocal.Frobenius"
+   ],
+   "path": "SphericalCodes/Reciprocal/FixedPoint.lean",
+   "sha256": "31b22b6bbe5f8d433f7ecae3693c31adc88e5ba7b199f17b6af3ff4f2e15972f"
+  },
+  "SphericalCodes.Reciprocal.Frobenius": {
+   "bytes": 5560,
+   "imports": [
+    "SphericalCodes.Reciprocal.Radial"
+   ],
+   "path": "SphericalCodes/Reciprocal/Frobenius.lean",
+   "sha256": "d5ab41d250a10ab03c4e467ce7fa317a7e2ea41dde69bf39e263ddc0ded2e51a"
+  },
+  "SphericalCodes.Reciprocal.Incidence": {
+   "bytes": 2094,
+   "imports": [
+    "SphericalCodes.Reciprocal.LineCounting"
+   ],
+   "path": "SphericalCodes/Reciprocal/Incidence.lean",
+   "sha256": "ecc8fd096a5e2c4b33dfb7352d8785fd250655c3ee1705bfecc506e7ae27ea1c"
+  },
+  "SphericalCodes.Reciprocal.Isometry": {
+   "bytes": 7127,
+   "imports": [
+    "SphericalCodes.Reciprocal.Twins"
+   ],
+   "path": "SphericalCodes/Reciprocal/Isometry.lean",
+   "sha256": "a93cacba6210788cc63020e0f4539218b6ef3f5c6d9c678e267f994a45337347"
+  },
+  "SphericalCodes.Reciprocal.Labelled": {
+   "bytes": 3884,
+   "imports": [
+    "SphericalCodes.Reciprocal.Isometry",
+    "SphericalCodes.Rigidity.Theorems"
+   ],
+   "path": "SphericalCodes/Reciprocal/Labelled.lean",
+   "sha256": "ec7357b323bf59d86a4efc1cdeef3452da827f2bebbfcbb745f8b32087d83b31"
+  },
+  "SphericalCodes.Reciprocal.LineCounting": {
+   "bytes": 5937,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Reciprocal/LineCounting.lean",
+   "sha256": "063305d53832d4a5edbc6cc08ab397a005756bcff9c9dce57bd376f307ed00d4"
+  },
+  "SphericalCodes.Reciprocal.Midpoint": {
+   "bytes": 6004,
+   "imports": [
+    "SphericalCodes.Reciprocal.Centering"
+   ],
+   "path": "SphericalCodes/Reciprocal/Midpoint.lean",
+   "sha256": "20064a563ea374aea6a6dee152226f4373179ee402968735e9909b378253c820"
+  },
+  "SphericalCodes.Reciprocal.Multiplier": {
+   "bytes": 3221,
+   "imports": [
+    "SphericalCodes.Reciprocal.Frobenius",
+    "SphericalCodes.Rigidity.Theorems"
+   ],
+   "path": "SphericalCodes/Reciprocal/Multiplier.lean",
+   "sha256": "0f757cb7b1b14238393dc96a578398cc70adea5e445ea0fc58ed93cd968c0095"
+  },
+  "SphericalCodes.Reciprocal.Optimal": {
+   "bytes": 5749,
+   "imports": [
+    "SphericalCodes.Reciprocal.StableGram",
+    "SphericalCodes.Constructions.AllOrders"
+   ],
+   "path": "SphericalCodes/Reciprocal/Optimal.lean",
+   "sha256": "fe48eae9058b324be55d445f193a04f109844129e04c623977e32b9dc8d4b262"
+  },
+  "SphericalCodes.Reciprocal.Projective": {
+   "bytes": 5432,
+   "imports": [
+    "SphericalCodes.Reciprocal.Design",
+    "SphericalCodes.Reciprocal.Incidence"
+   ],
+   "path": "SphericalCodes/Reciprocal/Projective.lean",
+   "sha256": "87255ebcc822b92b3f157f7fce7f4e4b851a34ef4303e8bb94a93ac760f005d2"
+  },
+  "SphericalCodes.Reciprocal.Radial": {
+   "bytes": 3527,
+   "imports": [
+    "SphericalCodes.Reciprocal.Construction"
+   ],
+   "path": "SphericalCodes/Reciprocal/Radial.lean",
+   "sha256": "342c1294f8ad6e948e3e88d781f88c88552345bf072b200e64f0c113529e59e2"
+  },
+  "SphericalCodes.Reciprocal.Regular": {
+   "bytes": 5635,
+   "imports": [
+    "SphericalCodes.Constructions.Paley"
+   ],
+   "path": "SphericalCodes/Reciprocal/Regular.lean",
+   "sha256": "13effccfd97f58dd9465573ee98cf9e4e3c41a12c12902d0d040c03262bfe13a"
+  },
+  "SphericalCodes.Reciprocal.Root": {
+   "bytes": 4873,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum",
+    "SphericalCodes.Constructions.Support"
+   ],
+   "path": "SphericalCodes/Reciprocal/Root.lean",
+   "sha256": "8fb89202840ee92e107f7573ec5afc0b5d2468e3190866391a19c9186f3d0574"
+  },
+  "SphericalCodes.Reciprocal.Schur": {
+   "bytes": 3630,
+   "imports": [
+    "SphericalCodes.Reciprocal.Construction"
+   ],
+   "path": "SphericalCodes/Reciprocal/Schur.lean",
+   "sha256": "ba7ce1b8950add3fe4a2ec8a3db236f90e900e2a415f8505712ce2ec8899009a"
+  },
+  "SphericalCodes.Reciprocal.Simplex": {
+   "bytes": 5218,
+   "imports": [
+    "SphericalCodes.Reciprocal.Optimal"
+   ],
+   "path": "SphericalCodes/Reciprocal/Simplex.lean",
+   "sha256": "7c2c6f8d8d0ae5a7d8d4f52232420e237bf7501aab0a5f9a07cba96aa64511ae"
+  },
+  "SphericalCodes.Reciprocal.Simplices": {
+   "bytes": 6250,
+   "imports": [
+    "EndStatement",
+    "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+   ],
+   "path": "SphericalCodes/Reciprocal/Simplices.lean",
+   "sha256": "f6f5eb1d67f616f6cb6795b59eb3a386834736decc27c1902d7f08d010fdc40d"
+  },
+  "SphericalCodes.Reciprocal.StableGram": {
+   "bytes": 3329,
+   "imports": [
+    "SphericalCodes.Reciprocal.Midpoint"
+   ],
+   "path": "SphericalCodes/Reciprocal/StableGram.lean",
+   "sha256": "e5acb57060f5aa1fb4cb1d3c1159a5680c80beacafb528401677b80e6b7aa2de"
+  },
+  "SphericalCodes.Reciprocal.Statements": {
+   "bytes": 3004,
+   "imports": [
+    "PaperStatements",
+    "SphericalCodes.Reciprocal.Theorems"
+   ],
+   "path": "SphericalCodes/Reciprocal/Statements.lean",
+   "sha256": "7db393d113e1b69a23908b5d64e2c9fbd350f34ad2eaf9592cfc5832baa4c901"
+  },
+  "SphericalCodes.Reciprocal.Symplectic": {
+   "bytes": 3309,
+   "imports": [
+    "SphericalCodes.Reciprocal.Incidence",
+    "SphericalCodes.Reciprocal.Regular"
+   ],
+   "path": "SphericalCodes/Reciprocal/Symplectic.lean",
+   "sha256": "528fc3dc745f1df83531a533464f89c5bd1648d544c94bcde46bef3e302d2945"
+  },
+  "SphericalCodes.Reciprocal.Theorems": {
+   "bytes": 1893,
+   "imports": [
+    "SphericalCodes.Rigidity.PaperMass",
+    "SphericalCodes.Reciprocal.Schur",
+    "SphericalCodes.Reciprocal.Transitive",
+    "SphericalCodes.Reciprocal.Five",
+    "SphericalCodes.Reciprocal.Symplectic",
+    "SphericalCodes.Reciprocal.Projective",
+    "SphericalCodes.Reciprocal.Simplex"
+   ],
+   "path": "SphericalCodes/Reciprocal/Theorems.lean",
+   "sha256": "5af7b670a48f9c5b657e46e915904cb86abb961dc81299e49158c4cf47a20d10"
+  },
+  "SphericalCodes.Reciprocal.Transitive": {
+   "bytes": 2527,
+   "imports": [
+    "SphericalCodes.Reciprocal.Coloring"
+   ],
+   "path": "SphericalCodes/Reciprocal/Transitive.lean",
+   "sha256": "cc056e6726293e28fd24c109a94a29ef6619ab5ebcddf68bc6377df6ea74a150"
+  },
+  "SphericalCodes.Reciprocal.Twins": {
+   "bytes": 3236,
+   "imports": [
+    "SphericalCodes.Reciprocal.Coloring"
+   ],
+   "path": "SphericalCodes/Reciprocal/Twins.lean",
+   "sha256": "7b045c218d4b138a1f2b02b7b9e4470991a10f3349e0ca7e443d6dd587741823"
+  },
+  "SphericalCodes.Recovery.Cells": {
+   "bytes": 3231,
+   "imports": [
+    "SphericalCodes.Recovery.Schur",
+    "SphericalCodes.Kernel.Intervals"
+   ],
+   "path": "SphericalCodes/Recovery/Cells.lean",
+   "sha256": "a1d48394a5b39a03c0ce91ecc138449198e31901646875b8cddaa0e5344904c1"
+  },
+  "SphericalCodes.Recovery.Distance": {
+   "bytes": 3236,
+   "imports": [
+    "SphericalCodes.Recovery.Entries",
+    "SphericalCodes.Recovery.Select",
+    "SphericalCodes.Kernel.Trace"
+   ],
+   "path": "SphericalCodes/Recovery/Distance.lean",
+   "sha256": "36451397e9bcef139a2b8427af2cf0e7e6c595b4a51e830e39113a7d6b33da0d"
+  },
+  "SphericalCodes.Recovery.Entries": {
+   "bytes": 2442,
+   "imports": [
+    "SphericalCodes.Recovery.Table"
+   ],
+   "path": "SphericalCodes/Recovery/Entries.lean",
+   "sha256": "a21718aac56ec114a42211aaeefa952bdf3b36238d438dfefb560ae7a312ac54"
+  },
+  "SphericalCodes.Recovery.Minimum": {
+   "bytes": 501,
+   "imports": [
+    "SphericalCodes.Recovery.Recover",
+    "SphericalCodes.Fixed.Limits"
+   ],
+   "path": "SphericalCodes/Recovery/Minimum.lean",
+   "sha256": "b521b055a9969b1b62eb60145be0ec838110dc64d5f73c35f9b4863678444017"
+  },
+  "SphericalCodes.Recovery.Projected": {
+   "bytes": 3691,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Recovery/Projected.lean",
+   "sha256": "5e6dfa46696fd26ef34c455f1c28a7e8ddbaff73257eed8a02d11bbd52b7e393"
+  },
+  "SphericalCodes.Recovery.Realize": {
+   "bytes": 3073,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Recovery/Realize.lean",
+   "sha256": "66201a3ed86619d05867a837a25f38e8bcf059ed82114da1fc9e88850d621bc9"
+  },
+  "SphericalCodes.Recovery.Recover": {
+   "bytes": 4164,
+   "imports": [
+    "SphericalCodes.Recovery.Distance"
+   ],
+   "path": "SphericalCodes/Recovery/Recover.lean",
+   "sha256": "66fd7ef53223e74f954f6328dde1e38eff6a241c15975de396e5352e6fd35de3"
+  },
+  "SphericalCodes.Recovery.Schur": {
+   "bytes": 5032,
+   "imports": [
+    "SphericalCodes.Recovery.Projected",
+    "SphericalCodes.Recovery.Realize",
+    "SphericalCodes.Kernel.Defs",
+    "SphericalCodes.Fixed.Setup"
+   ],
+   "path": "SphericalCodes/Recovery/Schur.lean",
+   "sha256": "e0ff133d26691def0ecf47d6bb4ae55ede27c355c905995f199a93e4496b2cb8"
+  },
+  "SphericalCodes.Recovery.Select": {
+   "bytes": 4008,
+   "imports": [
+    "SphericalCodes.Recovery.Tail",
+    "SphericalCodes.Kernel.Hilbert"
+   ],
+   "path": "SphericalCodes/Recovery/Select.lean",
+   "sha256": "ba2f428538e929abb1146f7a4e6ad8ece684ef5a771911e53eb4ba84a4dbf5bf"
+  },
+  "SphericalCodes.Recovery.Table": {
+   "bytes": 6055,
+   "imports": [
+    "SphericalCodes.Recovery.Cells",
+    "SphericalCodes.Fixed.Table"
+   ],
+   "path": "SphericalCodes/Recovery/Table.lean",
+   "sha256": "e317b01d3013295894f7fae9e0a952c3d748b3043bb88bfbeeb7746ac8eb4774"
+  },
+  "SphericalCodes.Recovery.Tail": {
+   "bytes": 3857,
+   "imports": [
+    "SphericalCodes.Recovery.Table",
+    "SphericalCodes.Kernel.Embed"
+   ],
+   "path": "SphericalCodes/Recovery/Tail.lean",
+   "sha256": "092eea8e0490bcaf2c8db63bb654ced6b9c44d088ad13619af98c112e4e63ea9"
+  },
+  "SphericalCodes.Repeat.Bounds": {
+   "bytes": 7052,
+   "imports": [
+    "SphericalCodes.Fixed.Table"
+   ],
+   "path": "SphericalCodes/Repeat/Bounds.lean",
+   "sha256": "a1cd025c9725052e268ea81f3417e9f9b4a9cee6864d2f580d89dd3c83aad1ee"
+  },
+  "SphericalCodes.Repeat.Distance": {
+   "bytes": 3729,
+   "imports": [
+    "SphericalCodes.Repeat.Bounds",
+    "SphericalCodes.Recovery.Distance",
+    "SphericalCodes.Blocks.Projected"
+   ],
+   "path": "SphericalCodes/Repeat/Distance.lean",
+   "sha256": "5b0427154cca8c912c896745980aec36889980ce2b087e98044d2e330b236f16"
+  },
+  "SphericalCodes.Repeat.Pairing": {
+   "bytes": 7423,
+   "imports": [
+    "SphericalCodes.Pairing.Errors",
+    "SphericalCodes.Pairing.Endpoints"
+   ],
+   "path": "SphericalCodes/Repeat/Pairing.lean",
+   "sha256": "aa43a2c11b83ace73579a71f9a4153ad3db84ada855c4e3586ff5ea7dd4efe76"
+  },
+  "SphericalCodes.Repeat.Strong": {
+   "bytes": 2898,
+   "imports": [
+    "SphericalCodes.Repeat.Theorems",
+    "SphericalCodes.Limit.Defs"
+   ],
+   "path": "SphericalCodes/Repeat/Strong.lean",
+   "sha256": "33188079174e1028c8f0762fd92da79c47d871d0ddd431bbf0fb028915c3fd79"
+  },
+  "SphericalCodes.Repeat.Theorems": {
+   "bytes": 4282,
+   "imports": [
+    "SphericalCodes.Repeat.Distance",
+    "SphericalCodes.Repeat.Pairing",
+    "SphericalCodes.Recovery.Recover"
+   ],
+   "path": "SphericalCodes/Repeat/Theorems.lean",
+   "sha256": "18773fa5bef626ce03a45a4c4a76e6c4e4bd2d8afb2c6ad90b0acbba900a701a"
+  },
+  "SphericalCodes.Residual.Inverse": {
+   "bytes": 5776,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Residual/Inverse.lean",
+   "sha256": "79cc8d0310d6370c1a66b48d348d2dd0689b2c9b7f770e16e2d575ac3739b2c6"
+  },
+  "SphericalCodes.Residual.Lift": {
+   "bytes": 3167,
+   "imports": [
+    "SphericalCodes.Blocks.Projected",
+    "SphericalCodes.Kernel.Lift"
+   ],
+   "path": "SphericalCodes/Residual/Lift.lean",
+   "sha256": "7faec47898d9d56f5778071a8c220b4eabbc563c29c57d950411d84188a5f4fb"
+  },
+  "SphericalCodes.Residual.Limit": {
+   "bytes": 4486,
+   "imports": [
+    "SphericalCodes.Residual.Transfer"
+   ],
+   "path": "SphericalCodes/Residual/Limit.lean",
+   "sha256": "f7d6b8ae09542bd459885f2790043162e7e237e7de74d0ea39786fe0c446533b"
+  },
+  "SphericalCodes.Residual.Rank": {
+   "bytes": 3121,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Residual/Rank.lean",
+   "sha256": "6a3eb3b981b681f84b9472dd2c193f1d11e09e884fe92d5b329a85f21145e58c"
+  },
+  "SphericalCodes.Residual.Transfer": {
+   "bytes": 2903,
+   "imports": [
+    "SphericalCodes.Residual.Inverse",
+    "SphericalCodes.Residual.Rank"
+   ],
+   "path": "SphericalCodes/Residual/Transfer.lean",
+   "sha256": "a984cb9d5b4d6c93cb7fd7bdaa7390d31bc49e5f6a118d655c395433db96c279"
+  },
+  "SphericalCodes.Rigidity.Ambient": {
+   "bytes": 3862,
+   "imports": [
+    "SphericalCodes.Rigidity.Inverse"
+   ],
+   "path": "SphericalCodes/Rigidity/Ambient.lean",
+   "sha256": "254352e03f59f4450d641915e2b250fb86cd42bb092d316e2ff631c37046aea9"
+  },
+  "SphericalCodes.Rigidity.Basic": {
+   "bytes": 6925,
+   "imports": [
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Algebra.Order.Chebyshev",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity"
+   ],
+   "path": "SphericalCodes/Rigidity/Basic.lean",
+   "sha256": "d95bdbe69680ea0cd54c6dbef6e3daf7f1e7d9137e249821860d144804308779"
+  },
+  "SphericalCodes.Rigidity.Centers": {
+   "bytes": 6383,
+   "imports": [
+    "SphericalCodes.Rigidity.Ambient"
+   ],
+   "path": "SphericalCodes/Rigidity/Centers.lean",
+   "sha256": "9d95213691cd118a6f2481948a3b1fb042a52f11ee2be521ad7f2e8f7da5eac3"
+  },
+  "SphericalCodes.Rigidity.Circle": {
+   "bytes": 7556,
+   "imports": [
+    "SphericalCodes.Rigidity.Mixtures"
+   ],
+   "path": "SphericalCodes/Rigidity/Circle.lean",
+   "sha256": "cfd81aabad4484b3e50ea0ba6159ac039268bd7d0b4a236ffda754dec1a89fc2"
+  },
+  "SphericalCodes.Rigidity.Classification": {
+   "bytes": 8798,
+   "imports": [
+    "EndStatement",
+    "SphericalCodes.Rigidity.Matching"
+   ],
+   "path": "SphericalCodes/Rigidity/Classification.lean",
+   "sha256": "4581cdc60c83408ba171586beb1446785042826e772b81b8880d19e8b392a2e8"
+  },
+  "SphericalCodes.Rigidity.Directions": {
+   "bytes": 4797,
+   "imports": [
+    "SphericalCodes.Rigidity.Basic"
+   ],
+   "path": "SphericalCodes/Rigidity/Directions.lean",
+   "sha256": "b71474e50c8d6332c687af722dccf53c154ec9e0011b94ac3e22202bb385bba7"
+  },
+  "SphericalCodes.Rigidity.Energy": {
+   "bytes": 5770,
+   "imports": [
+    "SphericalCodes.Rigidity.Basic"
+   ],
+   "path": "SphericalCodes/Rigidity/Energy.lean",
+   "sha256": "fb09e4d98c0acdf76e9ae01eaeeab5cf75379395196a343fb08d25f0210ddf4e"
+  },
+  "SphericalCodes.Rigidity.Initial": {
+   "bytes": 5872,
+   "imports": [
+    "SphericalCodes.Rigidity.Circle",
+    "SphericalCodes.Pairing.Extract",
+    "SphericalCodes.Spectral.Finite",
+    "SphericalCodes.Spectral.SVD"
+   ],
+   "path": "SphericalCodes/Rigidity/Initial.lean",
+   "sha256": "bedc9848e4b59ea76fd081069551408d99510c837f00592d24320e181440034f"
+  },
+  "SphericalCodes.Rigidity.Inverse": {
+   "bytes": 4585,
+   "imports": [
+    "SphericalCodes.Rigidity.Mass",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+   ],
+   "path": "SphericalCodes/Rigidity/Inverse.lean",
+   "sha256": "3712a286efb660265021ee8beb0be77c0c4cb0e1c6152381490643861ed85bf8"
+  },
+  "SphericalCodes.Rigidity.Mass": {
+   "bytes": 4506,
+   "imports": [
+    "SphericalCodes.Rigidity.Relation"
+   ],
+   "path": "SphericalCodes/Rigidity/Mass.lean",
+   "sha256": "ada26b795fc29455b34616694348755b4f59540ebcfd742d7ba8ca7aa5e7b21b"
+  },
+  "SphericalCodes.Rigidity.Matching": {
+   "bytes": 3416,
+   "imports": [
+    "SphericalCodes.Rigidity.Centers"
+   ],
+   "path": "SphericalCodes/Rigidity/Matching.lean",
+   "sha256": "7400a8303a8c22334108ee52d5249f66489f36753a873bbf1973d70cbfbdb52c"
+  },
+  "SphericalCodes.Rigidity.Mixtures": {
+   "bytes": 4414,
+   "imports": [
+    "EndStatement",
+    "SphericalCodes.Rigidity.Plane"
+   ],
+   "path": "SphericalCodes/Rigidity/Mixtures.lean",
+   "sha256": "7aa6a4c11471d84b2f26399e82e17a01452604ecf54f15fde08d46740758e422"
+  },
+  "SphericalCodes.Rigidity.PaperMass": {
+   "bytes": 2303,
+   "imports": [
+    "SphericalCodes.Rigidity.Mass"
+   ],
+   "path": "SphericalCodes/Rigidity/PaperMass.lean",
+   "sha256": "46416e1ed5681c7870c4b83011a7546e2f118d4f03734983c6a994b328c82f92"
+  },
+  "SphericalCodes.Rigidity.Plane": {
+   "bytes": 3008,
+   "imports": [
+    "SphericalCodes.Rigidity.Directions",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+   ],
+   "path": "SphericalCodes/Rigidity/Plane.lean",
+   "sha256": "f79e644a96506a6d2cb4619e12edc19dc93483cda3df6dc0e0993c7a989c02fb"
+  },
+  "SphericalCodes.Rigidity.Relation": {
+   "bytes": 5541,
+   "imports": [
+    "SphericalCodes.Rigidity.Energy"
+   ],
+   "path": "SphericalCodes/Rigidity/Relation.lean",
+   "sha256": "1f14c3ad74ef8daf2ad3f510c9cf0ea0ec0dc518b8d7b4a7e459e3bc982d0959"
+  },
+  "SphericalCodes.Rigidity.RemovePair": {
+   "bytes": 4937,
+   "imports": [
+    "SphericalCodes.Rigidity.Initial"
+   ],
+   "path": "SphericalCodes/Rigidity/RemovePair.lean",
+   "sha256": "209a6ed399f11213cfab5c116c170e5563b3d335e77b051441ff7794f15e890b"
+  },
+  "SphericalCodes.Rigidity.Stability": {
+   "bytes": 4972,
+   "imports": [
+    "SphericalCodes.Rigidity.Matching",
+    "EndStatement"
+   ],
+   "path": "SphericalCodes/Rigidity/Stability.lean",
+   "sha256": "44f2b8b79df15256c4b3d4546f45f224bfd307c1301e562b3df7a0deb56a028d"
+  },
+  "SphericalCodes.Rigidity.Subset": {
+   "bytes": 5522,
+   "imports": [
+    "SphericalCodes.Rigidity.Initial"
+   ],
+   "path": "SphericalCodes/Rigidity/Subset.lean",
+   "sha256": "adf5a55fefde23ee30d16ee3073144b9ca20b09ac4fa3ee6af5e29657cdc8ab0"
+  },
+  "SphericalCodes.Rigidity.Theorems": {
+   "bytes": 7511,
+   "imports": [
+    "SphericalCodes.Rigidity.RemovePair",
+    "SphericalCodes.Rigidity.Classification",
+    "SphericalCodes.Rigidity.Stability"
+   ],
+   "path": "SphericalCodes/Rigidity/Theorems.lean",
+   "sha256": "7a08ec2d313a48a4dbbc352547e4ea58bc9935799dedc9862a5afd13f93a18fa"
+  },
+  "SphericalCodes.Sampling.Calculus": {
+   "bytes": 4209,
+   "imports": [
+    "SphericalCodes.Sampling.Calculus.Polynomial",
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Calculus.lean",
+   "sha256": "f765b16d52eef762850d6aefd3659bdbf9fab8d78748c5ada98c5e682afd8d09"
+  },
+  "SphericalCodes.Sampling.Calculus.Eigenvectors": {
+   "bytes": 4797,
+   "imports": [
+    "SphericalCodes.Sampling.Calculus"
+   ],
+   "path": "SphericalCodes/Sampling/Calculus/Eigenvectors.lean",
+   "sha256": "c82930feaa62b79db8978ee3542d7b36db1ffac4d3cec973c9389fc36359eb61"
+  },
+  "SphericalCodes.Sampling.Calculus.Polynomial": {
+   "bytes": 4581,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Sampling/Calculus/Polynomial.lean",
+   "sha256": "873e4f8072099fdfa9b6e162ad48926d749e0f0b758568fffcfbcd384974b327"
+  },
+  "SphericalCodes.Sampling.Defs": {
+   "bytes": 551,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Defs.lean",
+   "sha256": "b5e37bf87f09d6d531344d391081eafb4c26d1b4d1223353db5865ddf11acd54"
+  },
+  "SphericalCodes.Sampling.Functional": {
+   "bytes": 2931,
+   "imports": [
+    "SphericalCodes.Sampling.Calculus.Eigenvectors",
+    "SphericalCodes.Sampling.Functional.Finite",
+    "SphericalCodes.Sampling.Functional.Rows"
+   ],
+   "path": "SphericalCodes/Sampling/Functional.lean",
+   "sha256": "192dab31937adf918184e1e8fa63d463fc0c5f56616b3afbcd054f141d608c29"
+  },
+  "SphericalCodes.Sampling.Functional.Finite": {
+   "bytes": 3581,
+   "imports": [
+    "SphericalCodes.Sampling.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Functional/Finite.lean",
+   "sha256": "f8ef8e256770a2eeb9a170de476ddc4d588ec2816d95c23a5ed7805de7a7ebf4"
+  },
+  "SphericalCodes.Sampling.Functional.Kernels": {
+   "bytes": 2285,
+   "imports": [
+    "SphericalCodes.Sampling.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Functional/Kernels.lean",
+   "sha256": "54fbf88fde056a6718053adf412be3ade4e710d6aa5c473a33ea29797654bef9"
+  },
+  "SphericalCodes.Sampling.Functional.Polynomial": {
+   "bytes": 3412,
+   "imports": [
+    "SphericalCodes.Sampling.Functional.Quadrature"
+   ],
+   "path": "SphericalCodes/Sampling/Functional/Polynomial.lean",
+   "sha256": "defd0d8ad46eb5d1a77e77f2a1893fc0422caf77cb10302c70dad036e1e7cde7"
+  },
+  "SphericalCodes.Sampling.Functional.Quadrature": {
+   "bytes": 7092,
+   "imports": [
+    "SphericalCodes.Sampling.Functional.Kernels",
+    "SphericalCodes.Sampling.Uniform"
+   ],
+   "path": "SphericalCodes/Sampling/Functional/Quadrature.lean",
+   "sha256": "1cbae24209b3c1c7a4d4d0e1988e95be5ee84ec717f287652a48b2c9cab5c5c7"
+  },
+  "SphericalCodes.Sampling.Functional.Rows": {
+   "bytes": 4513,
+   "imports": [
+    "SphericalCodes.Kernel.Integral",
+    "SphericalCodes.Sampling.Functional.Polynomial"
+   ],
+   "path": "SphericalCodes/Sampling/Functional/Rows.lean",
+   "sha256": "ad06bc700f8eab29764381fb82150c4580764655d58c0dc35effa1ceaaa2d152"
+  },
+  "SphericalCodes.Sampling.Interval": {
+   "bytes": 7371,
+   "imports": [
+    "SphericalCodes.Sampling.Functional"
+   ],
+   "path": "SphericalCodes/Sampling/Interval.lean",
+   "sha256": "cd4fd342399e3471f9b5816e0aa3b20d195e92dd35793ee10ea99a2c59fc4688"
+  },
+  "SphericalCodes.Sampling.Ordered": {
+   "bytes": 6622,
+   "imports": [
+    "SphericalCodes.Sampling.Ordered.Cells",
+    "SphericalCodes.Sampling.Ordered.Moment"
+   ],
+   "path": "SphericalCodes/Sampling/Ordered.lean",
+   "sha256": "acc39b4a4bacaf753806a2b1abe639cd3db31c1586adaf11a99e91504519a995"
+  },
+  "SphericalCodes.Sampling.Ordered.Cells": {
+   "bytes": 4483,
+   "imports": [
+    "SphericalCodes.Sampling.Ordered.Quantiles",
+    "SphericalCodes.Kernel.Representation"
+   ],
+   "path": "SphericalCodes/Sampling/Ordered/Cells.lean",
+   "sha256": "4e8f728c81c032fc214282102d93af67c960c6b13b7227c560bccd7dd2f10af2"
+  },
+  "SphericalCodes.Sampling.Ordered.Distribution": {
+   "bytes": 4119,
+   "imports": [
+    "SphericalCodes.Sampling.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Ordered/Distribution.lean",
+   "sha256": "ce669061ff457d0ed4d2cb63c38d9180f12be55f8716288cd750ee5a03bf6395"
+  },
+  "SphericalCodes.Sampling.Ordered.Moment": {
+   "bytes": 3958,
+   "imports": [
+    "SphericalCodes.Sampling.Ordered.Quantiles",
+    "SphericalCodes.Kernel.Hilbert",
+    "SphericalCodes.Kernel.Tensor"
+   ],
+   "path": "SphericalCodes/Sampling/Ordered/Moment.lean",
+   "sha256": "70ef2eae891e60769330aae22180a4e25ac86e3636afb4ef54ec281090a355d2"
+  },
+  "SphericalCodes.Sampling.Ordered.Quantiles": {
+   "bytes": 4193,
+   "imports": [
+    "SphericalCodes.Sampling.Ordered.Distribution",
+    "SphericalCodes.Kernel.Density"
+   ],
+   "path": "SphericalCodes/Sampling/Ordered/Quantiles.lean",
+   "sha256": "32ed20cd9d40936bef92105d60e1819df808befdd8deffaba166a76de8efcd06"
+  },
+  "SphericalCodes.Sampling.Uniform": {
+   "bytes": 8599,
+   "imports": [
+    "SphericalCodes.Sampling.Defs"
+   ],
+   "path": "SphericalCodes/Sampling/Uniform.lean",
+   "sha256": "2a47cd76f278bc8277e7a3db2976784fbc0386553e696366799e43cf84c8c3f4"
+  },
+  "SphericalCodes.Sampling.Variance": {
+   "bytes": 6119,
+   "imports": [
+    "SphericalCodes.Sampling.Ordered.Moment"
+   ],
+   "path": "SphericalCodes/Sampling/Variance.lean",
+   "sha256": "5d96e14b9e5b45e8c6e2e52e8d260c9e9e276ddeb1195bc06e4cc783db0d39f5"
+  },
+  "SphericalCodes.Sharpness.Five": {
+   "bytes": 1988,
+   "imports": [
+    "SphericalCodes.Constructions.Paley",
+    "SphericalCodes.Reciprocal.Radial",
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Sharpness/Five.lean",
+   "sha256": "36c175efe8453dc7e68759a26a16faf00b80f3a56eed0658d9da868d2d185f14"
+  },
+  "SphericalCodes.Sharpness.Limits": {
+   "bytes": 3517,
+   "imports": [
+    "SphericalCodes.Trace.Basic",
+    "SphericalCodes.Kernel.Trace"
+   ],
+   "path": "SphericalCodes/Sharpness/Limits.lean",
+   "sha256": "5e88b9e480325e4a460758be4e214cf1a3a93ef04e94b022ccfd429ad04c7ee1"
+  },
+  "SphericalCodes.Sharpness.Refinement": {
+   "bytes": 3709,
+   "imports": [
+    "SphericalCodes.Sharpness.Repeat",
+    "SphericalCodes.Kernel.Lift"
+   ],
+   "path": "SphericalCodes/Sharpness/Refinement.lean",
+   "sha256": "445ee7d9b6345a9b73957c0adc0f826cf58c616e4a9724fccd388c57fa121a71"
+  },
+  "SphericalCodes.Sharpness.Repeat": {
+   "bytes": 2543,
+   "imports": [
+    "SphericalCodes.Constructions.Repeat",
+    "SphericalCodes.Reciprocal.Blocks",
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Sharpness/Repeat.lean",
+   "sha256": "5d0719e4b17ef1b85136d8ea4248d38a5e6b7c7ca44c53d9816396ec29eec7c5"
+  },
+  "SphericalCodes.Sharpness.Sample": {
+   "bytes": 3281,
+   "imports": [
+    "SphericalCodes.Sharpness.Refinement",
+    "SphericalCodes.Reciprocal.Construction",
+    "SphericalCodes.Discrepancy.Sample"
+   ],
+   "path": "SphericalCodes/Sharpness/Sample.lean",
+   "sha256": "abb5447da76b3b19df4c90cdbe0750f4f225396bb8e3129491b23905d2939c45"
+  },
+  "SphericalCodes.Sharpness.Theorem": {
+   "bytes": 3209,
+   "imports": [
+    "SphericalCodes.Sharpness.Five",
+    "SphericalCodes.Sharpness.Sample",
+    "SphericalCodes.Sharpness.Limits"
+   ],
+   "path": "SphericalCodes/Sharpness/Theorem.lean",
+   "sha256": "7e6072abe8920afb1035e96ed39f8949fa37a8a5bb143fdc1c55031bee3dbc44"
+  },
+  "SphericalCodes.Spectral.AffineCore": {
+   "bytes": 6193,
+   "imports": [
+    "SphericalCodes.Affine.Construction"
+   ],
+   "path": "SphericalCodes/Spectral/AffineCore.lean",
+   "sha256": "4745dbb35025d7f31a1f9713279d00ea9d64c65ccb738330f357799a750aa42e"
+  },
+  "SphericalCodes.Spectral.AffinePadding": {
+   "bytes": 3692,
+   "imports": [
+    "SphericalCodes.Spectral.AffineCore",
+    "SphericalCodes.Spectral.Tail",
+    "SphericalCodes.Affine.Padding",
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Spectral/AffinePadding.lean",
+   "sha256": "c8c8a2ffe380a713f1744c558e494e3bbef58ac438593e261218905aa6db19c1"
+  },
+  "SphericalCodes.Spectral.Antipodal": {
+   "bytes": 4704,
+   "imports": [
+    "SphericalCodes.Spectral.Complement"
+   ],
+   "path": "SphericalCodes/Spectral/Antipodal.lean",
+   "sha256": "5516465a6e5b320305d1f7f69364f543dd3f3687c7a97af6313362c6f484b112"
+  },
+  "SphericalCodes.Spectral.Block": {
+   "bytes": 5550,
+   "imports": [
+    "SphericalCodes.Spectral.Polynomial",
+    "SphericalCodes.Spectral.Tail"
+   ],
+   "path": "SphericalCodes/Spectral/Block.lean",
+   "sha256": "4212d4a56da84e533cb333ab12e9db56672daed026490e0e848e22489d0ccf69"
+  },
+  "SphericalCodes.Spectral.Bounds": {
+   "bytes": 7263,
+   "imports": [
+    "SphericalCodes.Spectral.Cube"
+   ],
+   "path": "SphericalCodes/Spectral/Bounds.lean",
+   "sha256": "513e6864903e60444d72c44690984817371476c4b0227a3f2a3fce2e6e50341d"
+  },
+  "SphericalCodes.Spectral.Complement": {
+   "bytes": 7002,
+   "imports": [
+    "SphericalCodes.Spectral.Directions",
+    "SphericalCodes.Spectral.Frame",
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Spectral/Complement.lean",
+   "sha256": "6eea4621ca98e95afc124b2812e0f2abeb3bcc7912a0233d2e96f441ec157b84"
+  },
+  "SphericalCodes.Spectral.Cube": {
+   "bytes": 8439,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Spectral/Cube.lean",
+   "sha256": "19cbe7c1d98966c6e4f540b8c62c1e2608169a3bce45b7dc152f58e93b3af9d0"
+  },
+  "SphericalCodes.Spectral.Defect": {
+   "bytes": 3980,
+   "imports": [
+    "SphericalCodes.Spectral.Bounds",
+    "SphericalCodes.Spectral.Finite",
+    "SphericalCodes.Pairing.Basic"
+   ],
+   "path": "SphericalCodes/Spectral/Defect.lean",
+   "sha256": "48b4a322c09d04d0aafb907cda16f670805fba160abffe41d57063049535c3ac"
+  },
+  "SphericalCodes.Spectral.Directions": {
+   "bytes": 4747,
+   "imports": [
+    "SphericalCodes.Fixed.Repeat",
+    "SphericalCodes.Core.Minimum"
+   ],
+   "path": "SphericalCodes/Spectral/Directions.lean",
+   "sha256": "4a51e4b5c81811dfea11e055ec792ac216103f72090369e1346f002bcbfcad07"
+  },
+  "SphericalCodes.Spectral.Entry": {
+   "bytes": 6314,
+   "imports": [
+    "SphericalCodes.Spectral.Polynomial",
+    "SphericalCodes.Spectral.Tail"
+   ],
+   "path": "SphericalCodes/Spectral/Entry.lean",
+   "sha256": "b66a00a8f03bf17226fb8f90d9dab6eec18395575848930cc16bbce72e32afb6"
+  },
+  "SphericalCodes.Spectral.Few": {
+   "bytes": 7009,
+   "imports": [
+    "SphericalCodes.Spectral.FewScalars",
+    "SphericalCodes.Growth.BlockRows"
+   ],
+   "path": "SphericalCodes/Spectral/Few.lean",
+   "sha256": "6c010da6c175ea91a856f0676e7655e86e5d2e4abe785b5d5ee5695c9294138b"
+  },
+  "SphericalCodes.Spectral.FewScalars": {
+   "bytes": 5324,
+   "imports": [
+    "SphericalCodes.Spectral.Block",
+    "SphericalCodes.Spectral.Entry"
+   ],
+   "path": "SphericalCodes/Spectral/FewScalars.lean",
+   "sha256": "08e753a8ee37bbcef562084a9e955bc7a59aa6bc3ffb21d4baba8ee7a041e1ad"
+  },
+  "SphericalCodes.Spectral.Finite": {
+   "bytes": 6020,
+   "imports": [
+    "SphericalCodes.Spectral.Cube",
+    "SphericalCodes.Spectral.Unpaired"
+   ],
+   "path": "SphericalCodes/Spectral/Finite.lean",
+   "sha256": "3514103481d608e368adc5e1509ccac4d90d105cf52bfc189608146bbd2e799c"
+  },
+  "SphericalCodes.Spectral.Frame": {
+   "bytes": 6047,
+   "imports": [
+    "SphericalCodes.Constructions.Character"
+   ],
+   "path": "SphericalCodes/Spectral/Frame.lean",
+   "sha256": "947bd0571c7c5ec143845aa1ea3629ca6ddda1d859d0b99a7278ae16182fda4e"
+  },
+  "SphericalCodes.Spectral.Petersen": {
+   "bytes": 4212,
+   "imports": [
+    "SphericalCodes.Constructions.Paley",
+    "SphericalCodes.Constructions.Realize",
+    "SphericalCodes.Reciprocal.Blocks"
+   ],
+   "path": "SphericalCodes/Spectral/Petersen.lean",
+   "sha256": "1191ddfa7eb38e29816a149edcf4a4f72c8ea3a68267ca6f1d589d34a9ef0c68"
+  },
+  "SphericalCodes.Spectral.Polynomial": {
+   "bytes": 5472,
+   "imports": [
+    "SphericalCodes.Spectral.Cube"
+   ],
+   "path": "SphericalCodes/Spectral/Polynomial.lean",
+   "sha256": "f1ecbd48d1a68c02d637569f85955d945306932bc37c6994fb4444aa839a7c4e"
+  },
+  "SphericalCodes.Spectral.Rankin": {
+   "bytes": 3041,
+   "imports": [
+    "SphericalCodes.Spectral.Welch",
+    "SphericalCodes.Affine.Padding"
+   ],
+   "path": "SphericalCodes/Spectral/Rankin.lean",
+   "sha256": "3d882f938033f5957e8cd87b130969237ed71929387490d646888df0c8df97d6"
+  },
+  "SphericalCodes.Spectral.Rows": {
+   "bytes": 8154,
+   "imports": [
+    "SphericalCodes.Spectral.Shift"
+   ],
+   "path": "SphericalCodes/Spectral/Rows.lean",
+   "sha256": "a3c3d40910fe665872cff24bbd4d0fdbadfb47390d3a63c421eaa6069a30cbd3"
+  },
+  "SphericalCodes.Spectral.SVD": {
+   "bytes": 5237,
+   "imports": [
+    "EndStatement",
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Spectral/SVD.lean",
+   "sha256": "bfe38fbd994c6c6b050a7cd7e26b274f115e2d9781b7a740fd163dd560411e7c"
+  },
+  "SphericalCodes.Spectral.Shift": {
+   "bytes": 5333,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "SphericalCodes/Spectral/Shift.lean",
+   "sha256": "84d107d01100eef53b05c501bfb46e7fe454aeb544c23ec8b9dc9ac6b3f7adcc"
+  },
+  "SphericalCodes.Spectral.Spectrum": {
+   "bytes": 6404,
+   "imports": [
+    "SphericalCodes.Spectral.Rows"
+   ],
+   "path": "SphericalCodes/Spectral/Spectrum.lean",
+   "sha256": "dc361c79137d1c6c27c0eea1870475aa4ff3fda4bdf2208dfb4c100bff75b364"
+  },
+  "SphericalCodes.Spectral.Tail": {
+   "bytes": 5684,
+   "imports": [
+    "SphericalCodes.Spectral.Cube"
+   ],
+   "path": "SphericalCodes/Spectral/Tail.lean",
+   "sha256": "2012b5d23ece2e0a1c613aff96e55b5dea4951fd5f4b8d2d6b785272c0390192"
+  },
+  "SphericalCodes.Spectral.Unpaired": {
+   "bytes": 3958,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum"
+   ],
+   "path": "SphericalCodes/Spectral/Unpaired.lean",
+   "sha256": "79e5cd41a29488f30d38cb43c00c36b1691100eb327a84d056b9079afcbe5fae"
+  },
+  "SphericalCodes.Spectral.UnpairedExample": {
+   "bytes": 5595,
+   "imports": [
+    "SphericalCodes.Spectral.AffinePadding",
+    "SphericalCodes.Affine.Scales"
+   ],
+   "path": "SphericalCodes/Spectral/UnpairedExample.lean",
+   "sha256": "d5d9dbc91cfffd118a3c347d69ab4da327ab5b2f6a6ae42167c70ad950abaaa6"
+  },
+  "SphericalCodes.Spectral.Welch": {
+   "bytes": 4376,
+   "imports": [
+    "SphericalCodes.Spectral.Spectrum",
+    "SphericalCodes.Core.Minimum",
+    "SphericalCodes.Fixed.Setup"
+   ],
+   "path": "SphericalCodes/Spectral/Welch.lean",
+   "sha256": "d35f58b7fe285473c04c5f4a8d5dd1dfe5d2db6154d53c3cdfd22f496abab6fe"
+  },
+  "SphericalCodes.Strong.Convergence": {
+   "bytes": 3766,
+   "imports": [
+    "SphericalCodes.Strong.Envelope"
+   ],
+   "path": "SphericalCodes/Strong/Convergence.lean",
+   "sha256": "85f31d78c30bc821011126fdf801f9feb1e80ad0bf476dc26a469b38f4975966"
+  },
+  "SphericalCodes.Strong.Envelope": {
+   "bytes": 3383,
+   "imports": [
+    "SphericalCodes.Strong.Norms",
+    "SphericalCodes.Limit.Defs"
+   ],
+   "path": "SphericalCodes/Strong/Envelope.lean",
+   "sha256": "f252efa336ba2a7f23d0fba6a103e9daae42678065d850bf7b6cb6f734ae22e4"
+  },
+  "SphericalCodes.Strong.Gap": {
+   "bytes": 1532,
+   "imports": [
+    "SphericalCodes.Strong.Convergence",
+    "SphericalCodes.Limit.Scale"
+   ],
+   "path": "SphericalCodes/Strong/Gap.lean",
+   "sha256": "bdf0d3ef04ba1d4d9468b431fa16cfe4d417a6c62359720ea3a416af4eaed2af"
+  },
+  "SphericalCodes.Strong.Norms": {
+   "bytes": 2671,
+   "imports": [
+    "SphericalCodes.Trace.Pairing"
+   ],
+   "path": "SphericalCodes/Strong/Norms.lean",
+   "sha256": "53eacfc5ebbbb4d64137f34dbb394ffcf28fa854ec6a4d2387c6922e418ef6f6"
+  },
+  "SphericalCodes.Trace.Basic": {
+   "bytes": 8541,
+   "imports": [
+    "SphericalCodes.Kernel.Defs"
+   ],
+   "path": "SphericalCodes/Trace/Basic.lean",
+   "sha256": "234452bcc8aa1e7c94c09e272ef620ab95ae60250e72ece04e3eed1c8fc0d0fd"
+  },
+  "SphericalCodes.Trace.Finite": {
+   "bytes": 3790,
+   "imports": [
+    "SphericalCodes.Trace.Basic"
+   ],
+   "path": "SphericalCodes/Trace/Finite.lean",
+   "sha256": "9b94e42ce7905a0dc6bb50228b6bf395631c15f99f0e498c9fac9f59cd3648f3"
+  },
+  "SphericalCodes.Trace.Loss": {
+   "bytes": 5858,
+   "imports": [
+    "SphericalCodes.Trace.Finite",
+    "SphericalCodes.Trace.Strong",
+    "SphericalCodes.Trace.Weak",
+    "SphericalCodes.Residual.Transfer"
+   ],
+   "path": "SphericalCodes/Trace/Loss.lean",
+   "sha256": "720541ea4478db0d31152122fc19834501e1a16bdd0993d8903c9afa4d24c291"
+  },
+  "SphericalCodes.Trace.Pairing": {
+   "bytes": 2209,
+   "imports": [
+    "SphericalCodes.Kernel.Hilbert"
+   ],
+   "path": "SphericalCodes/Trace/Pairing.lean",
+   "sha256": "8105c2a447bcdc567345080a08005f3cd66deba41c7e90b33639054f4688fdb7"
+  },
+  "SphericalCodes.Trace.Strong": {
+   "bytes": 5629,
+   "imports": [
+    "SphericalCodes.Kernel.Trace"
+   ],
+   "path": "SphericalCodes/Trace/Strong.lean",
+   "sha256": "4ca7f2995b7ce280f6ac1206e11eca95d814eea45269ced66b0c8a0c734e6fad"
+  },
+  "SphericalCodes.Trace.Weak": {
+   "bytes": 1785,
+   "imports": [
+    "SphericalCodes.Trace.Pairing"
+   ],
+   "path": "SphericalCodes/Trace/Weak.lean",
+   "sha256": "6a6fae52a34826482cdf2f4d59c6aaed0198bb27d1a37584457441834b875ffd"
+  }
+ },
+ "order": [
+  "EndStatement",
+  "SphericalCodes.Compactness.Sorting",
+  "SphericalCodes.Constructions.Centered",
+  "SphericalCodes.Constructions.Character",
+  "SphericalCodes.Constructions.Coin",
+  "SphericalCodes.Constructions.Divergence",
+  "SphericalCodes.Constructions.Progression",
+  "SphericalCodes.Constructions.Realize",
+  "SphericalCodes.Constructions.Rows",
+  "SphericalCodes.Fixed.Setup",
+  "SphericalCodes.Growth.Majorant",
+  "SphericalCodes.Kernel.Defs",
+  "SphericalCodes.Recovery.Realize",
+  "SphericalCodes.Pairing.Cut",
+  "SphericalCodes.Spectral.Shift",
+  "SphericalCodes.Pairing.Positive",
+  "SphericalCodes.Path.Law",
+  "SphericalCodes.Path.Scales",
+  "SphericalCodes.Primes.Pole",
+  "SphericalCodes.Primes.Test",
+  "SphericalCodes.Reciprocal.LineCounting",
+  "SphericalCodes.Recovery.Projected",
+  "SphericalCodes.Rigidity.Basic",
+  "SphericalCodes.Sampling.Calculus.Polynomial",
+  "PaperStatements",
+  "SphericalCodes.Core.Minimum",
+  "SphericalCodes.Reciprocal.Simplices",
+  "SphericalCodes.Spectral.Frame",
+  "SphericalCodes.Constructions.Pair",
+  "SphericalCodes.Constructions.Scale",
+  "SphericalCodes.Fixed.Energy",
+  "SphericalCodes.Fixed.Moments",
+  "SphericalCodes.Fixed.Repeat",
+  "SphericalCodes.Growth.Projection",
+  "SphericalCodes.Growth.Rank",
+  "SphericalCodes.Kernel.Intervals",
+  "SphericalCodes.Kernel.Tensor",
+  "SphericalCodes.Residual.Inverse",
+  "SphericalCodes.Residual.Rank",
+  "SphericalCodes.Sampling.Defs",
+  "SphericalCodes.Trace.Basic",
+  "SphericalCodes.Spectral.Rows",
+  "SphericalCodes.Path.Probability",
+  "SphericalCodes.Primes.Series",
+  "SphericalCodes.Reciprocal.Incidence",
+  "SphericalCodes.Recovery.Schur",
+  "SphericalCodes.Rigidity.Directions",
+  "SphericalCodes.Rigidity.Energy",
+  "SphericalCodes.Sampling.Calculus",
+  "SphericalCodes.Capacity.Boundary",
+  "SphericalCodes.Affine.Simplex",
+  "SphericalCodes.Core.Congruence",
+  "SphericalCodes.Pairing.Basic",
+  "SphericalCodes.Constructions.Paley",
+  "SphericalCodes.Constructions.Repeat",
+  "SphericalCodes.Constructions.Support",
+  "SphericalCodes.Constructions.FixedColumn",
+  "SphericalCodes.Constructions.Moments",
+  "SphericalCodes.Path.Fourier",
+  "SphericalCodes.Fixed.Cells",
+  "SphericalCodes.Fixed.Table",
+  "SphericalCodes.Spectral.Directions",
+  "SphericalCodes.Compactness.Cells",
+  "SphericalCodes.First.Sign",
+  "SphericalCodes.Kernel.Embed",
+  "SphericalCodes.Residual.Transfer",
+  "SphericalCodes.Sampling.Functional.Finite",
+  "SphericalCodes.Sampling.Functional.Kernels",
+  "SphericalCodes.Sampling.Ordered.Distribution",
+  "SphericalCodes.Sampling.Uniform",
+  "SphericalCodes.Trace.Finite",
+  "SphericalCodes.Growth.CenterEntries",
+  "SphericalCodes.Spectral.Spectrum",
+  "SphericalCodes.Path.Select",
+  "SphericalCodes.Primes.Transform",
+  "SphericalCodes.Recovery.Cells",
+  "SphericalCodes.Rigidity.Plane",
+  "SphericalCodes.Rigidity.Relation",
+  "SphericalCodes.Sampling.Calculus.Eigenvectors",
+  "SphericalCodes.Affine.Lines",
+  "SphericalCodes.Pairing.Endpoints",
+  "SphericalCodes.Pairing.Extract",
+  "SphericalCodes.Pairing.Projected",
+  "SphericalCodes.Pairing.Selection",
+  "SphericalCodes.Pairing.Threshold",
+  "SphericalCodes.Reciprocal.Design",
+  "SphericalCodes.Reciprocal.Regular",
+  "SphericalCodes.Constructions.Exact",
+  "SphericalCodes.Constructions.FixedBounds",
+  "SphericalCodes.Constructions.Offsets",
+  "SphericalCodes.Constructions.Selection",
+  "SphericalCodes.Fixed.Forms",
+  "SphericalCodes.Fixed.Frame",
+  "SphericalCodes.Repeat.Bounds",
+  "SphericalCodes.Spectral.Complement",
+  "SphericalCodes.First.Tests",
+  "SphericalCodes.Compactness.Vectors",
+  "SphericalCodes.Kernel.Density",
+  "SphericalCodes.Kernel.Lift",
+  "SphericalCodes.Residual.Limit",
+  "SphericalCodes.Sampling.Functional.Quadrature",
+  "SphericalCodes.Blocks.Inverse",
+  "SphericalCodes.Blocks.Realization",
+  "SphericalCodes.Growth.CenterSpectrum",
+  "SphericalCodes.Growth.Exceptional",
+  "SphericalCodes.Reciprocal.Root",
+  "SphericalCodes.Spectral.Cube",
+  "SphericalCodes.Spectral.SVD",
+  "SphericalCodes.Spectral.Unpaired",
+  "SphericalCodes.Spectral.Welch",
+  "SphericalCodes.Primes.Supply",
+  "SphericalCodes.Recovery.Table",
+  "SphericalCodes.Rigidity.Mixtures",
+  "SphericalCodes.Rigidity.Mass",
+  "SphericalCodes.Affine.Construction",
+  "SphericalCodes.Growth.Pairs",
+  "SphericalCodes.Pairing.Removal",
+  "SphericalCodes.Reciprocal.Projective",
+  "SphericalCodes.Reciprocal.Symplectic",
+  "SphericalCodes.Constructions.Density",
+  "SphericalCodes.Constructions.RowChange",
+  "SphericalCodes.Constructions.Alternating",
+  "SphericalCodes.Fixed.Weights",
+  "SphericalCodes.Fixed.Defect",
+  "SphericalCodes.Spectral.Antipodal",
+  "SphericalCodes.First.Orient",
+  "SphericalCodes.Kernel.Square",
+  "SphericalCodes.Sampling.Ordered.Quantiles",
+  "SphericalCodes.Compactness.Operators",
+  "SphericalCodes.Kernel.NormLift",
+  "SphericalCodes.Kernel.Trace",
+  "SphericalCodes.Sampling.Functional.Polynomial",
+  "SphericalCodes.Blocks.Compress",
+  "SphericalCodes.Blocks.Schur",
+  "SphericalCodes.Reciprocal.Blocks",
+  "SphericalCodes.Pairing.Budget",
+  "SphericalCodes.Spectral.Bounds",
+  "SphericalCodes.Spectral.Polynomial",
+  "SphericalCodes.Spectral.Tail",
+  "SphericalCodes.Spectral.Finite",
+  "SphericalCodes.Recovery.Entries",
+  "SphericalCodes.Recovery.Tail",
+  "SphericalCodes.Rigidity.Circle",
+  "SphericalCodes.Rigidity.Inverse",
+  "SphericalCodes.Rigidity.PaperMass",
+  "SphericalCodes.Affine.Padding",
+  "SphericalCodes.Spectral.AffineCore",
+  "SphericalCodes.Growth.Cross",
+  "SphericalCodes.Pairing.Loss",
+  "SphericalCodes.Constructions.Swap",
+  "SphericalCodes.Constructions.Window",
+  "SphericalCodes.Fixed.Selection",
+  "SphericalCodes.Fixed.Errors",
+  "SphericalCodes.First.Positive",
+  "SphericalCodes.First.Saturation",
+  "SphericalCodes.Kernel.Hilbert",
+  "SphericalCodes.Sharpness.Limits",
+  "SphericalCodes.Trace.Strong",
+  "SphericalCodes.Blocks.Caps",
+  "SphericalCodes.Blocks.Residual",
+  "SphericalCodes.Reciprocal.Dictionary",
+  "SphericalCodes.Sharpness.Repeat",
+  "SphericalCodes.Spectral.Petersen",
+  "SphericalCodes.Compactness.Truncation",
+  "SphericalCodes.Spectral.Block",
+  "SphericalCodes.Spectral.Entry",
+  "SphericalCodes.Spectral.Defect",
+  "SphericalCodes.Rigidity.Initial",
+  "SphericalCodes.Rigidity.Ambient",
+  "SphericalCodes.Affine.Orders",
+  "SphericalCodes.Capacity.Basic",
+  "SphericalCodes.Spectral.Rankin",
+  "SphericalCodes.Spectral.AffinePadding",
+  "SphericalCodes.Growth.BlockRows",
+  "SphericalCodes.Growth.Frame",
+  "SphericalCodes.Pairing.Project",
+  "SphericalCodes.Constructions.Balanced",
+  "SphericalCodes.Constructions.Patch",
+  "SphericalCodes.Path.Defs",
+  "SphericalCodes.Fixed.Tests",
+  "SphericalCodes.Fixed.Length",
+  "SphericalCodes.First.Root",
+  "SphericalCodes.First.Projection",
+  "SphericalCodes.Kernel.Rectangle",
+  "SphericalCodes.Recovery.Select",
+  "SphericalCodes.Sampling.Ordered.Moment",
+  "SphericalCodes.Trace.Pairing",
+  "SphericalCodes.Blocks.Clip",
+  "SphericalCodes.Reciprocal.Construction",
+  "SphericalCodes.Sharpness.Refinement",
+  "SphericalCodes.Compactness.Theorems",
+  "SphericalCodes.Spectral.FewScalars",
+  "SphericalCodes.Rigidity.RemovePair",
+  "SphericalCodes.Rigidity.Subset",
+  "SphericalCodes.Rigidity.Centers",
+  "SphericalCodes.Affine.Scales",
+  "SphericalCodes.Capacity.One",
+  "SphericalCodes.Growth.CrossTerms",
+  "SphericalCodes.Growth.Scale",
+  "SphericalCodes.Pairing.Errors",
+  "SphericalCodes.Constructions.Reciprocal",
+  "SphericalCodes.Constructions.Path",
+  "SphericalCodes.Path.BalanceBounds",
+  "SphericalCodes.Path.Bias",
+  "SphericalCodes.Path.Correction",
+  "SphericalCodes.Path.Mask",
+  "SphericalCodes.Path.Perturb",
+  "SphericalCodes.Fixed.Compression",
+  "SphericalCodes.Fixed.Squares",
+  "SphericalCodes.First.Equality",
+  "SphericalCodes.Kernel.Represent",
+  "SphericalCodes.Recovery.Distance",
+  "SphericalCodes.Sampling.Variance",
+  "SphericalCodes.Strong.Norms",
+  "SphericalCodes.Trace.Weak",
+  "SphericalCodes.Reciprocal.Radial",
+  "SphericalCodes.Reciprocal.Schur",
+  "SphericalCodes.Spectral.Few",
+  "SphericalCodes.Rigidity.Matching",
+  "SphericalCodes.Affine.Theorems",
+  "SphericalCodes.Spectral.UnpairedExample",
+  "SphericalCodes.Blocks.Projected",
+  "SphericalCodes.Pairing.Approx",
+  "SphericalCodes.Repeat.Pairing",
+  "SphericalCodes.Constructions.Endpoints",
+  "SphericalCodes.Path.BalanceFixed",
+  "SphericalCodes.Path.Means",
+  "SphericalCodes.Path.Transfer",
+  "SphericalCodes.Fixed.Limits",
+  "SphericalCodes.Fixed.Covariance",
+  "SphericalCodes.First.Reciprocal",
+  "SphericalCodes.First.Trace",
+  "SphericalCodes.Kernel.Representation",
+  "SphericalCodes.Recovery.Recover",
+  "SphericalCodes.Compactness.Weak",
+  "SphericalCodes.Trace.Loss",
+  "SphericalCodes.Reciprocal.Frobenius",
+  "SphericalCodes.Sharpness.Five",
+  "SphericalCodes.Growth.Cutoff",
+  "SphericalCodes.Rigidity.Classification",
+  "SphericalCodes.Rigidity.Stability",
+  "SphericalCodes.Blocks.Errors",
+  "SphericalCodes.Repeat.Distance",
+  "SphericalCodes.Residual.Lift",
+  "SphericalCodes.Constructions.AllOrders",
+  "SphericalCodes.Path.BalanceEntry",
+  "SphericalCodes.Path.Cubic",
+  "SphericalCodes.Fixed.Transfer",
+  "SphericalCodes.First.Bounded",
+  "SphericalCodes.First.Exhaust",
+  "SphericalCodes.Kernel.Correspondence",
+  "SphericalCodes.Sampling.Ordered.Cells",
+  "SphericalCodes.Recovery.Minimum",
+  "SphericalCodes.Reciprocal.FixedPoint",
+  "SphericalCodes.Growth.Control",
+  "SphericalCodes.Rigidity.Theorems",
+  "SphericalCodes.Blocks.Limit",
+  "SphericalCodes.Limit.Defs",
+  "SphericalCodes.Repeat.Theorems",
+  "SphericalCodes.Path.BalanceChange",
+  "SphericalCodes.Path.Uniform",
+  "SphericalCodes.Fixed.Strict",
+  "SphericalCodes.First.Converse",
+  "SphericalCodes.Kernel.Integral",
+  "SphericalCodes.Sampling.Ordered",
+  "SphericalCodes.Constructions.ColoringError",
+  "SphericalCodes.Reciprocal.Coloring",
+  "SphericalCodes.Growth.Threshold",
+  "SphericalCodes.Bounds.Exact",
+  "SphericalCodes.Bounds.Expansion",
+  "SphericalCodes.Reciprocal.Multiplier",
+  "SphericalCodes.Discrepancy.Sample",
+  "SphericalCodes.Gap.Finite",
+  "SphericalCodes.Limit.Relabel",
+  "SphericalCodes.Strong.Envelope",
+  "SphericalCodes.Repeat.Strong",
+  "SphericalCodes.Path.BalanceSwap",
+  "SphericalCodes.Path.Walk",
+  "SphericalCodes.Bounds.Limits",
+  "SphericalCodes.Capacity.ThreeCells",
+  "SphericalCodes.Limit.Projection",
+  "SphericalCodes.First.Defect",
+  "SphericalCodes.First.Order",
+  "SphericalCodes.First.Squares",
+  "SphericalCodes.Interval.FirstSigns",
+  "SphericalCodes.Kernel.Admissible",
+  "SphericalCodes.Sampling.Functional.Rows",
+  "SphericalCodes.Path.BalanceMatrix",
+  "SphericalCodes.Reciprocal.Transitive",
+  "SphericalCodes.Reciprocal.Twins",
+  "SphericalCodes.Growth.FiniteLower",
+  "SphericalCodes.Capacity.Jump",
+  "SphericalCodes.Reciprocal.CrossError",
+  "SphericalCodes.Discrepancy.Paley",
+  "SphericalCodes.Sharpness.Sample",
+  "SphericalCodes.Strong.Convergence",
+  "SphericalCodes.Limit.Scale",
+  "SphericalCodes.Capacity.KernelExamples",
+  "SphericalCodes.First.Pointwise",
+  "SphericalCodes.First.Radial",
+  "SphericalCodes.First.Cells",
+  "SphericalCodes.Interval.Bridge",
+  "SphericalCodes.Sampling.Functional",
+  "SphericalCodes.Path.Balance",
+  "SphericalCodes.Constructions.ColoringBalance",
+  "SphericalCodes.Reciprocal.Isometry",
+  "SphericalCodes.Growth.Lower",
+  "SphericalCodes.Reciprocal.Centering",
+  "SphericalCodes.Discrepancy.Projection",
+  "SphericalCodes.Sharpness.Theorem",
+  "SphericalCodes.Gap.Limit",
+  "SphericalCodes.Limit.Clipping",
+  "SphericalCodes.Limit.Prepare",
+  "SphericalCodes.Strong.Gap",
+  "SphericalCodes.First.Continuity",
+  "SphericalCodes.First.CellValues",
+  "SphericalCodes.Interval.FirstParameter",
+  "SphericalCodes.Sampling.Interval",
+  "SphericalCodes.Path.Theorems",
+  "SphericalCodes.Constructions.Circulant",
+  "SphericalCodes.Reciprocal.Labelled",
+  "SphericalCodes.Bounds.Transition",
+  "SphericalCodes.Capacity.Inverse",
+  "SphericalCodes.Growth.Boundary",
+  "SphericalCodes.Growth.Sequences",
+  "SphericalCodes.Reciprocal.Midpoint",
+  "SphericalCodes.Discrepancy.Sequence",
+  "SphericalCodes.Gap",
+  "SphericalCodes.Limit.Compact",
+  "SphericalCodes.Interval.Grid",
+  "SphericalCodes.Interval.First",
+  "SphericalCodes.Reciprocal.Five",
+  "SphericalCodes.Bounds.Critical",
+  "SphericalCodes.Bounds.Profile",
+  "SphericalCodes.Capacity.Profile",
+  "SphericalCodes.Growth.Parameter",
+  "SphericalCodes.Reciprocal.StableGram",
+  "SphericalCodes.Discrepancy.Relabel",
+  "SphericalCodes.Gap.Maximum",
+  "SphericalCodes.Limit.Forward",
+  "SphericalCodes.Interval.Arrays",
+  "SphericalCodes.Capacity.Theorems",
+  "SphericalCodes.Growth.Theorems",
+  "SphericalCodes.First.Endpoint",
+  "SphericalCodes.Reciprocal.Optimal",
+  "SphericalCodes.Discrepancy.Theorem",
+  "SphericalCodes.Antipodal.Forward",
+  "SphericalCodes.Limit.Theorems",
+  "SphericalCodes.First.Passage",
+  "SphericalCodes.Reciprocal.Simplex",
+  "SphericalCodes.Limit.Gap",
+  "SphericalCodes.Antipodal.Recovery",
+  "SphericalCodes.Limit.Minimum",
+  "SphericalCodes.First.Coordinates",
+  "SphericalCodes.Reciprocal.Theorems",
+  "SphericalCodes.Interval.Gap",
+  "SphericalCodes.Antipodal.Minimum",
+  "SphericalCodes.Antipodal.Strong",
+  "SphericalCodes.Interval.Limit",
+  "SphericalCodes.First.Theorems",
+  "SphericalCodes.Reciprocal.Statements",
+  "SphericalCodes.Interval.Antipodal",
+  "SphericalCodes.Path.Statements",
+  "SphericalCodes"
+ ],
+ "pins": {
+  "lake-manifest.json": {
+   "bytes": 3531,
+   "path": "lake-manifest.json",
+   "sha256": "3a9067a68434230174ce42b0f25624a7f3ca6c2f89938926d4995cbeabc5c91d"
+  },
+  "lakefile.toml": {
+   "bytes": 504,
+   "path": "lakefile.toml",
+   "sha256": "7a1ca8659d1f0c253ca25fe44f3a48004dcb0664ab8eb7ddec4002285ede1113"
+  },
+  "lean-toolchain": {
+   "bytes": 25,
+   "path": "lean-toolchain",
+   "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "scripts/check.sh": {
+   "bytes": 1196,
+   "path": "scripts/check.sh",
+   "sha256": "8a393f36465abda6814207f004a71b66b30cc3f6cbd1613a53642a3fd2709edf"
+  },
+  "scripts/type-audit/ExternalClosure.lean": {
+   "bytes": 4440,
+   "path": "scripts/type-audit/ExternalClosure.lean",
+   "sha256": "0414a3efc87c6c0d060e87ecfe31f4c7f784c878d75e7dccfa5af62576a919df"
+  },
+  "scripts/type-audit/Inspect.lean": {
+   "bytes": 10708,
+   "path": "scripts/type-audit/Inspect.lean",
+   "sha256": "807dea977171b09f069ce21cf11a488e8d7f0dd253a54940b8ad5acc5db9ea38"
+  },
+  "scripts/type-audit/Specification.lean": {
+   "bytes": 33378,
+   "path": "scripts/type-audit/Specification.lean",
+   "sha256": "0768ff333a1c2d78c96407595679c6d482b258f599421cd816a382695393ba0f"
+  },
+  "worker-map.json": {
+   "bytes": 14158,
+   "path": "worker-map.json",
+   "sha256": "ec7633c9be6c48b1a041d1de93f5d884a7854e5c5549b0d69c1d6c78869f0f5a"
+  }
+ },
+ "root": "SphericalCodes",
+ "targets": [
+  "SphericalCodes.theorem_1_1",
+  "SphericalCodes.all_orders_no_log",
+  "SphericalCodes.theorem_1_2",
+  "SphericalCodes.theorem_1_3",
+  "SphericalCodes.corollary_1_4",
+  "SphericalCodes.theorem_3_1",
+  "SphericalCodes.proposition_3_4",
+  "SphericalCodes.proposition_3_6",
+  "SphericalCodes.stability_sharp",
+  "SphericalCodes.proposition_4_1",
+  "SphericalCodes.corollary_4_2",
+  "SphericalCodes.proposition_4_3",
+  "SphericalCodes.lemma_5_1",
+  "SphericalCodes.theorem_6_1",
+  "SphericalCodes.theorem_6_1_minimum",
+  "SphericalCodes.kernel_minimum",
+  "SphericalCodes.theorem_7_1",
+  "SphericalCodes.corollary_7_2",
+  "SphericalCodes.theorem_7_3",
+  "SphericalCodes.theorem_6_1_interval",
+  "SphericalCodes.theorem_7_1_interval",
+  "SphericalCodes.corollary_7_2_interval",
+  "SphericalCodes.theorem_7_3_interval",
+  "SphericalCodes.theorem_8_1",
+  "SphericalCodes.proposition_10_1",
+  "SphericalCodes.corollary_10_3",
+  "SphericalCodes.antipodal_absolute",
+  "SphericalCodes.proposition_11_1",
+  "SphericalCodes.unpaired_example",
+  "SphericalCodes.corollary_12_1",
+  "SphericalCodes.corollary_12_2",
+  "SphericalCodes.kappa_two",
+  "SphericalCodes.antipodal_minimum",
+  "SphericalCodes.kappa_two_interval",
+  "SphericalCodes.antipodal_minimum_interval",
+  "SphericalCodes.lemma_A_1",
+  "SphericalCodes.lemma_A_2"
+ ]
+}

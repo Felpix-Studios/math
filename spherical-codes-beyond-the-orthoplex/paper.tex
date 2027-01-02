@@ -3,6 +3,9 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm}
 \usepackage[letterpaper,margin=1.15in]{geometry}
 \usepackage[expansion=false]{microtype}
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
 \raggedbottom
 \allowdisplaybreaks[1]
@@ -31,8 +34,9 @@
 \newcommand{\capnum}{\mathcal N}
 \hypersetup{
   pdftitle={Spherical Codes Beyond the Orthoplex: Exact Bounds, Paired Limits, and a Phase Transition},
-  pdfsubject={Signed inner products of 2d+k unit vectors in dimension d},
-  pdfkeywords={spherical codes, orthoplex bound, stochastic matrices, compact operators, finite geometry}}
+  pdfsubject={Signed inner products of 2d+k unit vectors in dimension d, formalized in Lean 4},
+  pdfkeywords={spherical codes, orthoplex bound, stochastic matrices, compact operators, finite geometry, Lean},
+  pdflang={en-US}}
 \title[Spherical codes beyond the orthoplex]{Spherical Codes Beyond the Orthoplex:\\
 Exact Bounds, Paired Limits, and a Phase Transition}
 \date{}
@@ -47,7 +51,7 @@ $\rho(d,2d+2)\ge1/(d+2)$ and classify equality by pairs of
 stochastic matrices. For each fixed $N$, at least $N$ nonisometric
 codes attain the bound in a set of dimensions of relative density
 one in every infinite arithmetic progression.
-In all large dimensions the gap is $O(\sqrt{\log d}\,d^{-7/2})$.
+In all large dimensions the gap is $O(d^{-7/2})$.
 For each fixed $h\ge1$, adding either $2h-1$ or
 $2h$ points gives the same leading term $\kappa_h/d$. We express
 $\kappa_h$ as an attained minimum over three kernels and identify
@@ -61,6 +65,7 @@ $c>0$, then $\liminf d^{3/4}\rho(d,2d+k)>1/2$.
 We track the dimension occupied by the centers and
 half-differences of nearly opposite pairs. Simplex vertices and
 affine functions on a common axis give the second branch.
+The main results are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -93,12 +98,12 @@ at this value have relative natural density one in every fixed
 infinite arithmetic progression. As $d\to\infty$ through all integers,
 \begin{equation}\label{eq:all-orders}
   0\le \rho(d,2d+2)-\frac1{d+2}
-       =O\left(\frac{\sqrt{\log d}}{d^{7/2}}\right).
+       =O(d^{-7/2}).
 \end{equation}
 \end{theorem}
 
 Every equality code in the theorem consists of two centered
-simplices, dual up to sign and scale. Between them, one perfect
+simplices, polar to each other up to scaling. Between them, one perfect
 matching has product $-1+2/(d+2)$ and every other product is
 $1/(d+2)$. Theorem~\ref{thm:class} specifies the two Gram matrices
 by a single support graph. The cutoff is sufficient and may be
@@ -111,8 +116,10 @@ configuration conjectured by Ballinger et al.\
 isometry in all sufficiently large dimensions. Its largest product is
 $d^{-1}-\sqrt2\,d^{-3/2}+O(d^{-2})$
 \cite[\S3.3]{Ballinger}, \cite[(2)]{He}.
-For two extra points \eqref{eq:all-orders} gives instead
-$d^{-1}-2d^{-2}+4d^{-3}+O(\sqrt{\log d}\,d^{-7/2})$.
+For two extra points \eqref{eq:all-orders} gives
+\[
+          \rho(d,2d+2)=d^{-1}-2d^{-2}+4d^{-3}+O(d^{-7/2}).
+\]
 The agreement of the leading terms persists in pairs throughout
 the fixed-excess problem.
 
@@ -137,8 +144,13 @@ For fixed $\gamma,\Gamma>0$, uniformly for
 $\gamma\sqrt d\le k\le\Gamma d^{3/4}$, we have $\rho(d,2d+k)=\Theta_{\gamma,\Gamma}(d^{-3/4})$.
 \end{theorem}
 
-If $k/\sqrt d\to c>0$, then
-$d^{3/4}\rho(d,2d+k)\to\min\{\sqrt{c/2},1/2\}$.
+For every sequence of nonnegative integers with $k/\sqrt d\to c\ge0$,
+\[
+              d^{3/4}\rho(d,2d+k)\to\min\{\sqrt{c/2},1/2\}.
+\]
+For $c>0$ this follows directly. At $c=0$ apply the theorem to
+$k+\lfloor d^{1/4}\rfloor$ and use monotonicity and the orthoplex
+bound to squeeze the limit.
 The first branch comes from taking both signs of nearly orthogonal
 vectors. The second comes from two families in which even the most
 negative products tend to zero, before padding unused dimensions.
@@ -203,20 +215,27 @@ block Gram matrix.
 
 With two extra points we first force a perfect matching. A single
 relation then controls the entire error in the cross Gram.
-Testing an inverse just on the centers makes this error vanish.
+Testing an inverse on the centers with one extra coordinate
+makes this error vanish.
 The argument also gives a sharp stability estimate
 (Proposition~\ref{prop:stability}). The same reciprocal matrices
 describe the exact examples and approximate every code at the
-leading optimum (Section~\ref{sec:examples}). Appendix~\ref{sec:path}
-constructs them in every large order up to the error in
-\eqref{eq:all-orders}.
+leading optimum (Section~\ref{sec:examples}). Two paths of
+circulant sign matrices give approximations in every large order.
+Appendix~\ref{sec:path} controls all off-diagonal correlations.
+Appendix~\ref{sec:window} needs this control only at the offsets
+where signs change, giving \eqref{eq:all-orders}.
 
 For general excess, removing $\lceil b/2\rceil$ directions from
 $b$ unpaired labels leaves at least $h$ relations
 (Section~\ref{sec:projection}). At fixed excess we keep the full
 rank constraint through an operator limit and recover all three
 kernels in every large dimension for either parity of the excess
-(Section~\ref{sec:operators}). Section~\ref{sec:strict} identifies
+(Section~\ref{sec:operators}). A deterministic recovery also
+expresses $\kappa_h$ as an infimum over finite tables.
+Section~\ref{sec:finite-compress} proves the paired limits using
+only finite matrices.
+Section~\ref{sec:strict} identifies
 finite equality inside the first limiting problem. At two extra
 points the trace of the limiting center block gives a sharp
 second-order bound under strong convergence
@@ -227,7 +246,8 @@ argument reaches (Sections~\ref{sec:moments} and~\ref{sec:centers}).
 A weighted rank bound and two constructions complete the transition
 in Sections~\ref{sec:rank} and~\ref{sec:upper}. Section~\ref{sec:capacity}
 translates the results into bounds on cardinality at a prescribed
-inner product.
+inner product and compares the signed and antipodal minima.
+Section~\ref{sec:verification} describes the formal verification.
 
 \section{From Gram matrices to pairs}\label{sec:pairs}
 
@@ -406,7 +426,7 @@ labels.
 
 \section{Rigidity with two extra points}\label{sec:rigidity}
 
-Throughout this section $m=d+1$, $s=1/(m+1)$ and
+Throughout this section $m=d+1$. Our reference ceiling is $s=1/(m+1)$ and
 $\omega=1-s=ms$. We write $m_0$ for the number of pairs before
 a perfect matching has been established. A
 \emph{stochastic pair} of order $m$ consists of two symmetric
@@ -435,6 +455,9 @@ for a stochastic pair. Conversely, every stochastic pair gives
 such a code with largest product $s$ in dimension $m-1$, at every
 order where a pair exists. The support of $C_+$ determines both
 matrices, so there are only finitely many such Grams at each order.
+In fact if each edge is assigned one of the two signs, at most
+one stochastic pair is supported on the assigned signs. Unused
+edges may be assigned either sign.
 \end{theorem}
 
 We assume the hypotheses of the forward implication through the
@@ -442,11 +465,13 @@ proof of necessity. In particular the bound $s$ need not be
 attained a priori.
 
 \subsection{A sharper row bound}
-At this ceiling the normalization of the largest entry in a row
-gives a useful refinement of Corollary~\ref{cor:bounded}.
+Normalizing the largest entry in each row refines
+Corollary~\ref{cor:bounded}. To use the same matching for stability,
+in Lemma~\ref{lem:normalized} through Proposition~\ref{prop:match}
+we allow $s$ to be any positive ceiling with $(d+2)s\le1+10^{-11}$.
 
 \begin{lemma}\label{lem:normalized}
-For $n=2d+2$, $s=1/(d+2)$ and $d\ge10^6$,
+For $n=2d+2$, $0<(d+2)s\le1+10^{-11}$ and $d\ge10^6$,
 \begin{equation}\label{eq:normalized}
  \sum_i\eps_i\left(2-\frac{\eps_i}{1+s}\right)\le147 .
 \end{equation}
@@ -461,10 +486,15 @@ Lemma~\ref{lem:spectrum} gives
  \tr Z^2\ge n+(1+\lambda)^2(1+1/d)
         \ge n+9\ge nc_0^2 .
 \]
-Indeed \eqref{eq:cube} implies $\lambda\ge2$ and
-$n(c_0^2-1)=8+8/m$. Thus $\tr Q^2\ge n$ and
-$\norm{Q^2-I}_F^2\le\norm{Z^2-I}_F^2\le128$.
-For the first inequality, the scalar closest to $Z^2$ among
+Indeed \eqref{eq:cube} implies $\lambda\ge2$, and
+$s\le10^{-6}$ gives $np\le2.00001$ under the stated ceiling,
+so $n(c_0^2-1)=4np(1+p)\le9$. Thus $\tr Q^2\ge n$. Also
+\[
+ \norm{Q^2-I}_F^2\le\norm{Z^2-I}_F^2
+ \le(\Lambda^2-1)^2+(1+\Lambda)((np)^2(np+3)-4)\le128.1 .
+\]
+The second inequality is the estimate in Corollary~\ref{cor:bounded}.
+For the first, the scalar closest to $Z^2$ among
 multiples of $I$ is $(\tr Z^2)/n\ge c_0^2$, so moving from
 $I$ to $c_0^2I$ and then dividing the difference by $c_0^2$
 can only reduce its norm.
@@ -476,7 +506,7 @@ For $x_i=1-r_i\in[0,1]$ and $q_i'=(Q^2)_{ii}$,
  &\ge x_i-x_i^2/8\ge7x_i/8 .
 \end{align*}
 Sum and use \eqref{eq:collision} and $\sum(1-q_i')\le0$.
-This gives $\sum x_i\le(8/7)128$. Multiplying by $1+s$
+This gives $\sum x_i\le(8/7)\cdot128.1$. Multiplying by $1+s$
 proves \eqref{eq:normalized}, and $\eps_i\le1+s$ gives the
 last assertion.
 \end{proof}
@@ -542,8 +572,8 @@ $(t-1)/\sqrt{1+t^2/c}$ increases for $t\ge1$, giving both claims.
 \end{proof}
 
 \begin{proposition}\label{prop:match}
-There is a perfect matching with
-$1+x_i^+\cdot x_i^-<512s$ on every pair and
+For $d\ge10^6$ and $0<(d+2)s\le1+10^{-11}$ there is a perfect
+matching with $1+x_i^+\cdot x_i^-<512s$ on every pair and
 $\sum_i(1+x_i^+\cdot x_i^-)\le38$.
 \end{proposition}
 \begin{proof}
@@ -581,7 +611,8 @@ $\excess\le147/(2-512s)<76$. Each pair contributes twice.
 \end{proof}
 
 \subsection{From one relation to an exact cross Gram}
-Write $X_\pm=U\pm W$ for the two column matrices. The matching
+Return to $s=1/(m+1)$ and $\omega=1-s$. Write $X_\pm=U\pm W$
+for the two column matrices. The matching
 and the bounds on $G$ and $Z$ give
 \begin{equation}\label{eq:estimates}
  L\le19,\quad u=\max_i\norm{u_i}\le16/\sqrt d,\quad
@@ -657,76 +688,69 @@ $X_\pm\one$. This proves the last bound, also immediate for $B=0$.
 \end{proof}
 
 \begin{proof}[Proof of the Gram assertion in Theorem~\ref{thm:class}]
-On $\one^\perp$ the cross Gram and its transpose are bounded below
-in norm by $\omega-\norm{E_0}\ge\omega-\norm R\ge0.55$. This
-space has dimension $d$. Each of $X_\pm$ restricted to it therefore
-has an inverse of norm at most $2/0.55<4$. In particular $X_\pm^T$
-are bounded below by $1/4$. Applying \eqref{eq:cross} and its
-transpose to $\one$ gives
+To use the same test for equality and stability, allow a ceiling
+$\sigma\ge s$ and put $E_0=X_+^TX_-+\omega P$ as before. We
+first need only $\norm{E_0}\le\norm R<\omega$, which holds at
+$\sigma=s$ by Lemma~\ref{lem:mass}. Adjoin a final row of ones
+to each $X_\pm$, obtaining square matrices $\widehat X_\pm$. Since
 \[
-                    \norm{X_\pm\one},\ \norm{U\one}\le36B .
+       \omega I-E_0=sJ-X_+^TX_-
+          =\widehat X_+^T\diag(-I_d,s)\widehat X_- ,
 \]
-Let $N$ be the right inverse of $X_-$ with image in $\one^\perp$.
-Multiplying \eqref{eq:cross} on the right by $N$ gives
-$X_+^T=-(\omega I-E_0)N$. Multiplying also on the left by $X_-$
-gives an identity in the ambient space,
-\begin{equation}\label{eq:ambient}
- X_- X_+^T+\omega I=X_- E_0 N=-X_- L_0 X_+^T,\qquad
-                         L_0=E_0(\omega I-E_0)^{-1}.
+both factors are invertible. With $L_0=E_0(\omega I-E_0)^{-1}$
+we have $I+L_0=\omega(\omega I-E_0)^{-1}$, so
+\begin{equation}\label{eq:lifted}
+         \widehat X_-(I+L_0)\widehat X_+^T=\diag(-\omega I_d,m).
 \end{equation}
-Writing the inverse as a geometric series and bounding entries
-in absolute value gives
-\begin{align}
- \sum_{ij}|(L_0)_{ij}|
- &\le\sum_{l\ge1}\omega^{-l}\one^TR^l\one\notag\\
- &\le\frac1\omega\left(\one^TR\one+
-       \frac{\norm{R^T\one}\norm{R\one}}{\omega-\norm R}\right)
- \le100B .\label{eq:inverse}
-\end{align}
-Indeed after the first power we bound the middle $l-2$ factors
-by the operator norm. This is why \eqref{eq:mass} tracks both
-row and column sums.
+Test this identity on $(u_i,-\sigma)$. Put
+$b_{ij}^\pm=u_i\cdot x_j^\pm-\sigma$. For $i\ne j$ both
+$b_{ij}^\pm$ are nonpositive, and for $i=j$ they are equal.
+Thus $\sum_j b_{ij}^-b_{ij}^+\ge0$. Using $\omega s=ms^2$ gives
+\begin{equation}\label{eq:small-factor}
+ \omega\Delta_i\le m(\sigma^2-s^2)+
+          \sum_{j,l}|(L_0)_{jl}|\,|b_{ij}^-|\,|b_{il}^+|.
+\end{equation}
+The two small factors in each term are essential when $B$ is
+arbitrarily small.
 
-Set $M=WW^T-UU^T=-\sym(X_- X_+^T)$, where $\sym$ denotes the
-symmetric part. For $i\ne j$ both $u_i\cdot x_j^\pm$ are at most
-$s$ and their sum is $2u_i\cdot u_j$. Including the term $i=j$,
+Now take $\sigma=s$ and let $\ell_i=\sum_j|(L_0)_{ij}|$.
+Taking absolute row sums in
+$\omega L_0=E_0+E_0L_0$ gives
+$\omega\ell\le R\one+R\ell$ entrywise. Hence
+$\norm\ell\le\norm{R\one}/(\omega-\norm R)$. Summing the same
+inequality over the rows and using \eqref{eq:mass} gives
+\begin{equation}\label{eq:inverse}
+ \sum_{ij}|(L_0)_{ij}|
+ \le\frac1\omega\left(\one^TR\one+
+       \frac{\norm{R^T\one}\norm{R\one}}{\omega-\norm R}\right)
+ \le100B .
+\end{equation}
+Equivalently, expand $L_0$ in powers of $E_0/\omega$ and bound
+the sum of absolute entries of each power by
+$\omega^{-j}\one^TR^j\one$. For $j\ge2$ bound the middle $j-2$
+factors by the operator norm. Both arguments use the row and
+column sums in \eqref{eq:mass}.
+
+For each $j$ the two products $u_i\cdot x_j^\pm$ sum to
+$2u_i\cdot u_j$. For $i\ne j$ each is at most $s$, and for
+$i=j$ each equals $e_j$. Hence
 \[
  g=\max_{j,\pm}\norm{U^T x_j^\pm}
-      \le u^2+\sqrt m\,s+2\norm U u\le58/\sqrt d .
+      \le u^2+\sqrt m\,s+2\norm U u\le58/\sqrt d,\qquad
+ \max_{j,\pm}\norm{U^T x_j^\pm-s\one}\le59/\sqrt d .
 \]
-Test \eqref{eq:ambient} just on the centers. Cauchy--Schwarz
-over $i$ for each fixed $j,l$ gives
-\begin{equation}\label{eq:small-factor}
- \sum_i|u_i^T(M-\omega I)u_i|
- \le\sum_{j,l}|(L_0)_{jl}|\,
-        \norm{U^T x_j^-}\,\norm{U^T x_l^+}
- \le100g^2 B .
-\end{equation}
-The two small factors make the error small relative to $B$ even
-when $B$ is arbitrarily small.
-
-On the other hand $|u_i\cdot w_j|\le s-u_i\cdot u_j$ for $i\ne j$,
-so
-\begin{align}
- u_i^TMu_i
- &\le-e_i^2+\sum_{j\ne i}(s^2-2s u_i\cdot u_j)\notag\\
- &=ms^2-\Delta_i^2-2s u_i\cdot U\one .\label{eq:center}
-\end{align}
-For $I_+=\{i:\Delta_i>0\}$, the pairwise center bounds imply
-$\norm{\sum_{i\in I_+}u_i}\le\sqrt{L+m^2s}\le1.1\sqrt m$.
-Since $\omega s=ms^2$, summing over $I_+$ gives
+Sum \eqref{eq:small-factor} over the indices with $\Delta_i>0$
+and apply Cauchy--Schwarz over $i$ for each fixed $j,l$. Then
 \[
- \omega\sum_i\Delta_i^+
- \le\left(\frac{100\cdot58^2}{d}
-            +\frac{2\cdot1.1\cdot36}{\sqrt d}\right)B
- \le0.42B .
+       \omega\sum_i\Delta_i^+\le\frac{100\cdot59^2}{d} B\le0.35B .
 \]
-Lemma~\ref{lem:mass} now gives
-$B=2\sum\Delta_i^+-\sum\Delta_i\le(0.84/0.99+0.05)B$.
+By Lemma~\ref{lem:mass},
+$B=2\sum\Delta_i^+-\sum\Delta_i\le(0.70/0.99+0.05)B$.
 Thus $B=0$.
 
-It follows that $E_0=0$, $X_\pm\one=0$,
-$X_+^TX_-=-\omega P$ and $X_-X_+^T=-\omega I$. Set
+It follows that $E_0=0$, so $X_+^TX_-=-\omega P$.
+The blocks of \eqref{eq:lifted} give $X_\pm\one=0$ and
+$X_-X_+^T=-\omega I$. Set
 \[
               C_\pm=(\omega I+sJ-X_\pm^T X_\pm)/(2\omega).
 \]
@@ -743,26 +767,75 @@ are killed. Thus \eqref{eq:equality} is positive semidefinite of
 rank $m-1$ with unit diagonal. All distinct-label entries are at
 most $s$, and all $m(m-1)$ unmatched cross entries equal $s$.
 This also proves the lower bound in Theorem~\ref{thm:exact}.
+
+Each family spans $\R^{m-1}$ and its only relation is the sum
+of its vertices, so it is a centered simplex. The cross products
+show that $(m+1)x_j^-$ has product one with every $x_i^+$ for
+$i\ne j$ and smaller product with $x_j^+$. These are exactly
+the vertices of the polar simplex. The two signs can be interchanged.
 \end{proof}
 
 \begin{proof}[Proof of support uniqueness in Theorem~\ref{thm:class}]
-Fix the support of $C_+$. Put $M=I-2C_++2J/m$, a positive
-definite matrix with $M^{-1}=I-2C_-+2J/m$. On the convex set
-of symmetric stochastic matrices on this support with $M\succ0$,
-$\log\det M$ is strictly concave. Its second derivative in a
-nonzero symmetric direction $\Delta$ of $M$ is
-$-\norm{M^{-1/2}\Delta M^{-1/2}}_F^2$.
-At a solution of \eqref{eq:pair} the entries of $M^{-1}$ on the
-support of $C_+$ equal $2/m$ by disjointness. Thus the first
-derivative $\tr(M^{-1}\Delta)$ vanishes in every permitted
-direction, since $\Delta\one=0$. This determines $C_+$ as the
-unique maximizer and $C_-$ follows from the inverse. There are
-only finitely many supports.
+For two stochastic pairs supported on a common coloring put
+\[
+ X=I-2C_++2J/m,\qquad Y=I-2C_-+2J/m ,
+\]
+and similarly $X',Y'$ for the other pair. These are positive
+definite, with $Y=X^{-1}$ and $Y'=(X')^{-1}$. Put $T=X-X'$.
+Then $Y'TY=Y'-Y$. Since $T$ and $Y'-Y$ have disjoint supports,
+\[
+    0=\tr(T(Y'-Y))=\norm{(Y')^{1/2}T Y^{1/2}}_F^2 .
+\]
+Hence $T=0$ and both pairs agree. Taking the support of $C_+$
+for the positive edges proves the finiteness assertion.
+
+There is also a variational description. On the convex set of
+symmetric stochastic matrices $C_+$ supported on the positive
+edges with $X\succ0$, the solution uniquely maximizes $\log\det X$.
+Indeed $Y$ equals $2/m$ on those edges, so $\tr(Y\Delta)=0$
+for every allowed variation $\Delta$ of $X$, since $\Delta\one=0$.
+The second derivative is $-\norm{X^{-1/2}\Delta X^{-1/2}}_F^2$,
+strictly negative for $\Delta\ne0$.
 \end{proof}
 
-\subsection{A shorter proof for \texorpdfstring{$d\ge10^8$}{larger dimensions}}
-At the larger cutoff the normalization in Lemma~\ref{lem:normalized},
-the weights in Lemma~\ref{lem:circle} and the inverse series in
+\subsection{A test in the original dimension}
+There is a variant using only the original $d$ coordinates.
+On $\one^\perp$ the cross Gram and its transpose are bounded below
+in norm by $\omega-\norm R$ whenever this is positive. Thus the
+restrictions of $X_\pm$ to this $d$-dimensional space have inverse
+norms at most $\max_\pm\norm{X_\pm}/(\omega-\norm R)$. Write $N$
+for the right inverse of $X_-$ with image in $\one^\perp$.
+Multiplying \eqref{eq:cross} by $N$ gives $X_+^T=-(\omega I-E_0)N$
+and hence
+\begin{equation}\label{eq:ambient}
+                 X_- X_+^T+\omega I=X_- E_0 N=-X_- L_0 X_+^T .
+\end{equation}
+Set $M=WW^T-UU^T=-\sym(X_-X_+^T)$, where $\sym$ denotes the
+symmetric part. Since $|u_i\cdot w_j|\le s-u_i\cdot u_j$ for $i\ne j$,
+\begin{align}
+ u_i^TMu_i
+ &\le-e_i^2+\sum_{j\ne i}(s^2-2s u_i\cdot u_j)\notag\\
+ &=ms^2-\Delta_i^2-2s u_i\cdot U\one .\label{eq:center}
+\end{align}
+For example, at $d\ge10^6$ the inverse norms are below $2/0.55<4$.
+Applying \eqref{eq:cross} and its transpose to $\one$ gives
+$\norm{X_\pm\one},\norm{U\one}\le36B$. By \eqref{eq:ambient}
+and \eqref{eq:inverse}, Cauchy--Schwarz over $i$ gives
+$\sum_i|u_i^T(M-\omega I)u_i|\le100g^2 B$.
+Also $\norm{\sum_{\Delta_i>0}u_i}\le\sqrt{L+m^2s}\le1.1\sqrt m$.
+Summing \eqref{eq:center} over these indices gives
+\[
+ \omega\sum_i\Delta_i^+
+ \le\left(\frac{100\cdot58^2}{d}
+            +\frac{2\cdot1.1\cdot36}{\sqrt d}\right)B
+ \le0.42B ,
+\]
+again forcing $B=0$ by Lemma~\ref{lem:mass}.
+
+\smallskip
+\noindent\emph{A shorter proof for $d\ge10^8$.}
+At this cutoff the normalization in Lemma~\ref{lem:normalized},
+the weights in Lemma~\ref{lem:circle} and the inverse estimate in
 \eqref{eq:inverse} can all be omitted. We give the estimates to
 separate the basic rigidity argument from these refinements.
 
@@ -812,78 +885,85 @@ For fixed $d\ge3$, B\"or\"oczky et al.\
 $2d$ points at sufficiently small positive ceilings.
 Here we let the dimension grow and take $2d+2$ points.
 Keep $s=1/(m+1)$ as the reference value and allow a larger
-ceiling $\sigma=s+\tau$ with $d\sigma\to1$.
+ceiling $\sigma=s+\tau$. We give a finite version of stability.
+In particular it applies eventually whenever $0\le\tau=o(1/m)$.
 
 \begin{proposition}\label{prop:stability}
-Let $m=d+1\to\infty$, $0\le\tau=o(1/m)$, and suppose $2m$ unit
-vectors in $\R^d$ have all distinct-label products at most $s+\tau$.
-For all sufficiently large $m$ they admit an oriented perfect
-matching with centers of squared lengths $e_i$ satisfying
+Let $d\ge10^{15}$, $m=d+1$, $0\le\tau\le10^{-15}/m$, and suppose
+$2m$ unit vectors in $\R^d$ have distinct-label products at most
+$s+\tau$. There is an oriented perfect matching with centers of
+squared lengths $e_i$ such that, for $\Delta_i=e_i-s$ and
+$C=2\cdot10^9$,
 \begin{equation}\label{eq:stability}
- \max_i\Delta_i^+=O(\tau),\qquad
- \sum_i|\Delta_i|\le\big(\tfrac12+O(1/m)\big)m(m-1)\tau,
- \qquad \Delta_i=e_i-s,
+ \max_i\Delta_i^+\le C\tau,\qquad
+ \sum_i|\Delta_i|\le\big(\tfrac12+C/m\big)m(m-1)\tau .
 \end{equation}
-and the cross Gram satisfies
+For the same matching,
 \begin{equation}\label{eq:stable-cross}
-            \sum_{ij}|(X_+^TX_-+\omega P)_{ij}|=O(m^2\tau).
+            \sum_{ij}|(X_+^TX_-+\omega P)_{ij}|\le C m^2\tau .
 \end{equation}
-The coefficient $1/2$ in \eqref{eq:stability} is best possible.
+The limiting coefficient $1/2$ in \eqref{eq:stability} is best
+possible, even if the matching may be chosen to minimize the sum.
 \end{proposition}
 \begin{proof}
-Apply Section~\ref{sec:pairs} at ceiling $\sigma$.
-Here $\Lambda=3+o(1)$, so $\excess=O(1)$.
-The unweighted circle argument of the preceding subsection still
-gives $C_F\sqrt{\sigma}>0.03$ at $c=0.9$, since $m\sigma\to1$
-and $0.9\pi^2/8>1.05^2$. Pairing at $-0.9$ leaves $b=O(1)$
-labels. If $b>0$, the same exceptional block estimates apply
-since $b\sigma=o(1)$. They give $C_F=O(1)$, a contradiction.
-Setting aside each pair in turn gives $e_i=O(1/m)$ uniformly.
-Also $L=O(1)$ and $\norm{X_\pm}=O(1)$.
-
-Orient a relation as in \eqref{eq:relation}, retaining
-$\Delta_i=e_i-s$, $B=\sum|\Delta_i|$ and $a=\max|\Delta_i|$.
-Put $\Xi=m(m-1)\tau$, $B_0=B+\Xi$ and
-$E_0=X_+^TX_-+\omega P$. Now $(E_0)_{ii}=2\Delta_i$ and
-$(E_0)_{ij}\le\tau$ off the diagonal. Testing on $q=\one+v$
-and using $\sum_{i\ne j}q_iq_j=m(m-1)-\norm v^2$ gives
+Apply Proposition~\ref{prop:match} at ceiling $\sigma$ and orient a
+relation as in \eqref{eq:relation}. We have $e_i\le257/m$,
+$L\le19$, $B=\sum|\Delta_i|\le20$ and $a=\max|\Delta_i|\le257/m$.
+The proof of \eqref{eq:estimates} gives
+$\norm{X_\pm}\le2.01$ and $\norm W^2\le2.01$, since
+$m\sigma\le1+10^{-15}$. Put
+\[
+ \Xi=m(m-1)\tau,\qquad B_0=B+\Xi,\qquad E_0=X_+^TX_-+\omega P .
+\]
+Now $(E_0)_{ii}=2\Delta_i$ and $(E_0)_{ij}\le\tau$ off the diagonal.
+Testing on $q=\one+v$ as before and using
+$\sum_{i\ne j}q_iq_j=m(m-1)-\norm v^2$ gives
 \[
   (\omega+\tau-2a)\norm v^2+\norm{Uq}^2
-       \le 2\sum_i\Delta_i+\Xi+4\sqrt{aB}\norm v.
+         \le2\sum_i\Delta_i+\Xi+4\sqrt{aB}\norm v .
 \]
-Thus $\norm v^2=O(B_0)$ and, by completing the square,
-$\sum_i\Delta_i\ge-\Xi/2-O(B/m)$ since $a=O(1/m)$.
+The coefficient on the left exceeds $0.99$. Bounding the sum by
+$B$ gives $\norm v^2\le3B_0$. Completing the square gives
+$\sum\Delta_i\ge-\Xi/2-3aB$.
 
-The positive entries of $E_0$ sum to at most $2B+\Xi$.
-Its total sum is $\norm{U\one}^2-\norm{Wv}^2\ge-O(B_0)$,
-so $R=|E_0|$ entrywise has total sum $O(B_0)$.
-All entries are $O(1/m)$ by \eqref{eq:signed} and $e_i=O(1/m)$.
-Thus $\norm R_F^2=O(B_0/m)=o(1)$, and
-$\norm{R\one}\norm{R^T\one}\le m\norm R_F^2=O(B_0)$.
-The inverse argument \eqref{eq:ambient}--\eqref{eq:inverse}
-applies, with $\sum_{ij}|(L_0)_{ij}|=O(B_0)$.
+Let $R=|E_0|$ entrywise. The positive entries of $E_0$ sum to at
+most $2B+\Xi$. Its total sum is
+$\norm{U\one}^2-\norm{Wv}^2\ge-2.01\cdot3B_0$. Thus
+$\one^TR\one\le11B_0$, $\norm{U\one}^2\le9B_0$ and
+$\norm{W\one}^2\le7B_0$. As in Lemma~\ref{lem:mass},
+$R_{ij}\le4(\sigma+\max e_i)\le1040/m$, so
+\begin{equation}\label{eq:finite-error}
+  \norm R_F^2\le12000 B_0/m,\qquad \norm R<0.01,
+\end{equation}
+using $B_0/m\le21\cdot10^{-15}$.
 
-For a pointwise version of the center test, observe that
-$|u_i\cdot x_j^\pm|=O(1/m)$ for all $i,j$. Moreover
+To bound the inverse, write $R=2(E_0)_+-E_0$ with entrywise
+positive part. The row and column sum vectors of $(E_0)_+$ have
+norm at most $2\sqrt{aB}+\Xi/\sqrt m\le0.001\sqrt{B_0}$.
+Also $\norm{X_\pm\one}\le6\sqrt{B_0}$. Using
+$E_0\one=X_+^TX_-\one$ and its transpose gives
+$\norm{R\one},\norm{R^T\one}\le13\sqrt{B_0}$.
+Consequently the row estimate in \eqref{eq:inverse} gives
+$\sum_{ij}|(L_0)_{ij}|\le200B_0$.
+
+In \eqref{eq:small-factor} both factors $|b_{ij}^\pm|$ are
+at most $2(\sigma+\max e_i)\le517/m$ by the sum of the two
+products for $i\ne j$ and by $b_{ii}^\pm=e_i-\sigma$ otherwise. Since $m(\sigma^2-s^2)\le3\tau\le6B_0/m^2$, this gives
 \[
- X_-\one=-X_-L_0\one,\qquad X_+\one=-X_+L_0^T\one .
+ \omega\Delta_i\le(6+200\cdot517^2)B_0/m^2,\qquad
+ \Delta_i^+\le6\cdot10^7 B_0/m^2 .
 \]
-Indeed $X_-(\omega I-E_0)^{-1}X_+^T=-I$ by the right inverse
-formula. Apply it to $X_-\one$ and use its transpose for $X_+\one$.
-It follows that $|u_i\cdot U\one|=O(B_0/m)$ and, by
-\eqref{eq:ambient}, $|u_i^T(M-\omega I)u_i|=O(B_0/m^2)$.
-Using \eqref{eq:center} with $\sigma$ in place of $s$ now gives
+It follows that
 \[
- \omega e_i\le m\sigma^2-(e_i-\sigma)^2
-              -2\sigma u_i\cdot U\one+O(B_0/m^2)
-            \le\omega s+O(B_0/m^2).
+    B=2\sum_i\Delta_i^+-\sum_i\Delta_i
+       \le\Xi/2+1.3\cdot10^8 B_0/m .
 \]
-Consequently $B=2\sum\Delta_i^+-\sum\Delta_i\le\Xi/2+O(B_0/m)$.
-Absorb the term in $B/m$ to obtain both assertions, including
-when $\tau=0$. For the regular simplex and its negatives,
-$\tau=1/(m-1)-s$ and $e_i=0$ for every opposite pair. Then
-$B=ms=\Xi/2$. Every other pairing violates the first estimate
-for large $m$.
+Hence $B\le\Xi$ and $B_0\le2\Xi$. Substitution proves both estimates.
+
+For a regular simplex and its negatives take $\tau=1/(m-1)-s$.
+Opposite pairs have $e_i=0$ and give $B=ms=\Xi/2$. Any other pair
+has $e_i\ge(1-1/(m-1))/2\ge2s$, hence also contributes at least
+$s$ to $B$. As $m\tau\to0$, this proves sharpness.
 \end{proof}
 
 \section{Reciprocal matrices and exact examples}\label{sec:examples}
@@ -990,41 +1070,51 @@ following approximation uses reciprocal blocks without requiring
 the exact diagonal or the inequalities \eqref{eq:reciprocal-cap}.
 
 \begin{corollary}\label{cor:stable-gram}
-Under the hypotheses of Proposition~\ref{prop:stability}, order the
-labels by its matching. There is a symmetric $V$ with $V\one=0$
-and entries $O(1/m)$ for which, writing $H=\HH(V)$,
+Under the hypotheses of Proposition~\ref{prop:stability}, the matching
+can be chosen so that there is also a symmetric $V$ with $V\one=0$
+and $|V_{ij}|\le17600/m$ for which, writing $H=\HH(V)$,
 \[
  \left\lVert G-\omega\begin{pmatrix}
  P+H-V&-P\\-P&P+H+V
  \end{pmatrix}\right\rVert_F
-             =O\big(\min\{m^2\tau,\sqrt{m\tau}\}\big)=o(1).
+             \le219000\min\{m^2\tau,\sqrt{m\tau}\}.
 \]
+In particular the error tends to zero if $m\tau\to0$.
 \end{corollary}
 \begin{proof}
-Let $\epsilon=\norm{E_0}_F$ for the error in \eqref{eq:stable-cross}.
-Its absolute entry sum is $O(m^2\tau)$ and its entries are
-$O(1/m)$, giving both bounds for $\epsilon$.
+Use the matching just constructed. Write $\epsilon=\norm{E_0}_F$.
+By the absolute sum bound $11B_0$, \eqref{eq:finite-error} and
+$B_0\le2\Xi$,
+\[
+       \epsilon\le160\min\{m^2\tau,\sqrt{m\tau}\}.
+\]
 Write $G_\pm=X_\pm^TX_\pm$. The restrictions of $X_\pm$ to
-$\one^\perp$ have bounded inverses since $\epsilon=o(1)$.
+$\one^\perp$ have inverse norms at most $2.01/0.98<3$.
 Testing the cross Gram and its transpose on $\one/\sqrt m$
-therefore gives $\norm{X_\pm\one}/\sqrt m=O(\epsilon)$, whence
-$\norm{G_\pm-PG_\pm P}_F=O(\epsilon)$. Also
-$\norm{X_+X_-^T+\omega I}_F=O(\epsilon)$ by \eqref{eq:ambient}.
-Multiplication by $X_+^T$ and $X_-$ yields
-$\norm{G_+G_--\omega^2P}_F=O(\epsilon)$.
+gives $\norm{X_\pm\one}/\sqrt m\le3\epsilon$, hence
+$\norm{G_\pm-PG_\pm P}_F\le13\epsilon$.
+Also $\norm{X_+X_-^T+\omega I}_F\le7\epsilon$ by the first
+equality in \eqref{eq:ambient}. Multiplication by $X_+^T$ and
+$X_-$ gives $\norm{G_+G_--\omega^2P}_F\le30\epsilon$.
 
 Put $B_\pm=PG_\pm P/\omega+J/m$,
-$V=(B_--B_+)/2$ and $S=(B_++B_-)/2$. Then $V\one=0$ and
-its entries are $O(1/m)$ since $G_--G_+=-2(A+A^T)$ and
-\eqref{eq:signed} applies. We have
+$V=(B_--B_+)/2$ and $S=(B_++B_-)/2$. Then $V\one=0$.
+Since $G_--G_+=-2(A+A^T)$, \eqref{eq:signed} bounds the entries
+of $(G_--G_+)/(2\omega)$ by $2(\sigma+\max e_i)/\omega$ in
+absolute value. Centering both ways costs a factor of at most
+four, giving the stated entry bound. Further,
 \[
- S^2-V^2=\sym(B_+B_-),\qquad
-                  \norm{S^2-(I+V^2)}_F=O(\epsilon).
+     \norm{S^2-(I+V^2)}_F\le\norm{B_+B_--I}_F
+       \le(30+2.01^2\cdot13)\epsilon/\omega^2\le90\epsilon .
 \]
+Indeed $S^2-V^2=\sym(B_+B_-)$, and inserting the middle $P$ in
+$PG_+G_-P$ costs at most $\norm{G_+}\norm{G_--PG_-P}_F$.
 As $S\succeq0$ and $\sqrt{I+V^2}\succeq I$, taking square roots
-here costs at most the same Frobenius error. In their two
-eigenbases this follows from $|x-y|\le|x^2-y^2|$ for
-$x\ge0$, $y\ge1$. Substitution gives the assertion.
+costs at most the same Frobenius error. In their two eigenbases
+this follows from $|x-y|\le|x^2-y^2|$ for $x\ge0$, $y\ge1$.
+The errors in the two diagonal blocks are thus at most
+$(13+90)\epsilon$ each, and the two cross errors are $\epsilon$
+each. Adding these bounds proves the claim.
 \end{proof}
 
 \subsection{Testing a coloring}
@@ -1043,14 +1133,16 @@ A stochastic pair supported on the prescribed signs exists if and
 only if $V\one=0$. It is then $C_\pm=(2J/m-\HH(V)\pm V)/2$.
 \end{proposition}
 \begin{proof}
-The matrix $\HH(V)$ is positive semidefinite with
-$\norm{\HH(V)}_F\le\norm V_F$. Removing the diagonal of a positive
-semidefinite matrix reduces its Frobenius norm by a factor at most
-$\sqrt{1-1/m}$. Indeed the sum of the squared diagonal entries is
-at least the squared trace divided by $m$, and the trace dominates
-the Frobenius norm. Thus the map in \eqref{eq:fp} preserves the
-closed Frobenius ball of radius $R=2/(1-\sqrt{1-1/m})$, and
-every fixed point lies there.
+Write $\Phi(V)=E\circ(2J/m-H)$, $H=\HH(V)\succeq0$.
+Summing \eqref{eq:square} and using $\one^TH\one\ge0$ gives
+\[
+  \norm{\Phi(V)}_F^2\le\norm{2J/m-H}_F^2
+                       \le\norm V_F^2+4-2\tr H .
+\]
+Thus $\Phi$ preserves the closed Frobenius ball of radius four
+in every order. Indeed for $\tr H\ge2$ the norm cannot increase,
+and otherwise $\norm{\Phi(V)}_F\le2+\norm H_F\le2+\tr H<4$.
+Every fixed point satisfies $\tr H\le2$, hence lies in the ball.
 
 For $\norm X,\norm Y\le R$, the Lipschitz constant of $\HH$ in
 Frobenius norm is at most $R/\sqrt{1+R^2}<1$. To see this, use
@@ -1058,8 +1150,9 @@ eigenbases $u_i,v_j$ of $X,Y$ with eigenvalues $\lambda_i,\mu_j$.
 The $ij$ entry of $\HH(X)-\HH(Y)$ between these bases is
 $(f(\lambda_i)-f(\mu_j))u_i^Tv_j$ for $f(t)=\sqrt{1+t^2}-1$.
 Use the derivative bound for $f$ and sum the squares. Taking the
-entrywise product with $E$ cannot increase the norm. The contraction
-principle gives existence and uniqueness.
+entrywise product with $E$ cannot increase the norm. Thus on the
+ball the Lipschitz constant is at most $4/\sqrt{17}<49/50$.
+The contraction principle gives existence and uniqueness.
 
 Write $H=\HH(V)$, $a_i=H_{ii}$. Only the diagonal summand
 survives on the left of \eqref{eq:square}, so
@@ -1225,22 +1318,27 @@ $\pm1/(2\sqrt l)$. For $a=2$ the order is $42$, outside the
 prime-power divisibility criterion of Theorem~\ref{thm:exact}.
 
 \subsection{Orders without a known exact pair}
-For every large $m$, Appendix~\ref{sec:path} constructs a symmetric
-circulant $V$ satisfying Proposition~\ref{prop:reciprocal} with
+For every sufficiently large $m$, Proposition~\ref{prop:window}
+constructs a symmetric circulant $V$ satisfying
+Proposition~\ref{prop:reciprocal} with
 \[
-                 a=2/m+O(\sqrt{\log m}\,m^{-5/2}).
+                  0\le 2/m-a=O(m^{-5/2}).
 \]
-The construction varies the coloring in Proposition~\ref{prop:color}
-along a path of balanced sign swaps. A small correction at a change
-of sign of the fixed point's row sum suffices. The resulting product
-$1/(m-1+ma)$ proves \eqref{eq:all-orders}.
+Along a path of balanced sign swaps we center the column at
+each iteration. The correction needed to center it changes sign
+between the endpoints. Bounding the size of one step then gives
+a small correction somewhere on the path. The resulting product
+$1/(m-1+ma)$ proves \eqref{eq:all-orders}. In Appendix~\ref{sec:path}
+we also give a path with uniform control at every nonzero offset,
+at the cost of a factor $\sqrt{\log m}$ in the error.
 
 We can now apply Proposition~\ref{prop:stability} to every
-optimal code, with $\tau=O(\sqrt{\log m}\,m^{-7/2})$. Both
-$\sum_i |e_i-s|$ and the Frobenius error in
-Corollary~\ref{cor:stable-gram} are $O(\sqrt{\log m}\,m^{-3/2})$,
-hence $o(s)$. The argument for the fixed limits below will use
-only the leading scale $1/d$.
+optimal code, with $\tau=O(m^{-7/2})$. For one and the same
+matching, both $\sum_i|e_i-s|$ and the Frobenius error in
+Corollary~\ref{cor:stable-gram} are $O(m^{-3/2})$, hence $o(s)$.
+For example, \eqref{eq:quantitative} bounds each by
+$10^{53}/m^{3/2}$ when $\sqrt m\ge10^{120}$. The argument for
+the fixed limits below uses only the leading scale $1/d$.
 
 \section{Removing the unpaired labels}\label{sec:projection}
 
@@ -1256,23 +1354,26 @@ an estimate that allows a few large weights. Assume
 \end{equation}
 
 \begin{lemma}[Weighted projection]\label{lem:projection}
-There is an orthogonal projection $R$ onto the span of
+Suppose $0<s\le0.01$ and $bs\le0.01$. There is an orthogonal
+projection $R$ onto the span of
 $\ell=\lceil b/2\rceil$ columns of $Y$, of rank $\ell$, and
 there are weights $t_i\ge1$ such that
 \begin{align}
  (x_i^\sigma)^T(I-R)x_j^\tau&\le s t_i t_j
                     &&(i\ne j,\ \sigma,\tau=\pm1),\label{eq:projected}\\
- \norm{Rw_i}^2&=O(bs^2+e_i)=O(\delta).\label{eq:wloss}
+ \norm{Rw_i}^2&\le100(bs^2+e_i).\label{eq:wloss}
 \end{align}
-Moreover for some $v\in\operatorname{ran}R$ and $M\ge0$,
+Moreover for some $v\in\operatorname{ran}R$ and $0\le M\le10b$,
 \begin{equation}\label{eq:weights}
- t=(1+2sM)\one-2U^Tv,\qquad \norm v^2=M+sM^2=O(b).
+ t=(1+2sM)\one-2U^Tv,\qquad \norm v^2=M+sM^2\le10b.
 \end{equation}
 In particular $(I-R)U,(I-R)W$ lie in dimension $d-\ell=m-h$.
+Under \eqref{eq:conditions} the numerical hypotheses hold eventually
+and \eqref{eq:wloss} is $O(\delta)$.
 \end{lemma}
 \begin{proof}
 For $b=0$ take $R=0$, $M=0$, $v=0$ and $t=\one$. Otherwise
-$Q=Z_{EE}$ has norm at most $1+bp=1+o(1)$. Choose a positive
+$Q=Z_{EE}$ has norm at most $1+bp<1.1$. Choose a positive
 vector $z$ with $Qz\le1.1z$, for instance
 $(I-Q/1.1)^{-1}\one$. Bipartition the labels to maximize the
 total crossing weight with weights $Q_{ij}z_i z_j$. At least
@@ -1288,8 +1389,8 @@ Let $Y_0$ consist of the selected columns. Define
  R=Y_0(Y_0^TY_0)^{-1}Y_0^T.
 \]
 The geometric series gives entrywise nonnegativity of $C_0$.
-Its norm is bounded, $M=O(b)$, and $Y_0^TY_0=C_0^{-1}+sJ$
-has spectrum bounded above and away from zero. This proves the
+Its norm is at most $2.5$, so $M\le2.5b$. The spectrum of
+$Y_0^TY_0=C_0^{-1}+sJ$ lies in $[0.4,2]$. This proves the
 rank assertion and \eqref{eq:parity} gives the dimension.
 
 For a paired endpoint $x$ put
@@ -1306,8 +1407,10 @@ nonnegative and sum to $2(sM-v^Tu_i)$. Thus $t_i$ in
 \eqref{eq:weights} bounds both endpoint weights. The formula for
 $\norm v^2$ follows from the Gram of $Y_0$. Finally
 $\norm{Y_0^Tw_i}\le s\sqrt b+\norm{Y_0^Tu_i}$ by
-\eqref{eq:signed}. The uniform spectral bounds for $Y_0^TY_0$
-and $bs^2=o(\delta)$ prove \eqref{eq:wloss}.
+\eqref{eq:signed}. Thus $\norm{Rw_i}^2\le2.5\norm{Y_0^Tw_i}^2
+\le5(bs^2+2e_i)$, proving \eqref{eq:wloss}. If $s\le\delta$,
+the right side of \eqref{eq:wloss} is at most $150\delta$
+by $bs\le0.01$ and $e_i\le\delta/2$.
 \end{proof}
 
 The product form of the right side of \eqref{eq:projected} will
@@ -1356,9 +1459,11 @@ of Lemma~\ref{lem:projection}.
 Let $k\in\{2h-1,2h\}$. For codes with ceilings $s$ such that
 $ds\to c<\infty$, the three associated kernels have, after a
 common relabeling and passage to a subsequence, limits in
-operator norm and weakly in $L^2$. Every such limit is an
-admissible triple at cost $c$. In fact the center kernels $K_m$
-converge strongly in $L^2$, and for the projected blocks
+operator norm and weakly in $L^2$. For any common labeling on
+which the three operators converge in norm, the kernels converge
+weakly in $L^2$ to an admissible triple at cost $c$, without
+further extraction. The center kernels $K_m$ converge strongly
+in $L^2$, and for the projected blocks
 \begin{equation}\label{eq:trace-loss}
   \tr K_m=\tr K+\norm{A_m-A}_{L^2}^2+o(1),\qquad 0\le\tr K\le c.
 \end{equation}
@@ -1479,7 +1584,11 @@ bounds pass by weak closedness.
 
 Apply Lemma~\ref{lem:compact} to all three modified kernels. The
 original $D_m,A_m,K_m$ have the same operator limits $D,A,K$ and
-the same weak kernel limits, by Lemma~\ref{lem:clip}. The four
+the same weak kernel limits, by Lemma~\ref{lem:clip}. In fact
+along any sequence with operator norm convergence, testing on
+product functions and using the uniform Hilbert--Schmidt bounds
+gives weak convergence on all of $L^2$ by density. The modified
+kernels have the same limits, so the limits are bounded. The four
 inequalities pass by weak closedness since their scaled error
 tends to zero in $L^2$ and $ms\to c$. Using the \emph{original}
 matrices, set $T_m=I-D_m$ on all of $L^2$. This is positive
@@ -1487,27 +1596,39 @@ semidefinite, equal to the identity off the indicator space.
 Hence $T=I-D\succeq0$.
 
 \subsection{The residual rank}
-Small positive eigenvalues of $T_m$ may tend to zero. We keep
-them with its nullspace. Choose a cutoff strictly between zero
-and the positive spectrum of $T$, below one. By continuous
-functional calculus across the gap, the spectral projections
-$\Pi_m$ of $T_m$ below this cutoff converge in norm to $\Pi$,
-so eventually have the same rank $r$. The inverses $Q_m$ on
-their complementary spaces, extended by zero, converge to
-$T^\dagger$. On the indicator space $T_m=\bar W^T\bar W$
-has nullity at least $h$, hence $r\ge h$. Its small eigenvalues
-tend uniformly to zero, so $\norm{\bar W\Pi_m}\to0$ and
-$A\Pi=0$. On the same finite space,
+Small positive eigenvalues of $T_m$ may tend to zero. To avoid
+inverting them, fix $N=\ker T$ and compress $T_m$ to $N^\perp$.
+These compressions are eventually bounded below by a common positive
+constant, since $T$ is bounded below there. Their inverses $Q_m$,
+extended by zero on $N$, converge in norm to $T^\dagger$.
+Projection onto $N$ is injective on $\ker T_m$, so
+$h\le r_m:=\dim\ker T_m\le r$ by Lemma~\ref{lem:schur}.
+Positivity of the full block passes to the limit. Testing it
+on $(x,ty)$ for $y\in N$ and all real $t$ gives $A\Pi=0$.
+
+Put $L_m=T_m^\dagger$ and $X_m=I-Q_m T_m$. Then $X_m$ vanishes
+on $N^\perp$ and fixes $\ker T_m$. Its range thus has dimension
+at most $r$ and contains $\ker T_m$, which $A_m$ kills. Hence
+$\rank(A_mX_m)\le r-r_m$. Expanding with $Q_mT_mQ_m=Q_m$ and
+$A_mL_mT_m=A_m$ gives
 \[
-   K_m-A_m Q_m A_m^T
-          =\bar U^T(I-\bar W Q_m\bar W^T)\bar U .
+ K_m-A_mQ_mA_m^*
+   =(K_m-A_mL_mA_m^*)+(A_mX_m)L_m(A_mX_m)^* .
 \]
-The subtracted matrix inside the parentheses projects onto an
-$(m-r)$-dimensional subspace of an ambient space of dimension
-$m-h$. Thus the residual is positive semidefinite of rank at
-most $r-h$. Both properties pass to the operator norm limit,
-the latter by continuity of singular values. This proves
-\eqref{eq:admissible} with the full residual constraint.
+The two terms are positive semidefinite, of ranks at most
+$r_m-h$ and $r-r_m$ respectively. The first bound is precisely
+Lemma~\ref{lem:schur} on the indicator space. Positivity and
+the rank bound $r-h$ pass to the norm limit by continuity of
+singular values. This proves \eqref{eq:admissible}.
+
+Alternatively one can project off the eigenvalues of $T_m$ below
+a fixed cutoff in the gap of $T$ between zero and its positive
+spectrum, choosing the cutoff below one. These projections converge
+in norm to $\Pi$ by continuous functional calculus. For the inverse
+$Q'_m$ on the remaining space, extended by zero, the residual on
+the indicators is $\bar U^T(I-\bar WQ'_m\bar W^T)\bar U$.
+Here $\bar WQ'_m\bar W^T$ is eventually a projection of rank $m-r$
+in dimension $m-h$, giving the same bound.
 
 We next prove \eqref{eq:trace-loss}. For any admissible triple
 $K$ is trace class, since $A$ is Hilbert--Schmidt and $F$ has
@@ -1521,7 +1642,10 @@ $\tr K\le c$. Since $\tr K_m\le L=O(1)$, positivity gives
 \]
 
 Write $F_m=K_m-A_mQ_m A_m^*$. The traces of $F_m$ converge to
-$\tr F$ by the uniform rank bound. Also $Q_m-I=Q_m D_m-\Pi_m$
+$\tr F$ by the uniform rank bound. Since $Q_mT_m(I-\Pi)=I-\Pi$,
+\[
+             Q_m-I=Q_m D_m(I-\Pi)-\Pi
+\]
 has bounded Hilbert--Schmidt norm. Thus
 $A_m(Q_m-I)\to A(T^\dagger-I)$ in Hilbert--Schmidt norm.
 Indeed $(A_m-A)(Q_m-I)$ tends to zero in this norm by operator
@@ -1592,7 +1716,7 @@ To control every product after imposing this nullspace, we need
 uniform entry estimates, including a diagonal estimate obtained
 without sampling diagonal values of a kernel.
 
-Here and in Appendix~\ref{sec:path} we use two standard bounds
+Here and in the appendices we use two standard bounds
 for a real function $g$ of finitely many independent variables.
 Write $g^{(i)}$ for its value after independently resampling the
 $i$th input. For square integrable $g$ the Efron--Stein inequality gives
@@ -1711,6 +1835,197 @@ any feasible triple bounds the even upper limit from above by
 its cost. Deletion gives the reverse ordering in every dimension,
 so the two limits and the minimum coincide.
 \end{proof}
+
+\subsection{A finite formula and deterministic recovery}\label{sec:tables}
+There is a second way to recover the kernels. It uses averages on
+equal cells, so the four inequalities hold even on the diagonal
+cells. The issue is to retain the rank bound. This also gives a
+finite optimization problem for the same constant.
+
+A \emph{table} of cost $c\ge0$ consists of $t\ge h$ masses $p_i>0$
+of sum at most one and vectors $x_i^\sigma$ in dimension at most
+$t-h$, two per mass. We require
+\begin{equation}\label{eq:table}
+       \ip{x_i^\sigma}{x_j^\tau}\le
+                  c+\frac{\sigma\tau}{p_i}\one_{i=j}
+       \qquad(i,j\le t,\ \sigma,\tau=\pm1).
+\end{equation}
+These vectors need not be unit vectors. Put
+$x_i^\sigma=u_i+\sigma w_i$. On disjoint intervals of lengths
+$p_i$ the table defines step kernels with values
+\[
+  D_{ij}=\one_{i=j}/p_i-w_i\cdot w_j,\qquad
+  A_{ij}=u_i\cdot w_j,\qquad K_{ij}=u_i\cdot u_j,
+\]
+extended by zero on the unused part of the square. They are
+admissible at cost $c$. Indeed on the normalized indicators the
+Gram blocks in \eqref{eq:blocks} use the columns
+$\sqrt{p_i}u_i,\sqrt{p_i}w_i$. Apply Lemma~\ref{lem:schur} there.
+Off that space $T$ is the identity and the kernel operators vanish.
+
+\begin{proposition}[Finite tables]\label{prop:tables}
+The infimum of table costs is $\kappa_h$, even if all masses are
+required to equal $1/t$. Any table gives
+\[
+                  \rho(d,2d+2h)\le c/(d-2t)\qquad(d>2t).
+\]
+Every admissible triple of cost $c$ is the strong $L^2$ limit
+of tables of cost at most $c+o(1)$ with masses $1/m$ for every
+sufficiently large $m$. If $A=K=0$ the two vectors at each mass
+can be taken to be opposites.
+\end{proposition}
+\begin{proof}
+For the finite bound choose integers $q_i$ of sum $d+h$ with
+$q_i-1\ge(d-2t)p_i$. Start with $\lfloor(d-2t)p_i\rfloor+2$,
+whose sum is at most $d$, and distribute the surplus. For each
+$i$ take the centered coordinate vectors $z_{ia}$, $1\le a\le q_i$,
+of a separate simplex, with products
+$\ip{z_{ia}}{z_{ib}}=\one_{a=b}-1/q_i$. Use orthogonal sums
+\[
+             x_i^\sigma\oplus\sigma\sqrt{q_i/p_i}\,z_{ia}.
+\]
+The dimension is at most $t-h+\sum(q_i-1)=d$. In the products
+the simplex term cancels the diagonal correction in \eqref{eq:table},
+leaving an upper bound $c$ on distinct labels, including opposite
+signs at a single copy. Each squared norm is at least
+$(q_i-1)/p_i\ge d-2t$. Normalize to obtain the bound.
+
+For the approximation let $f_i=\sqrt m\,\one_{I_i}$ on the $m$
+equal intervals, and let $P_m$ project onto their span. The
+operators $P_m B P_m$ converge to $B$ in Hilbert--Schmidt norm
+for $B=D,A,K$, by approximation with continuous kernels.
+We keep all but $o(m)$ cells so that, for the span $S$ of the
+retained indicators and $Q$ the projection onto $S^\perp$,
+\begin{equation}\label{eq:good-rows}
+       \norm{QD}=o(1),\qquad
+       \norm{QD f_i}+\norm{QA^* f_i}=o(m^{-1/2})
+                   \quad\text{uniformly on retained cells}.
+\end{equation}
+Indeed with $I-P_m$ in place of $Q$ the sum of the squared row
+errors is $o(1)$. Discard the indices where the error exceeds
+$\eta_m/\sqrt m$, with $\eta_m\downarrow0$ sufficiently slowly.
+The discarded part of each column has norm $o(m^{-1/2})$ since
+each coefficient is $O(1/m)$ by boundedness. Also
+$\norm{Df_j}^2=O(1/m)$ on each of the $o(m)$ discarded cells,
+so by symmetry the discarded rows of $D$ have total squared
+norm $o(1)$. This proves
+\eqref{eq:good-rows}.
+
+For a retained cell put $y_i^\sigma=T^\dagger A^* f_i+\sigma f_i$.
+Then $Ty_i^\sigma=A^* f_i+\sigma T f_i$, since $A\Pi=0$.
+Before correcting the rank, use the Gram entries
+\begin{align}
+ \ip{y_i^\sigma}{Ty_j^\tau}+\ip{f_i}{Ff_j}
+ &=\sigma\tau\one_{i=j}
+   +\ip{f_i}{(K+\sigma A^*+\tau A-\sigma\tau D)f_j}
+                                                    \notag\\
+ &\le\sigma\tau\one_{i=j}+c/m .\label{eq:raw-table}
+\end{align}
+Here $F$ is the residual in \eqref{eq:admissible}. The inequality
+comes from integrating \eqref{eq:four-limit} on a cell rectangle.
+
+By \eqref{eq:good-rows}, $QTQ$ on $S^\perp$ is bounded below by
+$I/2$. Solve there for $z_i^\sigma$ such that
+$QTz_i^\sigma=QTy_i^\sigma$. Then $\norm{z_i^\sigma}=o(m^{-1/2})$
+uniformly. Replace $y_i^\sigma$ by $y_i^\sigma-z_i^\sigma$.
+The new $T$-images lie in $S$, so the correction subtracts just
+$\ip{z_i^\sigma}{Tz_j^\tau}=o(1/m)$ from each Gram entry.
+Moreover these images lie in $S\cap(\ker T)^\perp$, of dimension
+$\dim S-r$. Indeed projection onto $S$ is injective on $\ker T$
+by the lower bound on $S^\perp$. Adding the residual of rank at
+most $r-h$ gives a positive semidefinite Gram of rank at most
+$\dim S-h$.
+
+For each discarded cell use opposite unit vectors on a new
+orthogonal axis. The total rank is at most $m-h$. Multiplying all vectors
+by $\sqrt m$ now gives \eqref{eq:table} with $p_i=1/m$ and cost
+$c+o(1)$. Taking the four signed averages in \eqref{eq:raw-table}
+shows that the resulting three kernels differ from their cell
+averages by $o(1)$ uniformly on retained rectangles. They are zero
+on the other rectangles, whose total area tends to zero. This
+proves strong convergence. When $A=K=0$, the residual vanishes and
+the corrected directions are odd in $\sigma$, giving opposite pairs.
+Applying the approximation to a minimizer proves the infimum
+assertion, since every table was already admissible.
+\end{proof}
+
+For a deterministic proof of the recovery in Theorem~\ref{thm:minimum},
+take the corrected vectors \emph{before} multiplication by $\sqrt m$.
+Their Gram differs from the signed identity
+$(\sigma\tau\one_{i=j})$ by $O(1/m)$ entrywise. As in the sampling
+proof, normalization changes it by $O(m^{-1/2})$ in Frobenius norm
+and preserves the ceiling $(c+o(1))/m$ between pairs. At even excess
+use $m=d+h$. At odd excess use $m=d+h-1$ and add a single unit
+vector on a new orthogonal axis. The prescribed cutoff recovers
+exactly the given pairs, and removing the new axis leaves all three
+blocks unchanged.
+
+\subsection{Paired limits using only finite matrices}\label{sec:finite-compress}
+The recovery argument has a finite counterpart. We show directly
+that along any sequence as in Theorem~\ref{thm:minimum} with
+$ds\to c$, there are finite tables of cost arbitrarily close to
+$c$ from above. Applied at the odd lower limit, this and the
+repetition bound of Proposition~\ref{prop:tables} prove
+\eqref{eq:fixed} without taking a limit of kernels.
+
+Use the matrices $D_m,A_m,K_m$ from Section~6.1. Fix a small
+$\epsilon>0$. By Lemma~\ref{lem:clip}, $D_m,A_m^T$ differ by
+$o(1)$ in Frobenius norm from matrices $D',B'$ with entries
+bounded by $C/m$ in absolute value for a fixed $C$. We first
+find a partition of the $m$ indices into a bounded number of cells.
+Write $P_0$ for projection onto the span of the unit cell
+indicators $f_i$. Let $p_i$ be the fraction of indices in
+cell $i$. We require
+\begin{equation}\label{eq:finite-partition}
+ \norm{(I-P_0)D'}\le1/4,\qquad
+ \sum_{B\in\{D',B'\}}\norm{(I-P_0)BP_0}_F^2\le\epsilon^6 .
+\end{equation}
+For the first bound use the finite singular vector approximation
+in the proof of Lemma~\ref{lem:compact}. Refinement preserves it.
+
+If the second bound fails for a partition into $t$ cells,
+refine by quantizing all $2t$ vectors $\sqrt m\,B f_i$ to mesh
+$\epsilon^3/(2\sqrt t)$. Their entries are bounded by
+$C\sqrt{p_i}$, so the new size is bounded in terms of $t,C,\epsilon$.
+For the new projection $P_1$,
+\[
+           \sum_B\norm{(I-P_1)BP_0}_F^2\le\epsilon^6/2 .
+\]
+By orthogonality, replacing $P_0$ by $P_1$ therefore increases
+$\sum_B\norm{P_0BP_0}_F^2$ by at least $\epsilon^6/2$. This sum
+is at most $2C^2$, so the process stops with $t$ bounded
+independently of $m$.
+
+Discard cells with $p_i<\epsilon^4/t$ or with
+$\norm{(I-P_0)Bf_i}>\epsilon\sqrt{p_i}$ for either matrix.
+Their total mass is at most $2\epsilon^4$ by
+\eqref{eq:finite-partition}. Let $S$ be the span of the retained
+indicators and $Q$ the projection onto $S^\perp$. Restricting
+$D'$ to the discarded rows costs at most $\sqrt2 C\epsilon^2$
+in Frobenius norm, and restricting $Bf_i$ to the same rows costs
+at most $\sqrt2 C\epsilon^2\sqrt{p_i}$ in Euclidean norm.
+These bounds also hold for projection onto the discarded
+indicators.
+Since retained masses are bounded below for fixed $\epsilon$,
+we obtain for all large $m$
+\[
+ \norm{QD_m}\le1/2,\qquad
+ \norm{QD_m f_i}+\norm{QA_m^T f_i}\le4\epsilon\sqrt{p_i}
+                    \quad\text{on retained cells}.
+\]
+
+Now apply the correction in the proof of Proposition~\ref{prop:tables}
+to these unit indicators and the original finite blocks. In
+\eqref{eq:raw-table} the term $c/m$ is replaced by
+$(c+o(1))\sqrt{p_i p_j}$, since the common Frobenius error
+in Section~6.1 is $o(1)$ and $ms\to c$. The corrections have
+norm at most $8\epsilon\sqrt{p_i}$ and the rank is at most
+$\dim S-h$. Divide the two vectors of cell $i$ by $\sqrt{p_i}$.
+As $\norm{I-D_m}=O(1)$, this gives a table on the retained cells
+of cost $c+O(\epsilon^2)+o(1)$. First take $m$ large, then let
+$\epsilon$ tend to zero. Thus the table infimum is at most the
+odd lower limit. Repetition bounds the even upper limit by this
+infimum, and deletion proves equality throughout.
 
 \section{Equality in the limiting bound}\label{sec:strict}
 
@@ -2362,7 +2677,8 @@ growing excess we need a dimension estimate directly on the
 projected differences.
 
 \begin{proposition}\label{prop:rank}
-Under \eqref{eq:conditions}, the full nullity
+Under \eqref{eq:conditions}, for any projection and weights
+satisfying Lemma~\ref{lem:projection}, the full nullity
 $r=\dim\ker((I-R)W)$ satisfies
 \[
                    h\le r,\qquad ds\ge(1-o(1))\sqrt r .
@@ -2485,7 +2801,7 @@ $s=o(\delta)$ and $\excess=o(\delta d^{3/4})$. By
 Thus \eqref{eq:conditions} holds and Proposition~\ref{prop:rank}
 gives $ds\ge(1-o(1))\sqrt h$. This proves \eqref{eq:alternative}.
 
-For \eqref{eq:global-lower}, truncate $k$ at $\lceil\sqrt d/2\rceil$.
+For \eqref{eq:global-lower}, uniformly in $k$, truncate $k$ at $\lceil\sqrt d/2\rceil$.
 This preserves the minimum on the right and can only decrease
 the optimum on the left. Now $n\sim2d$, so a relative saving
 of $\eta>0$ on the minimum would give both \eqref{eq:threshold}
@@ -2665,10 +2981,21 @@ and one otherwise.
 \begin{proof}
 The constants are nondecreasing by deletion and tend to infinity.
 If $j$ of them are below $c$, apply \eqref{eq:fixed} at $k=2j$
-and $k=2j+1$, using the orthoplex for $j=0$. At $s=1/(d+2)$
-the one-point expansion in Section~\ref{sec:intro} gives
-$\rho(d,2d+1)<s$ eventually, while $\kappa_2>1$ rules out three
-extra labels. Theorem~\ref{thm:class} decides the remaining case.
+and $k=2j+1$, using the orthoplex for $j=0$.
+
+At $s=1/(d+2)$ the one-point expansion in Section~\ref{sec:intro}
+gives $\rho(d,2d+1)<s$ eventually. Here is a direct construction
+valid for $d\ge16$. Put $t=1/(d+3)$ and use the vectors
+\[
+       -\mathbf e_i,\qquad v_i=(1+t)\mathbf e_i-t\one
+          \quad(1\le i\le d),\qquad \one/4.
+\]
+Their norms are at least one. For $i\ne j$,
+$v_i\cdot v_j=-2t(1+t)+dt^2<0$, and
+$v_i\cdot(\one/4)=(1+t-dt)/4=t$. All remaining products
+between distinct labels are at most $t$. Normalization thus gives
+$\rho(d,2d+1)\le t<s$. Since $\kappa_2>1$ rules out three extra
+labels eventually, Theorem~\ref{thm:class} decides the remaining case.
 \end{proof}
 
 At the next scale, the two ends of the spectrum give an explicit
@@ -2678,8 +3005,19 @@ lower bound. For $c\ge0$ define
 \end{equation}
 The expression tested is strictly increasing on the indicated
 interval. We have $b(0)=1/2$, $b(c)>1/2$ for every $c>0$, and
-$b(c)\ge(c/4)^{1/3}$. Near zero,
-$b(c)=1/2+c/6+O(c^2)$ by implicit differentiation.
+$b(c)\ge(c/4)^{1/3}$. More precisely,
+\begin{equation}\label{eq:boundary-error}
+       |b(c)-1/2-c/6|\le7c^2\qquad (0\le c<1/2).
+\end{equation}
+Indeed put $u=2b(c)$ and $v=(u^3-2c)^{1/3}$. Since
+$u\ge1>(2c)^{1/3}$, minimality gives $u^4+v^4=2$.
+Thus $0\le v\le1\le u\le2$, and $u-v\le2c$ by factoring
+$u^3-v^3=2c$. For $x=u,v$ the remainders after linearization
+of $x^3$ and $x^4$ at $1$ are
+$(x+2)(x-1)^2$ and $(x^2+2x+3)(x-1)^2$. These lie in
+$[0,16c^2]$ and $[0,44c^2]$, respectively. Hence
+$|u-v-2c/3|\le16c^2/3$ and $|u+v-2|\le22c^2$.
+Adding and dividing by four proves \eqref{eq:boundary-error}.
 
 \begin{corollary}[Growing excess]\label{cor:capacity}
 If $ds\to\infty$ and $\limsup d^{3/4}s<1/2$, then
@@ -2731,32 +3069,95 @@ capacity, and $c>4\alpha^3$ for an upper bound. Apply
 \eqref{eq:boundary} at $k=\lfloor c d^{3/4}\rfloor$ in each case.
 \end{proof}
 
+\subsection{The antipodal restriction}
+Write $\rho_{\rm abs}(d,n)$ for the minimum of
+$\max_{i\ne j}|x_i\cdot x_j|$ over $n$ unit vectors in $\R^d$.
+The restriction to opposite pairs has a limit problem of its own.
+
+\begin{corollary}\label{cor:antipodal}
+For every integer $h\ge1$,
+\[
+   \lim_{d\to\infty} d\rho_{\rm abs}(d,d+h)
+     =\min\{c:\text{some }(D,0,0)\text{ is admissible at cost }c\}
+     =:a_h .
+\]
+We have $\kappa_h\le a_h$, with equality if and only if a minimizer
+in Theorem~\ref{thm:minimum} has $A=K=0$.
+\end{corollary}
+\begin{proof}
+Take both signs of the directions. The lower limit is finite by
+the orthogonal sum of $h$ regular simplices used above. Along a
+subsequence attaining the lower limit, all pairs are opposite and
+products between pairs tend to zero in absolute value. Thus the
+pairing in Theorem~\ref{thm:minimum} has zero centers and produces
+a triple $(D,0,0)$ at this cost. Conversely the deterministic
+recovery from Proposition~\ref{prop:tables} preserves opposite pairs
+when $A=K=0$. Choosing one representative of each pair bounds the
+upper limit by the cost of every restricted triple. This proves
+attainment and the limit. The comparison follows by inclusion.
+\end{proof}
+
+For three and four extra points, partition the interval into
+three equal parts and take $D=3/2$ on their squares and $-3/2$
+elsewhere, with $K=A=0$. Its nonzero eigenvalues are $1,1,-1/2$,
+giving the antipodal upper bound of \cite[Corollary~17(a)]{BC}.
+Thus $\sqrt2<\kappa_2\le a_2\le3/2$.
+
 \subsection*{Open questions}
 Does every sufficiently large order admit a stochastic pair?
 Equivalently, does the bound in Theorem~\ref{thm:exact} eventually
 hold with equality in every dimension? How far can the dimension
 cutoff for the lower bound be reduced?
 
-For three and four extra points, partition the interval into
-three equal parts and take $D=3/2$ on their squares and $-3/2$
-elsewhere, with $K=A=0$. Its nonzero eigenvalues are $1,1,-1/2$,
-giving the antipodal upper bound of \cite[Corollary~17(a)]{BC}.
-Thus $\sqrt2<\kappa_2\le3/2$. Does $\kappa_2=3/2$? More generally,
-can the minimum always be achieved with $K=A=0$? This would
-identify the leading constants with the antipodal ones. Indeed
-recovery in that case uses zero centers, and a sequence of
-antipodal codes gives zero centers in the limit. Individual values
-for $h\ge2$ remain undetermined here.
+Does $\kappa_2=3/2$? More generally, can the minimum always be
+achieved with $K=A=0$, so that $\kappa_h=a_h$? Individual values of
+$\kappa_h$ for $h\ge2$ remain undetermined here.
 
 What replaces \eqref{eq:transition} beyond $k=o(d^{3/4})$?
 In particular, determine the sharp coefficient when
 $k/d^{3/4}$ tends to a positive constant. In the inverse problem
 what is the order of the excess at $s=1/(2d^{3/4})$ itself?
 
+\section{Formal verification}\label{sec:verification}
+
+The accompanying proof in Lean~4 uses Mathlib \cite{Lean,Mathlib}.
+The file \texttt{EndStatement.lean} defines the signed optimum
+on labeled unit vectors. The infimum is attained in positive
+dimension with at least two labels. The definitions in
+\texttt{PaperStatements.lean} import only this file. They include
+the finite matrix conditions, the four almost-everywhere
+inequalities on the unit square and the limits for the three
+projected blocks. The kernel formulation uses $(0,1]$ with
+Lebesgue measure, which gives the same $L^2$ space.
+
+The file \texttt{SphericalCodes.lean} collects the proofs. For
+Theorem~\ref{thm:exact}, \texttt{theorem\_1\_1} includes the
+estimate with $\sqrt{\log d}$ from Appendix~\ref{sec:path}, and
+\texttt{all\_orders\_no\_log} gives \eqref{eq:all-orders} by
+Appendix~\ref{sec:window}. The formalization proves both sign
+path lemmas separately. For Theorem~\ref{thm:minimum} it proves the
+sampling lemmas and uses the deterministic recovery of
+Section~\ref{sec:tables}. Its finite proof of the paired limits
+uses a variant of Section~\ref{sec:finite-compress}
+on the endpoint Grams. It also proves the prime interval estimates
+needed in Section~\ref{sec:upper}. The section index in the package
+links the results to their declarations.
+
+The command \texttt{scripts/check.sh} builds the proof from source.
+It compares the 30 public theorem types expressed using only the
+two statement files with a separate specification. Kernel replay
+at trust level zero covers all 37 exports and their supporting
+declarations. The only axioms used are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
 \appendix
 \section{A balanced path of signs for all orders}\label{sec:path}
 
-We prove the approximation in Theorem~\ref{thm:exact}.
+We first give a path with uniform bounds on the Fourier coefficients
+and all nonzero correlations. It gives
+$\rho(d,2d+2)-1/(d+2)=O(\sqrt{\log d}\,d^{-7/2})$.
+Appendix~\ref{sec:window} proves the sharper \eqref{eq:all-orders}
+by a different choice of the signs.
 In Proposition~\ref{prop:color} an exact solution requires zero
 row sums. For a circulant coloring there is only one row sum to
 control. We first force it to change sign, then bound the size
@@ -2942,7 +3343,7 @@ The change of sign proves the lemma.
 \end{proof}
 
 \subsection{Centering and normalization}
-\begin{proof}[Proof of \eqref{eq:all-orders}]
+\begin{proof}[Approximation from the uniform path]
 Use the fixed point of Lemma~\ref{lem:balance}. The common
 diagonal of $H$ is $2/m+O(\beta^2/m)$ by \eqref{eq:row-square},
 since the row sum of $H$ is $\sqrt{1+r^2}-1$. Put
@@ -2974,8 +3375,295 @@ rank $m-1$ with maximum off-diagonal entry
 \[
            \frac1{m-1+ma}=\frac1{m+1}+O(\beta/m^2).
 \]
-Since $m=d+1$, this is the required approximation.
+Since $m=d+1$, the error is $O(\sqrt{\log d}\,d^{-7/2})$.
 \end{proof}
+
+\section{An estimate without the logarithmic factor}\label{sec:window}
+
+A sign swap uses only four offsets. We will control the correlations
+at those offsets by choosing which swaps to make. This allows large
+correlations elsewhere. A second change is to impose zero row sums
+at each iteration, so that the final error enters only the entrywise
+bound in Proposition~\ref{prop:reciprocal}.
+
+\begin{proposition}\label{prop:window}
+Put $m=d+1$ and $R=\sqrt m$. If $R\ge10^{120}$, there is a
+symmetric circulant $V$ satisfying Proposition~\ref{prop:reciprocal}
+with
+\[
+              0\le 2/m-a\le 10^{46}/m^{5/2}.
+\]
+In particular
+\begin{equation}\label{eq:quantitative}
+    0\le \rho(d,2d+2)-\frac1{d+2}\le\frac{10^{47}}{(d+1)^{7/2}} .
+\end{equation}
+\end{proposition}
+
+The constants keep the estimates separate. The lower bound still
+holds for every $d\ge10^6$ by Theorem~\ref{thm:class}.
+
+\subsection{The signs we need}
+Work on $\Z/m\Z$ with counting measure. Write $[f]_{ij}=f(i-j)$,
+so $[f][g]=[f*g]$ for convolution $*$, and put
+$\norm f_{\op}=\norm{[f]}$. We use real even columns throughout.
+Thus convolution by each column is self-adjoint. In the notation of
+Appendix~\ref{sec:path},
+\[
+ X(e)=\ip e{e*e},\qquad
+ X(e')-X(e)=\ip{e'-e}{e'*e'+e'*e+e*e}.
+\]
+In fact $\ip f{g*h}$ is symmetric in all three columns.
+
+We construct a path of columns $e$ with $e(0)=0$ and $|e(i)|=1$
+for $i\ne0$. Along the path $\sum e$ is constant and
+\begin{equation}\label{eq:sign-control}
+              \left|\sum e\right|\le3,\qquad
+              \norm{e*e}_2\le10^6 R^2 .
+\end{equation}
+The initial cubic $X(e)$ is at least $10^{25}R^2$ and the final
+one at most $-10^{25}R^2$. A step $e\to e'$ changes at most four
+offsets. At each changed offset $i$ we require
+\begin{equation}\label{eq:local-control}
+       |(e*e)(i)|,\ |(e*e')(i)|,\ |(e'*e')(i)|\le10^{30}R .
+\end{equation}
+
+Group nonzero offsets by radius, the least absolute value of an
+integer representative. Put radii $2j-1,2j$ together and use a
+common sign times $(-1)^{\mathrm{radius}}$ in each group.
+Complete groups sum to zero. Only the last group can have fewer
+than four members, including the case of a single offset at radius
+$m/2$ in even order.
+
+Let $k=\lceil10^{20}R\rceil$ and let $T$ consist of all offsets of
+radius at most $2k$, including zero. We have $8k<m$ and
+$|T|\le10^{21}R$. Write $g$ for the alternating signs on
+$T\setminus\{0\}$, extended by zero. In a nonzero term
+$g(i)g(i-j)g(j)$ of $X(g)$ the representatives of $i-j$ and $j$
+sum to the representative of $i$ in the integers, since $6k<m$.
+Thus every such term is positive. Taking $k<i\le2k$
+and $1\le j\le k$ gives $k^2$ terms $g(i)g(i-j)g(j)$, so
+\begin{equation}\label{eq:patch}
+                         X(g)\ge10^{40}R^2 .
+\end{equation}
+
+\subsection{Choosing the signs outside the interval}
+Put $b=0$ on $T$ and choose independent fair signs for the groups
+outside $T$, with the same alternating rule. Let $C=b*b$.
+If $\Delta_j$ denotes the change on flipping coin $j$, the first
+inequality in \eqref{eq:resample} becomes
+\[
+                 \operatorname{Var} F\le
+                 \tfrac14\E\sum_j(\Delta_j F)^2 ,
+\]
+since resampling changes a fair sign with probability $1/2$.
+
+For $i\notin\{0,1,-1\}$ at most six summands $b(x)b(i-x)$ use
+the same coin twice. Indeed their radii differ by at most one, so
+either $i$ or $2x-i$ belongs to $\{0,1,-1\}$. Each of the three
+possible equations for $2x$ has at most two solutions. All remaining
+terms have mean zero. A flip has $\norm{\Delta_j b}_1\le8$,
+so $|\Delta_j C(i)|\le16$. Thus $\E C(i)^2\le36+64m\le100R^2$.
+At the three exceptional offsets use $|C(i)|\le m$. It follows that
+\begin{equation}\label{eq:coin-moments}
+ \E\norm C_2^2\le110R^4,\qquad
+ \E\sum_{i\in T}|C(i)|\le3m+10R|T|\le10^{23}R^2 .
+\end{equation}
+
+The cubic $X(b)$ and each linear form $\ip b u$ have mean zero
+by simultaneous reversal of the coins. In a flip $b\to b'$ the
+column $b'*b'+b'*b+b*b$ is bounded entrywise in absolute value
+by $3|C|+24$. On the flipped group $\norm{b'-b}_2^2\le16$.
+By the cubic difference identity, Cauchy--Schwarz on each group
+and disjointness,
+\[
+  \E X(b)^2\le4\E\sum_i(3|C(i)|+24)^2\le10^6R^4,\qquad
+  \E\ip b u^2\le4\norm u_2^2.
+\]
+Here the last bound uses the same argument for a linear form.
+Young's inequality gives
+$\norm{g*g}_2\le|T|^{3/2}\le R^2$. Adding the expectation
+bounds, choose one outcome with
+\[
+ \norm C_2^2+\frac{X(b)^2}{10^8}
+   +\frac{R^2}{10^{22}}\sum_{i\in T}|C(i)|
+   +\ip b{g*g}^2\le10^5R^4 .
+\]
+In particular
+\begin{equation}\label{eq:chosen}
+ \norm C_2,\ |\ip b{g*g}|\le10^3R^2,\qquad
+ |X(b)|\le10^7R^2,\qquad \sum_{i\in T}|C(i)|\le10^{28}R^2 .
+\end{equation}
+
+\subsection{Which swaps to make}
+Start at $b+g$ and reverse each of the first $k$ groups in order,
+skipping a group if it contains any $i$ with $|C(i)|>10^{29}R$.
+By \eqref{eq:chosen} at most $4R$ offsets belong to skipped groups.
+The reversals preserve the signed count.
+
+For every such column $e=b+v$, the part $v$ on $T$ satisfies
+$\norm{v*v}_2\le |T|^{3/2}\le R^2$. Since
+$\norm{b*v}_2^2=\ip C{v*v}$, expansion gives \eqref{eq:sign-control}.
+For two such columns, including either ideal endpoint $b\pm g$,
+\[
+         |(e*e')(i)|\le |C(i)|+2|T|.
+\]
+Indeed $e*e'-C=v*e'+b*(e'-b)$. This gives \eqref{eq:local-control}
+wherever a swap occurs.
+
+The cubic at $b\pm g$ is
+\[
+         X(b)\pm 3\ip Cg+3\ip b{g*g}\pm X(g).
+\]
+The last term dominates by \eqref{eq:patch} and \eqref{eq:chosen}.
+The actual endpoint differs from $b-g$ only on the skipped groups.
+The cubic difference identity and the mixed convolution bound show
+that this costs at most
+\[
+       6\sum_{i\in T}|C(i)|+12|T|\cdot4R\le10^{30}R^2 .
+\]
+This proves both required endpoint estimates.
+
+\subsection{A centered fixed point}
+Let $u(0)=0$, $u(i)=1/(m-1)$ elsewhere, and
+$Qf=f-(\sum f)u$. On columns vanishing at zero this is the
+orthogonal projection onto the subspace of sum zero. Set
+\[
+                   z=10^{45}/R^3,\qquad c=2-z .
+\]
+For each $e$ on the path seek $h$ with
+\begin{equation}\label{eq:centered-fixed}
+ w=e(c-h),\qquad r=\sum w,\qquad v=Qw,\qquad
+                         2mh=v*v-h*h ,
+\end{equation}
+where the first product is pointwise. The number $r$ measures
+the correction needed to center the column.
+
+On the closed ball $\norm h_2\le10^8$ of even columns, define
+$w,r,v$ by the first three equations. Since $\norm u_2\le2/R$,
+\[
+ \norm{v-ce}_2\le \norm h_2+c\left|\sum e\right|\norm u_2
+           \le10^9,\qquad \norm v_2\le3R.
+\]
+Young's inequality gives $\norm f_{\op}\le R\norm f_2$, and
+\[
+        \norm e_{\op}^2=\norm{e*e}_{\op}
+                 \le\norm{e*e}_1\le10^6R^3.
+\]
+Hence $\norm v_{\op},\norm{ce}_{\op},\norm h_{\op}\le m/100$.
+Writing $v*v=c^2 e*e+(v+ce)*(v-ce)$ yields
+\[
+     \norm{v*v-h*h}_2\le
+       4\cdot10^6m+(2m/100)10^9+(m/100)10^8<2m\cdot10^8 .
+\]
+Thus $h\mapsto(v*v-h*h)/(2m)$ preserves the ball. With $e$ fixed,
+$\norm{\Delta v}_2\le\norm{\Delta h}_2$, so factoring both
+differences of squares gives a contraction factor at most $1/50$.
+There is a unique fixed point in the ball.
+
+Summation gives $(\sum h)(2m+\sum h)=0$, hence $\sum h=0$ by
+the norm bound. The last equation of \eqref{eq:centered-fixed}
+and $\norm h_{\op}<m$ give
+\[
+             \HH([v]/m)=[h]/m\succeq0 .
+\]
+In particular $|h(i)|\le h(0)$. Evaluating at zero, and using
+$\norm v_2^2=\norm w_2^2-r^2/(m-1)$ and $\sum h=0$, gives
+\begin{equation}\label{eq:diag-window}
+  m(c^2-2a_0)=(c-a_0)^2+\frac{r^2}{m-1},\qquad a_0=h(0).
+\end{equation}
+Thus $0\le a_0\le c^2/2\le c$.
+
+\subsection{A small centering correction}
+We show that $|r|\le10^{44}/R$ somewhere on the path.
+First, use $r=c\sum e-\ip eh$ and \eqref{eq:centered-fixed} to get
+\[
+ 2mr+c^2X(e)
+   =2mc\sum e-\ip{e*(v+ce)}{v-ce}+\ip{e*h}h.
+\]
+The three terms on the right have absolute values at most
+$12R^2$, $10^{20}R^2$ and $10^{16}R^2$. For the middle term use
+$\norm{e*(v+ce)}_2\le 2c\norm{e*e}_2+R^2\norm{v-ce}_2$.
+Consequently $r$ starts negative and ends positive.
+
+Consider one step, using primes for the next solution and $\Delta$
+for the difference. Put $b_0=(e'-e)(c-h)$ and $t=-Q(e'\Delta h)$
+with pointwise products. Then
+\begin{equation}\label{eq:step-window}
+  2m\Delta h=(v'+v)*(Qb_0+t)-(h'+h)*\Delta h .
+\end{equation}
+Here $\norm{b_0}_1\le56$, $\norm{Qb_0}_1\le112$ and
+$\norm t_2\le\norm{\Delta h}_2$. Young's inequality on $Qb_0$
+and the operator bounds on the other terms give
+\[
+      (2m-4m/100)\norm{\Delta h}_2\le6R\cdot112,\qquad
+      \norm{\Delta h}_2\le10^4/R .
+\]
+The sum of the signs is unchanged. Therefore
+\[
+              \Delta r=-\ip{e'-e}h-\ip{e'}{\Delta h}.
+\]
+A norm estimate on the second term alone would lose a factor $R$.
+
+For a changed offset $i$, expand $v*v$ about $c^2e*e$ in
+\eqref{eq:centered-fixed}. The error there is at most
+$5R\cdot10^9$ by Cauchy--Schwarz, and $|(h*h)(i)|\le10^{16}$.
+Thus \eqref{eq:local-control} gives $|h(i)|\le10^{32}/R$.
+For the second term pair \eqref{eq:step-window} with $e'$.
+Put $W=(v'+v)*e'$. By expanding $v'+v$ about $c(e'+e)$,
+\[
+         \norm W_2\le10^{11}R^2,\qquad
+         |W(i)|\le10^{32}R\quad\text{at changed offsets}.
+\]
+Indeed $\norm{e*e'}_2^2=\ip{e*e}{e'*e'}$, and the error in
+this expansion of $W$ has norm at most $2\cdot10^9 R^2$ and
+absolute entries at most $2\cdot10^9R$.
+The term $\ip W{b_0}$ uses only the changed offsets. In the
+remaining terms use $\norm{Qb_0-b_0}_2\le112/R$ and
+$\norm{(h'+h)*e'}_2\le2\cdot10^8R^2$. We obtain
+\begin{align*}
+ 2m|\ip{e'}{\Delta h}|
+ &\le 56\cdot10^{32}R+10^{11}R^2(112+10^4)/R
+                    +2\cdot10^8R^2\cdot10^4/R\\
+ &\le 2\cdot10^{40}R .
+\end{align*}
+Together these estimates give $|\Delta r|\le10^{44}/R$.
+Take the first column for which $r\ge0$.
+
+\subsection{The diagonal and the product}
+\begin{proof}[Completion of Proposition~\ref{prop:window}]
+For this column take $V=[v]/m$, $H=[h]/m$ and $a=a_0/m$.
+Both matrices have row sums zero and $V$ has zero diagonal.
+For $i\ne0$, since $h(i)\le a_0\le c$,
+\[
+            h(i)+|v(i)|\le c+|r|/(m-1)\le2.
+\]
+Thus \eqref{eq:reciprocal-cap} holds. In \eqref{eq:diag-window}
+use $c^2\ge4-4z$, $(c-a_0)^2\le2(2-a_0)$ and
+$r^2/(m-1)\le mz$ to get
+\[
+              (2m-2)(2-a_0)\le5mz,\qquad 2-a_0\le10z.
+\]
+This gives the claimed diagonal bound. Proposition~\ref{prop:reciprocal}
+gives a code whose largest product differs from $1/(m+1)$ by
+\[
+           \frac{2-a_0}{(m-1+a_0)(m+1)}
+              \le \frac{2\cdot10^{46}}{R^7}.
+\]
+This proves \eqref{eq:quantitative} and hence \eqref{eq:all-orders}.
+\end{proof}
+
+The same signs give a small row sum in the original coloring
+equation. Let $\Phi$ be the right side of \eqref{eq:fp} for
+$E=[e]$. At the column just chosen,
+\[
+         \Phi(V)-V=[ze+ru]/m,\qquad
+         \norm{\Phi(V)-V}_F=\norm{ze+ru}_2/R\le10^{46}/R^3 .
+\]
+Since $\norm V_F\le3$, the contraction estimate of
+Proposition~\ref{prop:color} bounds the distance to its fixed point
+by $50\norm{\Phi(V)-V}_F$. Uniqueness makes that point circulant.
+Its common row sum, an eigenvalue of its difference from $V$, has
+absolute value at most $10^{48}/R^3$.
 
 \begin{thebibliography}{99}
 \bibitem{BV} C. Bachoc and F. Vallentin,
@@ -3008,6 +3696,15 @@ Linear Algebra Appl. 436 (2012), 1014--1027.
 \href{https://arxiv.org/abs/1009.5730}{arXiv:1009.5730}.
 \bibitem{He} J. He, \emph{Spherical codes with $2d+k$ points},
 \href{https://hexagonmath.org/2612.02972v1}{Hexagon 2612.02972v1} (2026).
+\bibitem{Lean} L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+Automated Deduction, CADE 28, Lecture Notes in Comput. Sci.
+12699, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library},
+Proc. 9th ACM SIGPLAN International Conference on Certified Programs
+and Proofs, 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \bibitem{Rankin} R. A. Rankin,
 \emph{The closest packing of spherical caps in $n$ dimensions},
 Proc. Glasgow Math. Assoc. 2 (1955), 139--144.

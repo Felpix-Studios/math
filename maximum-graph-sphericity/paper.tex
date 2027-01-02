@@ -2,8 +2,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[letterpaper,hmargin=1.13in,vmargin=1.06in]{geometry}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
 \raggedbottom
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -20,7 +23,10 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \date{}
 
-\hypersetup{pdftitle={Maximum sphericity of a graph on a given number of vertices}}
+\hypersetup{pdftitle={Maximum sphericity of a graph on a given number of vertices},
+  pdfsubject={Sharp bounds for graph sphericity and odd spherical codes, formalized in Lean 4},
+  pdfkeywords={graph sphericity, unit ball graphs, spherical codes, distance comparisons, Lean},
+  pdflang={en-US}}
 \title[Maximum graph sphericity]{Maximum sphericity of a graph\\ on a given number of vertices}
 \keywords{graph sphericity, unit ball graphs, spherical codes, distance comparisons}
 \begin{document}
@@ -33,7 +39,8 @@ all the distance comparisons. The lower bound for $N\equiv1\pmod4$
 requires an estimate for odd spherical codes. We prove that some two
 of any $2d+1$ unit vectors in $\R^d$ have inner product greater than
 $1/(2d+1)$. The proof compares a fourth moment with the lengths of
-the midpoints of nearly opposite pairs.
+the midpoints of nearly opposite pairs. Both theorems are formalized
+in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -79,7 +86,13 @@ Then
 \]
 \end{theorem}
 
+Equivalently, the displayed number is the least dimension in which
+every assignment of short or long to the unordered pairs of $N$ labels
+can be realized by distinct points, with all comparisons to one strict.
+Indeed the short pairs define a graph, and any representation can be
+padded with zero coordinates.
 A single vertex has sphericity zero if dimension zero is allowed.
+
 The main contribution is the upper bound for every graph. For $N\ge7$
 it is strictly below $N-2$. In Section~\ref{upper}, each pair we put
 on one axis saves one coordinate.
@@ -123,8 +136,9 @@ pairing method \cite[Lemma 2.1]{He}. We retain two
 lower bounds on the contribution of each row to a fourth moment.
 A projected dependence gives a competing estimate in terms of the same
 pair strengths. The final comparison reduces to six quadratic
-discriminants. The proof is by hand. An optional exact arithmetic
-script checks the scalar inequalities.
+discriminants. The accompanying Lean formalization includes the
+geometric arguments and all scalar comparisons. Section~\ref{verify}
+describes its scope.
 
 \section{Sharing coordinates between vertices}\label{upper}
 
@@ -159,7 +173,8 @@ conflict between them,
  \eta_{ij} R_{ij}>0,\qquad
  R_{ij}=-\sum_{b,c=0}^1 a_{ib}a_{jc}(r_{ib}+r_{jc}).
 \]
-Suppose $|F_i|\ge |C_i|$ for $h<i\le m$. Then $\sph(G)\le N-m$.
+Suppose $|F_i|\ge |C_i|$ for $h<i\le m$. Then $G$ has a strict
+representation at distinct sites in $\R^{N-m}$.
 \end{lemma}
 
 \begin{proof}
@@ -169,20 +184,23 @@ pairs. We choose vectors $d_i\in\R^S$ with
  \operatorname{sign} d_i[x]=\sigma_{p_{i0}x}\quad(x\notin F_i),
  \qquad \eta_{ij}(d_i\cdot d_j+R_{ij})>0\quad(j\in C_i).
 \end{equation}
-For the first $h$ rows take sufficiently small vectors with the required
-coordinate signs. This gives a nonempty open set of choices. We can
-also ensure that every square minor of these rows is nonzero, since
-each determinant is a nonzero polynomial. This condition is vacuous if
-there are no coordinates.
+We choose the rows in order, keeping the following interpolation
+property. Given any $r$ earlier rows and any $r$ coordinates, a
+vector supported on those coordinates can have arbitrary dot products
+with the chosen rows. Equivalently, every square minor is nonzero.
 
-Proceed in order for $i>h$. Fix the coordinates off $F_i$ with the
-required signs. The earlier rows in $C_i$, restricted to $F_i$, are
-independent by the minor condition. Thus the remaining coordinates
-allow arbitrary prescribed values for $d_i\cdot d_j$ for $j\in C_i$.
-The strict conditions again hold on a nonempty open set. Keep all
-square minors nonzero by choosing within it. Each new determinant has
-a nonzero cofactor in the new row, with the empty determinant taken as
-one. This proves \eqref{displacements}.
+For $i\le h$, sufficiently small entries of the required signs work
+by the hypothesis on $R_{ij}$. For $i>h$, first fix the entries off
+$F_i$ with the required signs. Using $|C_i|$ free coordinates, prescribe
+the dot products with the rows in $C_i$ to meet \eqref{displacements}.
+In either case the strict conditions hold on a nonempty open set.
+
+To preserve interpolation, consider $r$ old rows and $r+1$ coordinates.
+There is a nonzero vector $z$ supported there and orthogonal to these
+rows. Avoid the hyperplane $d_i\cdot z=0$ for each such choice, which
+is possible since there are finitely many. Interpolate first on the old
+rows, then add a multiple of $z$ to prescribe the last dot product.
+This also covers $r=0$. If $S$ is empty the property is vacuous.
 
 Write $d_i=u_{i0}-s_i u_{i1}$ with
 $\operatorname{sign} u_{ib}[x]=\sigma_{p_{ib}x}$ on all of $S$.
@@ -212,13 +230,13 @@ order. As they vary, $M$ fills the affine hyperplane
 \[
  a_i^\top M a_j=d_i\cdot d_j+R_{ij}.
 \]
-Indeed the variable spaces $v k_j^\top$ and $k_i v^\top$ each have
-dimension two and intersect in the line spanned by $k_i k_j^\top$.
-Both lie in the kernel of the functional on the left. With the prescribed
-strict signs of $M$ the functional can take any real value if its four
-summands have both signs. Otherwise this is a conflict and the range is
-exactly the open half-line of sign $\eta_{ij}$, as required by
-\eqref{displacements}.
+Indeed $a_i^\top k_i=a_j^\top k_j=0$. Conversely, set $w_{i0,j}=0$,
+then choose $w_{jc,i}$ to match the first row and $w_{i1,j}$ to match
+the first entry of the second row. The displayed identity forces the
+fourth entry. With the prescribed signs of $M$, the functional can take
+any real value if its four summands have both signs. Otherwise this is
+a conflict and the range is exactly the open half-line of sign
+$\eta_{ij}$, as required by \eqref{displacements}.
 
 Make these choices for every table. All tests now have nonzero leading
 terms with the correct signs. A single sufficiently small $\delta$ works
@@ -231,112 +249,115 @@ threshold to one. We used $m+|S|=N-m$ dimensions.
 \subsection{Finding the pairs}
 
 \begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
-Put $m=\lfloor(N+5)/4\rfloor$, so $N\ge4m-5$. For $N=3$, in order of
-increasing edge count use the four triples
+We show by induction on $m$ that the hypotheses of Lemma~\ref{pair}
+can be met whenever
 \[
- (0,2,4),\quad(0,1/2,3),\quad(0,3/4,3/2),\quad(0,1/4,1/2)
+                         2m\le N,\qquad 4m\le N+5 .
 \]
-on the line. For all other $N\ge2$ we have $N\ge2m$.
+The case $m=0$ is immediate. Suppose $m>0$.
 
-Remove disjoint positive triangles greedily, stopping if none remain
-or after $\min(m,N-2m)$ removals. Suppose $t$ triangles were removed.
-Write $L=N-3t$ for the number of remaining vertices and $h=m-t$.
-We have $L\ge2h$. Choose the first $h$ pairs in this residue, leaving
-its other vertices as singletons.
+If all triangles are negative, the graph is complete bipartite,
+allowing an empty part. Indeed put one vertex together with its
+nonneighbors and put its neighbors in the other part. The triangles
+through the first vertex determine every other sign. The larger part
+$A$ has at least $\lceil N/2\rceil\ge2m-2$ vertices. Take $m-1$ pairs
+there and give all their vertices coefficient $r=1$. Between any two
+of these pairs we have $\eta_{ij}=-1$ and $R_{ij}=-8$.
 
-There is nothing to do if $h=0$. If $h>0$ and a positive triangle
-remains, then $t=N-2m$, $L=2h$ and
-$h=3m-N\le\min(m,5-m)\le2$. Since $L\ge3$, it follows that $L=4$.
-Any partition of these four vertices into pairs is conflict free.
-Set their numbers $r_{ib}$ to zero.
-
-In the remaining case $h>0$ and every triangle of the residue is
-negative. It induces a complete bipartite graph, allowing an empty
-part. Indeed put one vertex together with its nonneighbors and put
-all its neighbors in the other part. The triangle using the first
-vertex determines every other sign. Denote the parts by $A,B$ with
-$|A|\ge |B|$. We have
+Take any two remaining vertices as the last pair. Put $\eta=-1$ if
+$p_{m0}\in A$ and $\eta=1$ otherwise. Set
 \[
- |A|\ge\lceil L/2\rceil\ge\lceil(4h+t-5)/2\rceil\ge 2h-2.
+                        (r_{m0},r_{m1})=(-1-\eta,-1).
 \]
-Take $h-1$ pairs in $A$ and assign $r=1$ to all their vertices.
-Choose the last pair and its numbers as follows.
-\begin{center}
-\begin{tabular}{ccc}
-\toprule
-Size of $A$ & Parts of the last pair & $(r_{h0},r_{h1})$\\
-\midrule
-$\ge 2h$ & $A,A$ & $(1,1)$\\
-$2h-1$ & $A,B$ & $(1,0)$\\
-$2h-2$ & $B,B$ & $(-2,-2)$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The supplies follow from $L\ge2h$. Against an earlier pair in $A$ the
-three rows give $(\eta_{ij},R_{ij})=(-1,-8),(-1,-2),(1,4)$ respectively.
-Two earlier pairs also give $(-1,-8)$. This verifies the first condition
-of Lemma~\ref{pair}.
+For every $j<m$ we have $\eta_{mj}=\eta$ and $a_j=(1,1)^\top$.
+The terms from $p_{m1}$ vanish in $R_{mj}$, and those from $p_{m0}$
+give $R_{mj}=2\eta$. Thus $h=m$ works.
 
-Process the removed triangles in order, making two vertices of each a
-pair and the other a singleton. When processing triangle $q$, $1\le q\le t$,
-there are $h+q-1$ earlier pairs and $L-2h+q-1$ committed singletons.
-For any external vertex, the signs of the three triangles it makes
-with the three candidate pairs multiply to $+1$. Thus each committed
-singleton is free for at least one choice. Each earlier pair can conflict
-with at most two choices, since even one of its vertices prevents one
-conflict. Also the third vertex of the current triangle is free for
-every choice. Counting only these singletons, the three choices satisfy
+If a positive triangle exists and $N=2m$, then $3\le 2m\le5$,
+so $N=4$. Any partition into two pairs is conflict free, and we
+can again take $h=m$, now with all coefficients zero.
+
+In the remaining case $N>2m$. Remove a positive triangle. The inequalities
+hold for $m-1$ and $N-3$, so choose the earlier pairs by induction.
+Write $k=m-1$ and let $\ell=N-3-2k$ be the number of remaining
+singletons. We will append one pair from the triangle and keep its
+third vertex as a singleton.
+
+For each external vertex, the signs of the three triangles it makes
+with the three candidate pairs multiply to $+1$. Hence every old
+singleton is free for at least one choice. Every old pair conflicts
+with at most two choices, since either of its vertices prevents at
+least one conflict. The new singleton is always free. Thus
 \[
- \sum_{\text{choices}} (|F|-|C|)
- \ge L-2h+q-1+3-2(h+q-1)
- =N-4m+t-q+4\ge-1 .
+ \sum_{\text{choices}} (|F_m|-|C_m|)
+ \ge \ell+3-2k=N-4m+4\ge-1 .
 \]
-At least one of the three integer differences is nonnegative. Take
-that pair. Later singletons can only enlarge its free set. Applying
-Lemma~\ref{pair} completes the construction.
+One of the three integer differences is nonnegative. Appending that
+pair preserves the earlier conditions, since no old singleton is lost.
+This finishes the induction.
+
+For $N\ge2$ take $m=\lfloor(N+5)/4\rfloor$. Lemma~\ref{pair} now
+gives the upper bound except when $N=3$, the only case in which
+$2m>N$. In this case put one vertex at zero on the line. According
+to adjacency to zero, put the other two at distances $3/4$ or $3/2$
+and $2/3$ or $4/3$, respectively, choosing the shorter distance for
+an edge. Put them on the same side precisely when adjacent to each
+other. Their distances to zero differ by less than one and sum to
+more than one.
 \end{proof}
 
 \section{From complete bipartite graphs to unit vectors}\label{lower}
 
-We give the lower bound assuming Theorem~\ref{odd}. Its consequence
-for $q$ unit vectors with pairwise products less than $1/q$ is a
-dimension of at least $\lceil q/2\rceil$. For odd $q\ge3$ this is the
-theorem, using zero padding if necessary. For even $q\ge4$ use $q-1$
-of the vectors. The cases $q=1,2$ are immediate.
+We give the lower bound assuming Theorem~\ref{odd}. A code of $q\ge1$
+unit vectors with pairwise products less than $1/q$ needs dimension
+at least $\lceil q/2\rceil$. Indeed if $q>2d$ in positive dimension $d$,
+any $2d+1$ labels contradict Theorem~\ref{odd}. Dimension zero has
+no unit vector.
 
 Here is the projection step of the complete bipartite formula
-\cite{RT}, with a proof using a quadratic form of index one.
-Call a vector with negative square timelike. In coordinates $(y,t)$
-with square $\norm y^2-t^2$, the future timelike vectors are those
-with $t>0$. A future unit time axis $f$ has square $-1$. The time
-coordinate with respect to $f$ is $-B(f,u)$ for the associated
-bilinear form $B$.
-
-\begin{lemma}\label{move}
-Suppose $B(u_i,u_j)<0$ for $i\ne j$, and some future timelike vector
-has nonpositive product with every $u_i$. Given a future unit time
-axis $f$, there exists a future unit time axis $f'$ with
+\cite{RT}, using a quadratic form of index one. The change of time
+axis works for an arbitrary family of constraints, even with weak
+off-diagonal signs. In spatial coordinates relative to any unit time
+axis $f=(0,1)$, write
 \[
- 0\le -B(f',u_i)\le\max(0,-B(f,u_i))\quad\text{for every }i.
+ B((y,t),(z,r))=\ip{y}{z}-tr
+\]
+on $E\oplus\R$, where $E$ is a real Hilbert space. A vector of
+negative square is timelike, and is future if $t>0$. A unit time
+axis is a future vector of square $-1$. The time coordinate of $u$
+relative to such an axis $f$ is $-B(f,u)$.
+
+\begin{lemma}[Change of time axis]\label{move}
+Let $(u_i)_{i\in I}$ be any family with $B(u_i,u_j)\le0$ for
+$i\ne j$. Suppose some future timelike vector has nonpositive product
+with every $u_i$. Then there is a unit time axis $f'$ with
+\[
+ 0\le -B(f',u_i)\le\max(0,-B(f,u_i))\quad(i\in I).
 \]
 \end{lemma}
 
 \begin{proof}
-In coordinates with axis $f$ write $u_i=(y_i,t_i)$. Project the origin
-in the spatial variables onto the polyhedron $v\cdot y_i\le t_i$.
-By the hypothesis it contains a point of norm less than one, so the
-projection $v$ has $\norm v<1$. With $I$ the active constraints the
-normal cone condition gives $-v=\sum_{i\in I}c_i y_i$, $c_i\ge0$.
-Indeed $-v$ has nonpositive product with every direction having
-nonpositive product with all active normals. Thus
-$\sum_{i\in I} c_i t_i=-\norm v^2$. For $j\notin I$,
+Write $u_i=(y_i,t_i)$. Dividing the given timelike vector by its
+time coordinate shows that the closed convex set
 \[
- v\cdot y_j=-\sum_{i\in I} c_i y_i\cdot y_j
- \ge -t_j\sum_{i\in I} c_i t_i=\norm v^2 t_j .
+             C=\{v\in E:\ip{v}{y_i}\le t_i\text{ for all }i\}
 \]
-Consequently $0<t_j-v\cdot y_j\le (1-\norm v^2)t_j$ at the inactive
-constraints. At the others the difference is zero. Taking
-$f'=(v,1)/\sqrt{1-\norm v^2}$ proves the claim.
+meets the open unit ball. Its point $v$ of least norm therefore has
+$\norm v<1$. For each strict constraint $\ip{v}{y_j}<t_j$, move from
+$v$ in the direction $y_j-t_jv$. The constraint at $j$ persists for
+all sufficiently small steps $\delta>0$. For every $i\ne j$ the same
+step works as soon as $1-\delta t_j\ge0$, since
+\[
+ \ip{v+\delta(y_j-t_jv)}{y_i}
+ \le (1-\delta t_j)t_i+\delta t_jt_i=t_i .
+\]
+Minimality now gives $\ip{v}{y_j-t_jv}\ge0$. Thus
+\[
+ 0<t_j-\ip{v}{y_j}\le (1-\norm v^2)t_j .
+\]
+In particular $t_j>0$. At the active constraints the difference
+is zero. Put $s=\sqrt{1-\norm v^2}$ and $f'=(v,1)/s$. Since
+$0<s\le1$, division by $s$ gives the claimed bounds.
 \end{proof}
 
 \begin{lemma}\label{projection}
@@ -359,9 +380,15 @@ There is a nontrivial dependence. Its coefficients have both signs.
 Indeed if they were nonnegative, pairing with a missing label rules
 out any zero coefficient. With all coefficients positive, absorb them
 into the vectors. Their Gram matrix then has row sums zero and strictly
-negative off-diagonal entries. Its quadratic form is a positive
-combination of all squared differences, so it has positive index
-$N-1>D+1$, impossible.
+negative off-diagonal entries. For any scalars $c_i$ we have
+\[
+ 2B\Big(\sum_i c_i v_i,\sum_i c_i v_i\Big)
+   =-\sum_{i,j}(c_i-c_j)^2B(v_i,v_j).
+\]
+Choose $c\ne0$ with $\sum_i c_i=0$ and with the first $D$ coordinates
+and the last coordinate of $\sum_i c_i v_i$ zero. This imposes at
+most $D+2<N$ linear conditions. The left side vanishes but the
+right side is positive, a contradiction.
 
 Splitting the dependence gives two positive combinations on disjoint
 supports with a common value $X$. Pairing the two expressions shows
@@ -369,19 +396,22 @@ $B(X,X)<0$. Since the square is nonnegative on $T=0$, swapping the
 two colors and negating all signed lifts if necessary gives $T(X)>0$.
 Denote the unsigned lifts in the positive color by $a_1,\ldots,a_q$
 and in the negative color by $b_1,\ldots,b_p$. Each expression for
-$X$ uses at least one $a_i$. For each $b_j$ use the expression omitting
-$-b_j$ to get $B(X,b_j)>0$.
+$X$ uses at least one $a_i$, so disjointness gives $q\ge2$. For each $b_j$
+use the expression omitting $-b_j$ to get $B(X,b_j)>0$.
 
 The matrix $H=(B(b_i,b_j))$ is positive definite. For nonzero
 nonnegative coefficients the combination $Y$ of the $b_j$ satisfies
 $T(Y)>0$ and $B(X,Y)>0$. This forces positive square, since two vectors
 of nonpositive square with positive $T$ have nonpositive product, as is
 seen by scaling both to $T=1$. For arbitrary coefficients taking
-absolute values only decreases the form. Also $H^{-1}$ is entrywise
-nonnegative with diagonal at least one. Indeed $I-H$ is entrywise
-nonnegative with largest eigenvalue less than one. Its spectral radius
-equals that eigenvalue by taking entrywise absolute values in the
-Rayleigh quotient, so the geometric series applies.
+absolute values only decreases the form.
+
+We will use the following observation again. If $H$ is positive
+definite with nonpositive off-diagonal entries and $Hc=r\ge0$
+entrywise, then $c\ge0$. Otherwise write $c=c^+-c^-$ with disjoint
+nonnegative parts. Then $(c^-)^\top r\le-(c^-)^\top Hc^-<0$.
+Here $H$ has unit diagonal, so $c\ge Hc=r$. In particular $H^{-1}$
+is entrywise nonnegative with diagonal at least one.
 
 Let $P$ be the $B$-orthogonal projection onto the span of the $b_j$.
 In its orthogonal complement put
@@ -399,8 +429,9 @@ Let $e=(0,-1,0)$, so $B(e,\cdot)=-T$ and $B(e,e)=0$. Put
  \gamma^2=\one^\top H^{-1}\one\ge p,\qquad f=(I-P)e/\gamma
 \]
 with $\gamma>0$. The coefficients of $Pe$ are $-H^{-1}\one$, whence
-$f$ has square $-1$ and $T(f)=\gamma$. In particular $B(f,Z)=B(f,X)<0$,
-so $Z$ is future for the axis $f$.
+$f$ has square $-1$ and $T(f)=\gamma$. Both $f$ and $X$ are timelike
+with positive $T$, so scaling both to $T=1$ gives
+$B(f,Z)=B(f,X)<0$. Thus $Z$ is future for the axis $f$.
 If the coefficients of $Pa_i$ sum to $\theta_i$, then
 \[
  t_i=-B(f,u_i)=(1-\theta_i)/\gamma,\qquad
@@ -421,7 +452,7 @@ $a$ labels. The spatial dimension is $D+1-p$. Normalizing gives
 \]
 \end{proof}
 
-\begin{proof}[Completion of Theorem~\ref{main} assuming Theorem~\ref{odd}]
+\begin{proof}[Lower bound in Theorem~\ref{main}]
 For $N=2,3$ distinctness gives the required lower bound one. For
 $N\ge4$ a dimension $D<a-1+\lceil b/2\rceil$ satisfies $N\ge D+3$.
 Apply Lemma~\ref{projection} to $K_{a,b}$. Either ordering has
@@ -453,15 +484,20 @@ dependence among their projected differences.
 
 \subsection{A cut and a spectral estimate}
 
-We use a weighted cut twice. For a symmetric nonnegative matrix $W$
-of zero diagonal and largest eigenvalue at most $t$, there is a cut
-such that the two principal blocks have largest eigenvalues at most
-$t/2$. Indeed choose $w>0$ with $Ww\le tw$, using positive Perron vectors
-on each connected component of the support, including singletons.
-Maximize the total weight $W_{ij}w_iw_j$ of crossing pairs. Moving one
-label shows that at most half its incident weight is on its own side.
-Conjugation by the weight diagonal gives the row sum bound $t/2$ on
-each block.
+We use a weighted cut twice. For a symmetric entrywise nonnegative
+matrix $W$ of zero diagonal with $W\preceq tI$, there is a partition
+into two sets such that both principal blocks satisfy
+$W_{SS}\preceq(t/2)I$. To see this, take $r>t$ and solve
+$(rI-W)z=\one$. The observation in the proof of Lemma~\ref{projection}
+gives $z\ge0$, and $rz=\one+Wz$ then gives $z>0$.
+
+Maximize the total weight $W_{ij}z_i z_j$ of crossing pairs.
+Moving one label shows that at most half its incident weight is
+on its own side. Thus $\sum_{j\in S}W_{ij}z_j\le rz_i/2$ for each
+$i\in S$, on either side. Conjugation by the weight diagonal gives
+a matrix with row sums at most $r/2$, so $W_{SS}\preceq (r/2)I$.
+Some partition recurs along a sequence $r\downarrow t$, proving
+the assertion.
 
 The eigenvalues of $P$ have the form
 \[
@@ -479,28 +515,29 @@ The traces of $P$ and $P^3$ give
 \[
  \sum_j u_j=d+\lambda,\qquad \sum_j u_j^3\le d+\lambda^3 .
 \]
-Here $\tr P^3\ge0$ by entrywise nonnegativity. For $u\ge-1$ the cubic
-lies above its tangent at any $v\ge1$, with excess $(u-v)^2(u+2v)$.
-Using $v=1+\lambda/d$ gives
+Here $\tr P^3\ge0$ by entrywise nonnegativity. At $w\ge1$ the cubic
+has tangent remainder $g_w(u)=(u-w)^2(u+2w)$, nonnegative for
+$u\ge-1$. Thus
+\begin{equation}\label{cubic-budget}
+ 0\le\sum_j g_w(u_j)\le
+ d+\lambda^3-3w^2(d+\lambda)+2dw^3=:B_w(\lambda).
+\end{equation}
+At the mean $w=1+\lambda/d$ this gives
 \[
- (1-1/d^2)\lambda^2-3\lambda/d-3\ge0.
+             (1-4p^2)\lambda^2-6p\lambda-3\ge0 .
 \]
-The quadratic is negative at zero and at $L$ for $1\le d\le5$, and
-is convex. Hence $d\ge6$ and $0<p\le1/12$.
+The left side is convex in $\lambda$ and negative at zero. At $L=2+p$ its value
+is $1-8p-21p^2-16p^3-4p^4$, negative for $p\ge1/10$.
+Hence $d\ge6$ and $p\le1/12$.
 
-In fact each $u_j$ is less than $a=7/4$. Otherwise let $z$ be the
-largest, so $a\le z\le\lambda$. The mean of the other $d-1$ terms is
-at least one. The cubic tangent bound gives
+To bound a single term, take a second tangent at $w=1+5p/2$.
+Now $w<a:=7/4<2\le\lambda$, so $B_w(\lambda)\le B_w(L)$ and
+$g_w$ increases on $[a,\infty)$. Substitution gives
 \[
- z^3+\frac{(d+\lambda-z)^3}{(d-1)^2}\le d+\lambda^3 .
+       g_w(a)-B_w(L)=\frac7{64}+\frac{3p}8+
+                         \frac{569p^2}{16}+49p^3>0 .
 \]
-The left side increases for $z\ge a$ since $a>1+\lambda/d$.
-At $z=a$ the difference between the two sides decreases with
-$\lambda\in[2,L]$ since $(d+\lambda-a)/(d-1)<2$. Yet at $\lambda=L$
-that difference is
-\[
- \frac{7-4p+2208p^2-1168p^3-1088p^4}{64(1-2p)^2}>0 .
-\]
+By \eqref{cubic-budget} even one $u_j\ge a$ is impossible.
 
 We now estimate a fourth moment. Set
 \[
@@ -518,17 +555,19 @@ $\alpha$ and that factor is
 \[
  \frac{1-4p-8p^2+1088p^3+704p^4}{60+128p+64p^2}>0 .
 \]
-Sum over $u_j$ and bound the cubic excess by the trace inequality.
-As $F$ is even and $F(1)=0$, we get
+Sum over $u_j$ and use \eqref{cubic-budget} with $w=v$. Since $F$
+is even, $F(1)=0$ and $dv=d+L$, we get
 \begin{align*}
  \mathcal E:=\tr F(P)
- &\le F(\lambda)+dF(v)+F'(v)(\lambda-L)
-       +\alpha\big(d+\lambda^3-dv^3-3v^2(\lambda-L)\big)\\
+ &\le F(\lambda)+dF(v)+F'(v)(\lambda-L)+\alpha B_v(\lambda)\\
  &\le F(L)+dF(v)+\alpha(d+L^3-dv^3)=:E .
 \end{align*}
-The second inequality follows by increasing $\lambda$ to $L$. Indeed
-$F'(t)\ge4t^3-12t$ for $t\ge1$, so $F'(\lambda)\ge8$ and $F'(v)\ge-8$,
-while $\lambda>v$.
+Indeed $B_v$ increases on $[2,L]$ since $v\le2$. As $A\le6$,
+$F'(v)\ge4v^3-12v\ge-8$ and
+\[
+ F(L)-F(\lambda)=(L-\lambda)(L+\lambda)(L^2+\lambda^2-A)
+                   \ge8(L-\lambda).
+\]
 
 \subsection{Counting the losses of the pairs}
 For row $i$ put $h_i=\sum_j P_{ij}^2$ and $r_i=\max_j P_{ij}^2$.
@@ -553,9 +592,9 @@ Pair two labels whenever
  P_{ij}\ge b:=17/24+33p/16>p+\sqrt{(1+2p)(1+p)/2}.
 \]
 The strict comparison follows by squaring after subtracting $p$.
-The original product is then below $-\sqrt{(1+s)/2}$.
-Two partners of the same vector would have product greater than $s$
-by resolving them parallel and perpendicular to it. The pairs are
+The original product is then at most $-t=-(1-s)(b-p)$ with
+$2t^2-1>s$. If $x$ had two partners $y,z$, expanding
+$\norm{2tx+y+z}^2\ge0$ would give $y\cdot z\ge2t^2-1>s$. The pairs are
 therefore disjoint. Let $m$ be the odd number of unpaired labels,
 $M=(n-m)/2$ the number of pairs and $c_i$ the entry of $P$ for pair $i$.
 Both its rows have maximum squared entry $c_i^2$. We measure the total
@@ -567,7 +606,12 @@ The reciprocal in this definition will also arise from a
 Cauchy--Schwarz inequality on the pair differences.
 
 \begin{lemma}\label{loss}
-With
+Let $P$ be any symmetric matrix of order $2d+1$ with entries in
+$[0,C]$ and $\tr F(P)\le E$, where $p=1/(2d)\le1/12$.
+Suppose the labels are partitioned into $M$ pairs and $m$ singletons.
+For each pair let its entry $c_i\ge b$ be a maximum in both rows,
+and suppose each singleton row has all entries below $b$. Define
+$B$ as above. With
 \[
  T=6-49.5p-109p^2,\qquad D=7/15+1.95p+5p^2,\qquad H=9/8+9p,
 \]
@@ -626,8 +670,9 @@ Indeed the principal block of $P$ on the unpaired labels has largest
 eigenvalue at most $1+mp$. Apply the weighted cut to this block and
 take any $k$ labels on the larger side.
 
-Since $M=d-k+1>0$, the $M$ pair differences become dependent on
-projection perpendicular to the span of $Y$. Orient the pairs
+The $M$ pair differences and the $k$ selected columns of $Y$ give
+$M+k=d+1$ vectors. In a nontrivial dependence some difference must
+occur, since $Y$ has independent columns. Orient the pairs
 $(a_i,b_i)$, now denoting the unit vectors themselves, and scale a
 dependence so that
 \[
@@ -652,11 +697,13 @@ Multiply by $|h|$ and use $h^\top Y^\top(x-z)=U^2$ to obtain
 \[
  U^2\le2s\norm h_1+W\norm{Y|h|}.
 \]
-Writing $h=h^+-h^-$ with disjoint nonnegative parts, we have
+The coefficients $|h_i h_j|-h_i h_j$ vanish on the diagonal and
+are nonnegative elsewhere. Consequently
 \[
- \norm{Y|h|}^2-U^2=4(Yh^+)\cdot(Yh^-)
- \le4s\norm{h^+}_1\norm{h^-}_1\le s\norm h_1^2.
+ \norm{Y|h|}^2-U^2
+ \le s\left(\norm h_1^2-\Big(\sum_i h_i\Big)^2\right)\le s\norm h_1^2.
 \]
+
 Since $\norm h_1\le\sqrt{k/\mu}\,U$, we get
 $U\le2\sqrt{2s\gamma}+W\sqrt{1+2\gamma}$, also valid at $U=0$.
 Insert this in $4X=U^2-W^2$ and complete the square to obtain
@@ -703,6 +750,31 @@ $\lfloor4r_0r_2-r_1^2\rfloor$ & 15 & 3 & 13 & 59 & 131 & 196\\
 Thus $R>0$ for every possible $m$, a contradiction. This proves
 Theorem~\ref{odd} and completes the proof of Theorem~\ref{main}.
 \hfill$\square$
+
+\section{Formal verification}\label{verify}
+
+The accompanying Lean~4 formalization uses Mathlib
+\cite{Lean,Mathlib}. In \texttt{EndStatement.lean} a representation
+is an injective map into Euclidean space, with the edge test imposed
+on distinct labels. The proofs show that the infimum over dimensions
+is attained and that both threshold conventions give the same answer.
+The odd code bound uses signed inner products and a strict conclusion.
+
+The numbered statements in \texttt{PaperStatements.lean} use only
+these definitions and Mathlib. The file \texttt{GraphSphericity.lean}
+proves Theorems~\ref{main} and~\ref{odd}, the supporting lemmas and the
+consequences for arbitrary short and long assignments and one-vertex
+extensions. The finite, strict version of Lemma~\ref{move} used for
+the biclique follows from \texttt{GS.Time.move\_hilbert}, which
+proves the full Hilbert space assertion.
+
+The check in \texttt{scripts/check.sh} builds the proof from source,
+replays the local declarations in the Lean kernel at trust level zero
+and compares the public statements with a separate specification.
+The only axioms used are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The optional script \texttt{check.py}
+checks the scalar inequalities and the six discriminants independently
+by rational arithmetic.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -756,6 +828,13 @@ coordinate space for a configuration of points}, Psychometrika
 J.~He, \emph{Spherical codes with $2d+k$ points}, preprint, 16 December 2026.
 \href{https://hexagonmath.org/2612.02972v1}{Hexagon 2612.02972v1}.
 
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+Automated Deduction, CADE 28, Lecture Notes in Comput. Sci.
+\textbf{12699}, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
 \bibitem{Lingoes}
 J.~C.~Lingoes, \emph{Some boundary conditions for a monotone analysis of
 symmetric matrices}, Psychometrika \textbf{36} (1971), 195--203.
@@ -775,6 +854,12 @@ bipartite graphs}, Discrete Comput. Geom. \textbf{6} (1991), 57--67.
 G.~L.~Maldonado, L.~Mart\'inez-Sandoval, M.~Raggi and E.~Rold\'an-Pensado,
 \emph{Disconnected graphs and extremal bounds for realizable distance orders},
 preprint, 2026. \href{https://arxiv.org/abs/2608.15853v3}{arXiv:2608.15853v3}.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library},
+Proc. 9th ACM SIGPLAN International Conference on Certified Programs
+and Proofs, 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 
 \bibitem{RT}
 RT, \emph{Sphericity of the complete bipartite graph},

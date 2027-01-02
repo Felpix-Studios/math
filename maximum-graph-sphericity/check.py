@@ -57,12 +57,23 @@ def phi1(r):
 for j in range(1, 6):
     value = ((1-1/d**2)*L**2-3*L/d-3).subs(p, Q(1, 2*j))
     require(value < 0, j)
+identical((1-4*p**2)*L**2-6*p*L-3, 1-8*p-21*p**2-16*p**3-4*p**4,
+          "small dimensions")
+w = 1+Q(5, 2)*p
+gap = (a-w)**2*(a+2*w)
+budget = d+L**3-3*w**2*(d+L)+2*d*w**3
+identical(gap-budget, Q(7, 64)+Q(3, 8)*p+Q(569, 16)*p**2+49*p**3,
+          "second cubic tangent")
+positive(gap-budget, "seven quarters by the second tangent")
+# Independent comparison by separating the largest term.
 excess = a**3+(d+L-a)**3/(d-1)**2-d-L**3
 positive(64*(1-2*p)**2*excess-2000*p**2, "seven quarters")
 positive(A-3*v*v, "monotone ratio")
 positive((alpha-a)*(a+2*v)-(3*v*v-A), "ratio at seven quarters")
 tangent = F(v) + F(x).diff(x).subs(x, v)*(x-v)
 identical(F(x)-tangent, (x-v)**2*(x*(x+2*v)+3*v**2-A), "quartic")
+identical(F(L)-F(x), (L-x)*(L+x)*(L**2+x**2-A), "quartic secant")
+identical(F(x).diff(x)+8, 4*(x-1)**2*(x+2)+2*(6-A)*x, "derivative")
 E = F(L)+d*F(v)+alpha*(d+L**3-d*v**3)
 
 # Row costs and the two endpoint comparisons.

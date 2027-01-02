@@ -1,0 +1,763 @@
+{
+ "audit": {
+  "AuditClosure.lean": {
+   "bytes": 2063,
+   "path": "scripts/audit/AuditClosure.lean",
+   "sha256": "2ea7160141b47833bf5493e25740acf29dbc1e8fefab4021bc9ce6e8db794620"
+  },
+  "ReplayLocal.lean": {
+   "bytes": 5501,
+   "path": "scripts/audit/ReplayLocal.lean",
+   "sha256": "8728e39b9004d8297f603edf765505b86a27f9aa639ca337a3086cb24053074d"
+  }
+ },
+ "external": [
+  "Init",
+  "Mathlib",
+  "Mathlib.Analysis.InnerProductSpace.PiL2",
+  "Mathlib.Analysis.Normed.Module.Basic",
+  "Mathlib.Combinatorics.SimpleGraph.Basic",
+  "Mathlib.LinearAlgebra.Matrix.DotProduct",
+  "Mathlib.Topology.Instances.Matrix"
+ ],
+ "format": "lean-kernel-1",
+ "lean": "4.33.1",
+ "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+ "modules": {
+  "EndStatement": {
+   "bytes": 2116,
+   "imports": [
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Combinatorics.SimpleGraph.Basic"
+   ],
+   "path": "EndStatement.lean",
+   "sha256": "3bf94adddc915964b6f824c43eaed507338ba353ece3e5a1586c5f46940c0843"
+  },
+  "GraphSphericity": {
+   "bytes": 2611,
+   "imports": [
+    "PaperStatements",
+    "GraphSphericity.Core.Consequences",
+    "GraphSphericity.Core.Dichotomy"
+   ],
+   "path": "GraphSphericity.lean",
+   "sha256": "0446f6f33870de6b40edf848e30cf61963ccd2b52d93fb755f2b983498175dfe"
+  },
+  "GraphSphericity.Axes.Corrections": {
+   "bytes": 1486,
+   "imports": [
+    "GraphSphericity.Axes.Tables"
+   ],
+   "path": "GraphSphericity/Axes/Corrections.lean",
+   "sha256": "40c58fdeaa49072b550d2174e6cf517287bd70ccf4d58666ee16b09b0e60a8b0"
+  },
+  "GraphSphericity.Axes.Defs": {
+   "bytes": 1661,
+   "imports": [
+    "EndStatement"
+   ],
+   "path": "GraphSphericity/Axes/Defs.lean",
+   "sha256": "0265746f61420f6aa45bf201df077b49a13dffbb3fc990b4934c46ed41ec5ce9"
+  },
+  "GraphSphericity.Axes.Displacements": {
+   "bytes": 2774,
+   "imports": [
+    "GraphSphericity.Axes.Rows",
+    "GraphSphericity.Axes.Signs"
+   ],
+   "path": "GraphSphericity/Axes/Displacements.lean",
+   "sha256": "fdf7d5a0cda3a85d65b662aa1a6b5c7a88289e47974ee7af03ac6b4e06c9fb55"
+  },
+  "GraphSphericity.Axes.Generic": {
+   "bytes": 4873,
+   "imports": [
+    "Mathlib.Topology.Instances.Matrix",
+    "Mathlib.LinearAlgebra.Matrix.DotProduct",
+    "Mathlib.Analysis.Normed.Module.Basic"
+   ],
+   "path": "GraphSphericity/Axes/Generic.lean",
+   "sha256": "4958afe41f468740adb60d8f1cbcab34b2859ff25962264e2683dcea2936e69f"
+  },
+  "GraphSphericity.Axes.Leading": {
+   "bytes": 3407,
+   "imports": [
+    "GraphSphericity.Axes.Tests"
+   ],
+   "path": "GraphSphericity/Axes/Leading.lean",
+   "sha256": "b60c9c3303b81db74e95798b962252304395d8e7d67c053c8ab318a45e9ec82f"
+  },
+  "GraphSphericity.Axes.Realize": {
+   "bytes": 3380,
+   "imports": [
+    "GraphSphericity.Axes.Corrections",
+    "GraphSphericity.Axes.Leading"
+   ],
+   "path": "GraphSphericity/Axes/Realize.lean",
+   "sha256": "9c59547fde4aa2a75a26457e2c2927f4920200285da3384894aa5cbbb9396913"
+  },
+  "GraphSphericity.Axes.Rows": {
+   "bytes": 4707,
+   "imports": [
+    "GraphSphericity.Axes.Generic"
+   ],
+   "path": "GraphSphericity/Axes/Rows.lean",
+   "sha256": "6373794d6e5ccadb979ad26fc0b26865962a7f2204126bee35ee5a4a01affd44"
+  },
+  "GraphSphericity.Axes.Signs": {
+   "bytes": 4353,
+   "imports": [
+    "GraphSphericity.Axes.Defs"
+   ],
+   "path": "GraphSphericity/Axes/Signs.lean",
+   "sha256": "de50a9e88ed4f91f53ef227d9e1004c9fb3780221977365eb1aac83c36990ea5"
+  },
+  "GraphSphericity.Axes.Sites": {
+   "bytes": 2165,
+   "imports": [
+    "GraphSphericity.Axes.Signs"
+   ],
+   "path": "GraphSphericity/Axes/Sites.lean",
+   "sha256": "c2b40875c0e4ea671328824ca1b2998f23060b532c4c10d500ec28130fde7589"
+  },
+  "GraphSphericity.Axes.Tables": {
+   "bytes": 4287,
+   "imports": [
+    "GraphSphericity.Axes.Displacements"
+   ],
+   "path": "GraphSphericity/Axes/Tables.lean",
+   "sha256": "79e2c49c9cf11b6fd5d03d6906317b3884923e61f35cf7252339b9501f4abaa5"
+  },
+  "GraphSphericity.Axes.Tests": {
+   "bytes": 2909,
+   "imports": [
+    "GraphSphericity.Axes.Sites"
+   ],
+   "path": "GraphSphericity/Axes/Tests.lean",
+   "sha256": "c4916dde21df5de52b58f7a234c237178c74eba0887c8ff9029b1bd890af03b5"
+  },
+  "GraphSphericity.Core.Consequences": {
+   "bytes": 720,
+   "imports": [
+    "GraphSphericity.Core.Maximum"
+   ],
+   "path": "GraphSphericity/Core/Consequences.lean",
+   "sha256": "48c029835c13f07434e3afa34d52c7af1662e3d5e04d90f0312a6d3b6565672c"
+  },
+  "GraphSphericity.Core.Dichotomy": {
+   "bytes": 1439,
+   "imports": [
+    "PaperStatements"
+   ],
+   "path": "GraphSphericity/Core/Dichotomy.lean",
+   "sha256": "75b3ed3abc91cb74fec2ecc4183e2357df6461c877d64b6ec88a4b31c0b0a716"
+  },
+  "GraphSphericity.Core.Dimension": {
+   "bytes": 1364,
+   "imports": [
+    "GraphSphericity.Loss.Theorems"
+   ],
+   "path": "GraphSphericity/Core/Dimension.lean",
+   "sha256": "7e977343f0db536debe9db3b9673a6d8db8a75d8b57112db85ea9bfdbcdd8fc1"
+  },
+  "GraphSphericity.Core.Lower": {
+   "bytes": 1148,
+   "imports": [
+    "GraphSphericity.Core.Dimension",
+    "GraphSphericity.Core.Strict",
+    "GraphSphericity.Lorentz.Projection",
+    "PaperStatements"
+   ],
+   "path": "GraphSphericity/Core/Lower.lean",
+   "sha256": "fdb3c06d7413c0fc0f8c4218dc3887b68121608b44220a50e7c66c717e3d13ea"
+  },
+  "GraphSphericity.Core.Maximum": {
+   "bytes": 2712,
+   "imports": [
+    "GraphSphericity.Core.Lower",
+    "GraphSphericity.Core.Upper"
+   ],
+   "path": "GraphSphericity/Core/Maximum.lean",
+   "sha256": "4c4fc2dc2447fe0d95f84958656704a0eb390eedc9dd0edf9c45f3752d159152"
+  },
+  "GraphSphericity.Core.Realize": {
+   "bytes": 2156,
+   "imports": [
+    "EndStatement",
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Core/Realize.lean",
+   "sha256": "b6e6d4eddad62d7abcd27eaaf6bec4c01ed326a790c427c68ebdd84026d3c1b6"
+  },
+  "GraphSphericity.Core.Space": {
+   "bytes": 2832,
+   "imports": [
+    "GraphSphericity.Lorentz.Combinations",
+    "GraphSphericity.Core.Realize"
+   ],
+   "path": "GraphSphericity/Core/Space.lean",
+   "sha256": "2207af99276cc1253d53e1ed6b34f8b44cbbf5bf5bfe4c382d6c493f0919a42b"
+  },
+  "GraphSphericity.Core.Strict": {
+   "bytes": 4777,
+   "imports": [
+    "EndStatement",
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Core/Strict.lean",
+   "sha256": "f6e8b0be4f386e9123406a8e21f47969aeeca9fc35c071a5f8ce0dcf6ba9c123"
+  },
+  "GraphSphericity.Core.Three": {
+   "bytes": 2036,
+   "imports": [
+    "EndStatement",
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Core/Three.lean",
+   "sha256": "b56ff75ccbfc161cea210a194844002fbe8072fef80755839ec71077123b9966"
+  },
+  "GraphSphericity.Core.Upper": {
+   "bytes": 2606,
+   "imports": [
+    "GraphSphericity.Axes.Realize",
+    "GraphSphericity.Core.Strict",
+    "GraphSphericity.Core.Three",
+    "GraphSphericity.Selection.Greedy",
+    "PaperStatements"
+   ],
+   "path": "GraphSphericity/Core/Upper.lean",
+   "sha256": "349a85c3e2797f9a430c92c2bf509202b95a19c39c7ec60ff5d90d018689cffe"
+  },
+  "GraphSphericity.Lorentz.Axis": {
+   "bytes": 2572,
+   "imports": [
+    "GraphSphericity.Lorentz.Removal"
+   ],
+   "path": "GraphSphericity/Lorentz/Axis.lean",
+   "sha256": "d5aa0f49fa56b28bfdb909d885617e855108c7bb199c248b72a4dbd7f14f10f4"
+  },
+  "GraphSphericity.Lorentz.Combinations": {
+   "bytes": 3060,
+   "imports": [
+    "GraphSphericity.Lorentz.Form"
+   ],
+   "path": "GraphSphericity/Lorentz/Combinations.lean",
+   "sha256": "93d1e70dffff67a2a8c2a6e96ca66c52654613e36884d1e06115285b6be4bad1"
+  },
+  "GraphSphericity.Lorentz.Dependence": {
+   "bytes": 4977,
+   "imports": [
+    "GraphSphericity.Lorentz.Combinations"
+   ],
+   "path": "GraphSphericity/Lorentz/Dependence.lean",
+   "sha256": "4c4fc9848fd7d6f318c328348b0f61c904e7c195a7b784b1da0db9cdd089beaf"
+  },
+  "GraphSphericity.Lorentz.Form": {
+   "bytes": 3780,
+   "imports": [
+    "EndStatement",
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Lorentz/Form.lean",
+   "sha256": "cf0644a385dd1e4c5c52e1d5e4ed01f66c88080c73bd1b465cf7da3cb5a2dc1f"
+  },
+  "GraphSphericity.Lorentz.Orientation": {
+   "bytes": 4025,
+   "imports": [
+    "GraphSphericity.Lorentz.Dependence"
+   ],
+   "path": "GraphSphericity/Lorentz/Orientation.lean",
+   "sha256": "aefc0a3cec3bd15e7a228a23eb7ea29e8b49d181908c8ee389de2fb60f38404e"
+  },
+  "GraphSphericity.Lorentz.Positive": {
+   "bytes": 3833,
+   "imports": [
+    "GraphSphericity.Lorentz.Orientation"
+   ],
+   "path": "GraphSphericity/Lorentz/Positive.lean",
+   "sha256": "aa99a43e52dc199467a5f27dc105cafe4b74830c11353f68d50a87a68d17115d"
+  },
+  "GraphSphericity.Lorentz.Projection": {
+   "bytes": 1771,
+   "imports": [
+    "GraphSphericity.Lorentz.Spatial"
+   ],
+   "path": "GraphSphericity/Lorentz/Projection.lean",
+   "sha256": "4bc15a3a6dfd666829cfe4b3ae44b4710fb43255ef37bf2f7641ebefc9ff5c20"
+  },
+  "GraphSphericity.Lorentz.Removal": {
+   "bytes": 2716,
+   "imports": [
+    "GraphSphericity.Lorentz.Positive"
+   ],
+   "path": "GraphSphericity/Lorentz/Removal.lean",
+   "sha256": "4928bac7e6c2ff5864a7a0761700707615f887d81c1c8fd16696110758c8b7f2"
+  },
+  "GraphSphericity.Lorentz.Spatial": {
+   "bytes": 2495,
+   "imports": [
+    "GraphSphericity.Lorentz.Axis",
+    "GraphSphericity.Core.Space",
+    "GraphSphericity.Time.Normalized"
+   ],
+   "path": "GraphSphericity/Lorentz/Spatial.lean",
+   "sha256": "d4e7d42e84bf082ae37d035efb7eefae424a180a1f83abf65b3da9984fced0dc"
+  },
+  "GraphSphericity.Loss.Budget": {
+   "bytes": 2827,
+   "imports": [
+    "GraphSphericity.Loss.Pair",
+    "GraphSphericity.Loss.Rows",
+    "GraphSphericity.Midpoint.Matching"
+   ],
+   "path": "GraphSphericity/Loss/Budget.lean",
+   "sha256": "92f2bcceb16203fbfc9f5267040395ed12f39415fdad8ff605ff36c08af3ebd5"
+  },
+  "GraphSphericity.Loss.Endpoints": {
+   "bytes": 2158,
+   "imports": [
+    "GraphSphericity.Loss.Scalar"
+   ],
+   "path": "GraphSphericity/Loss/Endpoints.lean",
+   "sha256": "82577747c0632a91e970aee0474009e4df6def5a4d62ab03a9985baa6bd959c3"
+  },
+  "GraphSphericity.Loss.Final": {
+   "bytes": 2962,
+   "imports": [
+    "GraphSphericity.Loss.Table"
+   ],
+   "path": "GraphSphericity/Loss/Final.lean",
+   "sha256": "1b080f583d7377cfbc750fad30655fc906524023bc4e0b973815f8e3dddd2176"
+  },
+  "GraphSphericity.Loss.Pair": {
+   "bytes": 2156,
+   "imports": [
+    "GraphSphericity.Loss.Endpoints"
+   ],
+   "path": "GraphSphericity/Loss/Pair.lean",
+   "sha256": "9c628a6c0df2d70d7d6fcddadbae6c5bec74b3b9d36f49ac4b6904cfb8930d9f"
+  },
+  "GraphSphericity.Loss.Rows": {
+   "bytes": 5126,
+   "imports": [
+    "GraphSphericity.Loss.Scalar"
+   ],
+   "path": "GraphSphericity/Loss/Rows.lean",
+   "sha256": "8ec61bf9b039bb5cafe0c32ca0eb0378217fe2aff4b224523f7a8d0416a8a295"
+  },
+  "GraphSphericity.Loss.Scalar": {
+   "bytes": 1864,
+   "imports": [
+    "GraphSphericity.Odd.Defs"
+   ],
+   "path": "GraphSphericity/Loss/Scalar.lean",
+   "sha256": "7086997b9629fd82e9d3cafd5bea4f4f51fa6bc950fcde8b463c01f3fad77fd7"
+  },
+  "GraphSphericity.Loss.Table": {
+   "bytes": 2181,
+   "imports": [
+    "GraphSphericity.Loss.Scalar"
+   ],
+   "path": "GraphSphericity/Loss/Table.lean",
+   "sha256": "3e5f3ea8f27148f1d593bc97ebf8ba8e4efc64fbd4ff0dd56ad907e65fb0deed"
+  },
+  "GraphSphericity.Loss.Theorems": {
+   "bytes": 1684,
+   "imports": [
+    "GraphSphericity.Loss.Budget",
+    "GraphSphericity.Loss.Final",
+    "GraphSphericity.Spectral.Estimate",
+    "GraphSphericity.Midpoint.Theorems"
+   ],
+   "path": "GraphSphericity/Loss/Theorems.lean",
+   "sha256": "43a35dc0290230e2d5dadb781c8dbfd2b9a13f7c905444d456b784448c3dd13e"
+  },
+  "GraphSphericity.Midpoint.Absolute": {
+   "bytes": 4260,
+   "imports": [
+    "GraphSphericity.Midpoint.Pairs"
+   ],
+   "path": "GraphSphericity/Midpoint/Absolute.lean",
+   "sha256": "d1b4dd7c098e73af421c9b49ea79708eec38a8309b78fdec463c1969bdbbaafb"
+  },
+  "GraphSphericity.Midpoint.Cut": {
+   "bytes": 5600,
+   "imports": [
+    "GraphSphericity.Midpoint.Partition",
+    "GraphSphericity.Midpoint.Scaling"
+   ],
+   "path": "GraphSphericity/Midpoint/Cut.lean",
+   "sha256": "46c33e7bd39ee4fe29e02ec90b6bed94e2e563ee831e9584cad400d8e82d1b7f"
+  },
+  "GraphSphericity.Midpoint.Extract": {
+   "bytes": 4162,
+   "imports": [
+    "GraphSphericity.Midpoint.Matching",
+    "GraphSphericity.Loss.Scalar",
+    "GraphSphericity.Spectral.Shift"
+   ],
+   "path": "GraphSphericity/Midpoint/Extract.lean",
+   "sha256": "81da592ab5bd764bdaff59f717470944303c1dc450c327d5619962aea1d3cf94"
+  },
+  "GraphSphericity.Midpoint.Matching": {
+   "bytes": 1316,
+   "imports": [
+    "GraphSphericity.Odd.Defs"
+   ],
+   "path": "GraphSphericity/Midpoint/Matching.lean",
+   "sha256": "0e7a81977a7695c0a3deba0698095251e0391142744543fdf580e19f6d2d180a"
+  },
+  "GraphSphericity.Midpoint.Orientation": {
+   "bytes": 3720,
+   "imports": [
+    "GraphSphericity.Midpoint.Matching",
+    "GraphSphericity.Midpoint.Selection"
+   ],
+   "path": "GraphSphericity/Midpoint/Orientation.lean",
+   "sha256": "617aad94fe11629d77c5d9634dbd6456cdd12f8b70a8c014b781b977a88f98fc"
+  },
+  "GraphSphericity.Midpoint.Pairs": {
+   "bytes": 2686,
+   "imports": [
+    "GraphSphericity.Midpoint.Orientation"
+   ],
+   "path": "GraphSphericity/Midpoint/Pairs.lean",
+   "sha256": "dd6795b85aa29851cb5571b02241cd8be08168c91cf595c5180d98fae8c525ed"
+  },
+  "GraphSphericity.Midpoint.Partition": {
+   "bytes": 2847,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Midpoint/Partition.lean",
+   "sha256": "c59a7ab7f6a496a4d94dd8fe2708254c49a9ce43a80d45aa2b2c1061aa0817f1"
+  },
+  "GraphSphericity.Midpoint.Scaling": {
+   "bytes": 3383,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Midpoint/Scaling.lean",
+   "sha256": "fa660865b5327915c080ddc574864e2588b4e552e4332c29107e99ea9874143a"
+  },
+  "GraphSphericity.Midpoint.Selection": {
+   "bytes": 3448,
+   "imports": [
+    "GraphSphericity.Midpoint.Cut",
+    "GraphSphericity.Spectral.Shift"
+   ],
+   "path": "GraphSphericity/Midpoint/Selection.lean",
+   "sha256": "d4eb8c08dd9d8421bacda3abc1801905993d9f0ebaefae42cd828f55097e12fe"
+  },
+  "GraphSphericity.Midpoint.Square": {
+   "bytes": 2475,
+   "imports": [
+    "GraphSphericity.Midpoint.Absolute"
+   ],
+   "path": "GraphSphericity/Midpoint/Square.lean",
+   "sha256": "0b7f862bd02cf36c41c112278edde4c280f28becfb545d9164f48113f38b6d18"
+  },
+  "GraphSphericity.Midpoint.Theorems": {
+   "bytes": 3526,
+   "imports": [
+    "GraphSphericity.Midpoint.Extract",
+    "GraphSphericity.Midpoint.Square"
+   ],
+   "path": "GraphSphericity/Midpoint/Theorems.lean",
+   "sha256": "b07f3edb88ffb9924cb6fa1ca0e425160025919f1ad69a67b2f7b3fde4cf5ae2"
+  },
+  "GraphSphericity.Odd.Defs": {
+   "bytes": 1388,
+   "imports": [
+    "Mathlib",
+    "EndStatement"
+   ],
+   "path": "GraphSphericity/Odd/Defs.lean",
+   "sha256": "638de34f62c88914dd4974e644098266fd3a38a550a02f97766364803cedda2e"
+  },
+  "GraphSphericity.Residue.Color": {
+   "bytes": 2548,
+   "imports": [
+    "GraphSphericity.Axes.Signs"
+   ],
+   "path": "GraphSphericity/Residue/Color.lean",
+   "sha256": "b3c28cd04f07be54abb7b64a656efbf5dc42110df8b0b5424024e76b684f635a"
+  },
+  "GraphSphericity.Residue.Packing": {
+   "bytes": 2189,
+   "imports": [
+    "GraphSphericity.Axes.Defs"
+   ],
+   "path": "GraphSphericity/Residue/Packing.lean",
+   "sha256": "54258cd66f617dc1694dd8298b4330a2812fe333d8397596fc8b452f2ee3a5bf"
+  },
+  "GraphSphericity.Residue.Radial": {
+   "bytes": 2722,
+   "imports": [
+    "GraphSphericity.Residue.Color",
+    "GraphSphericity.Residue.Packing",
+    "GraphSphericity.Residue.Small"
+   ],
+   "path": "GraphSphericity/Residue/Radial.lean",
+   "sha256": "55d1924202463625fdb80cc5bde57041782ee0ebe790db8453969223ce4734a5"
+  },
+  "GraphSphericity.Residue.Small": {
+   "bytes": 1952,
+   "imports": [
+    "GraphSphericity.Axes.Defs"
+   ],
+   "path": "GraphSphericity/Residue/Small.lean",
+   "sha256": "dc93f64c22726dbb7a7ee475a2138e8b961e99064c37ad4759f786e7ccd93668"
+  },
+  "GraphSphericity.Selection.Count": {
+   "bytes": 3567,
+   "imports": [
+    "GraphSphericity.Axes.Signs"
+   ],
+   "path": "GraphSphericity/Selection/Count.lean",
+   "sha256": "056f49d880710db546a360acedc7a0a0a055d7a401fd30b7bece5918410bfea2"
+  },
+  "GraphSphericity.Selection.Extend": {
+   "bytes": 3439,
+   "imports": [
+    "GraphSphericity.Selection.Plan"
+   ],
+   "path": "GraphSphericity/Selection/Extend.lean",
+   "sha256": "10fddd56f144fefee4e85de55fd7bffc32f7112b187e42bd6b5a474f5dc00898"
+  },
+  "GraphSphericity.Selection.Greedy": {
+   "bytes": 3216,
+   "imports": [
+    "GraphSphericity.Residue.Radial",
+    "GraphSphericity.Selection.Count",
+    "GraphSphericity.Selection.Extend"
+   ],
+   "path": "GraphSphericity/Selection/Greedy.lean",
+   "sha256": "f421eb0d4248c1951617afd248fbd17ea2a9d86bbc9f7a91ebe7a9db96006d90"
+  },
+  "GraphSphericity.Selection.Plan": {
+   "bytes": 3034,
+   "imports": [
+    "GraphSphericity.Axes.Defs"
+   ],
+   "path": "GraphSphericity/Selection/Plan.lean",
+   "sha256": "0602375a36c46c4433fdb01fd3c1c50b3600a67b1126ac1f57780d10e67c4823"
+  },
+  "GraphSphericity.Spectral.Basis": {
+   "bytes": 3166,
+   "imports": [
+    "GraphSphericity.Spectral.Shift"
+   ],
+   "path": "GraphSphericity/Spectral/Basis.lean",
+   "sha256": "98382fa3b4d7b9e6bf5191f6591c84e9daed7c08df4b2eb147414e0df5394dc7"
+  },
+  "GraphSphericity.Spectral.Cubic": {
+   "bytes": 4187,
+   "imports": [
+    "GraphSphericity.Spectral.Moments"
+   ],
+   "path": "GraphSphericity/Spectral/Cubic.lean",
+   "sha256": "f96fa7f2055ca88a09e48739da88d17101a356148a41a330493e87b4a7eb7614"
+  },
+  "GraphSphericity.Spectral.Estimate": {
+   "bytes": 765,
+   "imports": [
+    "GraphSphericity.Spectral.Quartic"
+   ],
+   "path": "GraphSphericity/Spectral/Estimate.lean",
+   "sha256": "00ff21a2a6c671d05ac9e4fc6f6c893fc8204d4d89c841e501185dbb388db4bb"
+  },
+  "GraphSphericity.Spectral.Moments": {
+   "bytes": 5232,
+   "imports": [
+    "GraphSphericity.Spectral.Top"
+   ],
+   "path": "GraphSphericity/Spectral/Moments.lean",
+   "sha256": "37dd8f15d49c34d1f7a855987e60b599e0115875b4c0736faa452baca739006d"
+  },
+  "GraphSphericity.Spectral.Quartic": {
+   "bytes": 3651,
+   "imports": [
+    "GraphSphericity.Spectral.Cubic"
+   ],
+   "path": "GraphSphericity/Spectral/Quartic.lean",
+   "sha256": "3a6188767fd5d43ef704c628b7b22a97e8a7250f5309ba58ce1e95f8eba887ed"
+  },
+  "GraphSphericity.Spectral.Shift": {
+   "bytes": 3463,
+   "imports": [
+    "GraphSphericity.Odd.Defs"
+   ],
+   "path": "GraphSphericity/Spectral/Shift.lean",
+   "sha256": "452870886b30ff1a9ff145d6a23e75ed3105d107c0289a7a01b42972b07aaf7f"
+  },
+  "GraphSphericity.Spectral.Top": {
+   "bytes": 4426,
+   "imports": [
+    "GraphSphericity.Spectral.Basis",
+    "GraphSphericity.Midpoint.Cut"
+   ],
+   "path": "GraphSphericity/Spectral/Top.lean",
+   "sha256": "4197503cfecf344f290009577018fd7096a51a95555f47911f53f27a2a79b0e3"
+  },
+  "GraphSphericity.Time.Move": {
+   "bytes": 4589,
+   "imports": [
+    "Mathlib"
+   ],
+   "path": "GraphSphericity/Time/Move.lean",
+   "sha256": "ea0b0c6367bc9dec3a5fbd25c65d88ef5f3ec8a3a569a724cf641703bfe9e814"
+  },
+  "GraphSphericity.Time.Normalized": {
+   "bytes": 4262,
+   "imports": [
+    "EndStatement",
+    "GraphSphericity.Time.Move"
+   ],
+   "path": "GraphSphericity/Time/Normalized.lean",
+   "sha256": "166e3163c541223ea8e307d34b0c214e762a0f1dc97d49a0a368cc08adf2bf3a"
+  },
+  "PaperStatements": {
+   "bytes": 5747,
+   "imports": [
+    "EndStatement"
+   ],
+   "path": "PaperStatements.lean",
+   "sha256": "fad845f3ed22fed219b5a32da838c43b3786ba65bf63f8648ca3f5a175406d02"
+  }
+ },
+ "order": [
+  "EndStatement",
+  "GraphSphericity.Axes.Generic",
+  "GraphSphericity.Midpoint.Partition",
+  "GraphSphericity.Midpoint.Scaling",
+  "GraphSphericity.Time.Move",
+  "GraphSphericity.Axes.Defs",
+  "GraphSphericity.Core.Realize",
+  "GraphSphericity.Core.Strict",
+  "GraphSphericity.Core.Three",
+  "GraphSphericity.Lorentz.Form",
+  "GraphSphericity.Odd.Defs",
+  "PaperStatements",
+  "GraphSphericity.Axes.Rows",
+  "GraphSphericity.Midpoint.Cut",
+  "GraphSphericity.Time.Normalized",
+  "GraphSphericity.Axes.Signs",
+  "GraphSphericity.Residue.Packing",
+  "GraphSphericity.Residue.Small",
+  "GraphSphericity.Selection.Plan",
+  "GraphSphericity.Lorentz.Combinations",
+  "GraphSphericity.Loss.Scalar",
+  "GraphSphericity.Midpoint.Matching",
+  "GraphSphericity.Spectral.Shift",
+  "GraphSphericity.Core.Dichotomy",
+  "GraphSphericity.Axes.Displacements",
+  "GraphSphericity.Axes.Sites",
+  "GraphSphericity.Residue.Color",
+  "GraphSphericity.Selection.Count",
+  "GraphSphericity.Selection.Extend",
+  "GraphSphericity.Core.Space",
+  "GraphSphericity.Lorentz.Dependence",
+  "GraphSphericity.Loss.Endpoints",
+  "GraphSphericity.Loss.Rows",
+  "GraphSphericity.Loss.Table",
+  "GraphSphericity.Midpoint.Extract",
+  "GraphSphericity.Midpoint.Selection",
+  "GraphSphericity.Spectral.Basis",
+  "GraphSphericity.Axes.Tables",
+  "GraphSphericity.Axes.Tests",
+  "GraphSphericity.Residue.Radial",
+  "GraphSphericity.Lorentz.Orientation",
+  "GraphSphericity.Loss.Pair",
+  "GraphSphericity.Loss.Final",
+  "GraphSphericity.Midpoint.Orientation",
+  "GraphSphericity.Spectral.Top",
+  "GraphSphericity.Axes.Corrections",
+  "GraphSphericity.Axes.Leading",
+  "GraphSphericity.Selection.Greedy",
+  "GraphSphericity.Lorentz.Positive",
+  "GraphSphericity.Loss.Budget",
+  "GraphSphericity.Midpoint.Pairs",
+  "GraphSphericity.Spectral.Moments",
+  "GraphSphericity.Axes.Realize",
+  "GraphSphericity.Lorentz.Removal",
+  "GraphSphericity.Midpoint.Absolute",
+  "GraphSphericity.Spectral.Cubic",
+  "GraphSphericity.Core.Upper",
+  "GraphSphericity.Lorentz.Axis",
+  "GraphSphericity.Midpoint.Square",
+  "GraphSphericity.Spectral.Quartic",
+  "GraphSphericity.Lorentz.Spatial",
+  "GraphSphericity.Midpoint.Theorems",
+  "GraphSphericity.Spectral.Estimate",
+  "GraphSphericity.Lorentz.Projection",
+  "GraphSphericity.Loss.Theorems",
+  "GraphSphericity.Core.Dimension",
+  "GraphSphericity.Core.Lower",
+  "GraphSphericity.Core.Maximum",
+  "GraphSphericity.Core.Consequences",
+  "GraphSphericity"
+ ],
+ "pins": {
+  "lake-manifest.json": {
+   "bytes": 3532,
+   "path": "lake-manifest.json",
+   "sha256": "7f970c9bb007e75419f10a9ba99b5d4a56757c2dea0fbd6c3d48be50ce0c69b4"
+  },
+  "lakefile.toml": {
+   "bytes": 508,
+   "path": "lakefile.toml",
+   "sha256": "c61d7281342c1e6821dc2cb31006663afc84fec5dbbbc2b6aa39c58549804cea"
+  },
+  "lean-toolchain": {
+   "bytes": 25,
+   "path": "lean-toolchain",
+   "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "scripts/check.sh": {
+   "bytes": 1196,
+   "path": "scripts/check.sh",
+   "sha256": "2e36a97a4a26a3e52199e0b3945a14480d2f5d50fc2960c91ae8451104f7b4a0"
+  },
+  "scripts/type-audit/ExternalClosure.lean": {
+   "bytes": 4440,
+   "path": "scripts/type-audit/ExternalClosure.lean",
+   "sha256": "0414a3efc87c6c0d060e87ecfe31f4c7f784c878d75e7dccfa5af62576a919df"
+  },
+  "scripts/type-audit/Inspect.lean": {
+   "bytes": 6819,
+   "path": "scripts/type-audit/Inspect.lean",
+   "sha256": "59a4963130e7125cbfeab47ffffd33f775d95f0f7098c88e8d61e6ff1b287a6e"
+  },
+  "scripts/type-audit/Specification.lean": {
+   "bytes": 10100,
+   "path": "scripts/type-audit/Specification.lean",
+   "sha256": "4dea88d190eea9d31f5847760b981f35cb0fbb46de4d1a4075a1cdb778790ac3"
+  },
+  "worker-map.json": {
+   "bytes": 2589,
+   "path": "worker-map.json",
+   "sha256": "13fde902aaafd71cb848454a6e9e5c2f8b98cf4af8444309f1f7d9947a7bccfa"
+  }
+ },
+ "root": "GraphSphericity",
+ "targets": [
+  "GraphSphericity.maximum",
+  "GraphSphericity.balanced",
+  "GraphSphericity.universal",
+  "GraphSphericity.theorem_1_1",
+  "GraphSphericity.theorem_1_2",
+  "GraphSphericity.strict_iff",
+  "GraphSphericity.attainment",
+  "GraphSphericity.upper",
+  "GraphSphericity.lower",
+  "GraphSphericity.extension",
+  "GraphSphericity.one_vertex",
+  "GraphSphericity.dichotomy",
+  "GraphSphericity.lemma_2_1",
+  "GraphSphericity.lemma_3_1",
+  "GraphSphericity.lemma_3_2",
+  "GraphSphericity.code_dimension",
+  "GraphSphericity.weighted_cut",
+  "GraphSphericity.lemma_4_1"
+ ]
+}

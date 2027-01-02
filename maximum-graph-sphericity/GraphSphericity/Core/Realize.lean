@@ -1,0 +1,57 @@
+import EndStatement
+import Mathlib
+
+/-! # Real Gram matrices of bounded rank -/
+
+noncomputable section
+namespace GS.Core
+open EndStatement Matrix Finset
+open scoped RealInnerProductSpace
+
+variable {ι : Type} [Fintype ι] {d : ℕ}
+
+/-- Realize a positive semidefinite matrix in as many coordinates as its
+rank requires. Only the nonzero eigenvalues contribute coordinates. -/
+lemma gram_realization {G : Matrix ι ι ℝ} (hG : G.PosSemidef) (hr : G.rank ≤ d) :
+    ∃ v : ι → Space d, gram ℝ v = G := by
+  classical
+  let e := hG.isHermitian.eigenvalues
+  let B := (hG.isHermitian.eigenvectorUnitary : Matrix ι ι ℝ)
+  let J := {i : ι // e i ≠ 0}
+  have hc : Fintype.card J ≤ d := by
+    rw [hG.isHermitian.rank_eq_card_non_zero_eigs] at hr
+    exact hr
+  let ι' : J → Fin d := fun j => Fin.castLE hc (Fintype.equivFin J j)
+  have hi : Function.Injective ι' := (Fin.castLE_injective hc).comp (Fintype.equivFin J).injective
+  let a (i : ι) (k : J) := Real.sqrt (e k.val) * B i k.val
+  let v (i : ι) : Space d := ∑ k : J, EuclideanSpace.single (ι' k) (a i k)
+  have h1 (i j : ι) : ⟪v i, v j⟫ = ∑ k : J, B i k.val * e k.val * B j k.val := by
+    unfold v
+    rw [sum_inner]
+    refine sum_congr rfl fun k _ => ?_
+    rw [inner_sum,sum_eq_single k]
+    · simp [EuclideanSpace.inner_single_left,a]
+      have he : 0 ≤ e k.val := hG.eigenvalues_nonneg _
+      linear_combination B i k.val * B j k.val * Real.sq_sqrt he
+    · intro l _ hl
+      have hne := hi.ne hl.symm
+      simp [EuclideanSpace.inner_single_left,hne]
+    · simp
+  refine ⟨v,?_⟩
+  ext i j
+  rw [gram_apply,h1]
+  have h2 := Fintype.sum_subtype_add_sum_subtype (fun k => e k ≠ 0)
+    (fun k => B i k * e k * B j k)
+  have h3 : (∑ k : {k // ¬ e k ≠ 0}, B i k.val * e k.val * B j k.val) = 0 := by
+    exact sum_eq_zero fun k _ => by simp [not_not.mp k.property]
+  rw [h3,add_zero] at h2
+  refine h2.trans ?_
+  have h4 : G = B * diagonal e * Bᵀ := by
+    have h := hG.isHermitian.spectral_theorem
+    rw [Unitary.conjStarAlgAut_apply] at h
+    exact h
+  conv_rhs => rw [h4]
+  rw [mul_apply]
+  simp only [mul_diagonal,transpose_apply]
+
+end GS.Core
